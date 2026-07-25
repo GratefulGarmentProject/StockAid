@@ -1,4 +1,10 @@
-<table <%= 'style="display: none;"'.html_safe if local_assigns[:hidden] %> class="table table-hover" id="tracking_details-table">
+<table
+  class="table table-hover"
+  id="tracking_details-table"
+  <% if local_assigns[:hidden] %>
+    style="display: none;"
+  <% end %>
+>
   <thead>
     <tr>
       <th>Tracking Number</th>

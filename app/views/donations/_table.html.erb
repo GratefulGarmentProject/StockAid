@@ -24,7 +24,7 @@
 
   <tbody>
     <% @donations.each do |donation| %>
-      <tr <%= "data-href=\"#{sanitize donation_path(donation)}\"".html_safe unless local_assigns[:for_deleted] %>>
+      <tr <% unless local_assigns[:for_deleted] %> data-href="<%= donation_path(donation) %>"<% end %>>
         <td><%= donation.id %></td>
 
         <td>

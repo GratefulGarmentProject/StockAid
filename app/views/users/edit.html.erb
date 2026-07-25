@@ -49,8 +49,8 @@
                         name="roles[<%= organization.id %>]"
                         class="form-control input-md">
                   <option value="">Remove Access</option>
-                  <option value="none" <%= "selected" if @user.role_at(organization) == "none" %>><%= t "role.organization.none" %></option>
-                  <option value="admin" <%= "selected" if @user.role_at(organization) == "admin" %>><%= t "role.organization.admin" %></option>
+                  <option value="none" <% if @user.role_at(organization) == "none" %>selected<% end %>><%= t "role.organization.none" %></option>
+                  <option value="admin" <% if @user.role_at(organization) == "admin" %>selected<% end %>><%= t "role.organization.admin" %></option>
                 </select>
               </div>
             </div>
@@ -61,12 +61,12 @@
               <label class="control-label text-danger" for="role">StockAid Admin Role</label>
               <div>
                 <select id="role" name="user[role]" class="form-control input-md">
-                  <option value="none" <%= "selected" if @user.role == "none" %>>None</option>
-                  <option value="report" <%= "selected" if @user.role == "report" %>>Report</option>
-                  <option value="admin" <%= "selected" if @user.role == "admin" %>>Admin (general StockAid admin)</option>
+                  <option value="none" <% if @user.role == "none" %>selected<% end %>>None</option>
+                  <option value="report" <% if @user.role == "report" %>selected<% end %>>Report</option>
+                  <option value="admin" <% if @user.role == "admin" %>selected<% end %>>Admin (general StockAid admin)</option>
 
                   <% if current_user.root_admin? %>
-                    <option value="root" <%= "selected" if @user.role == "root" %>>Root (full access to everything)</option>
+                    <option value="root" <% if @user.role == "root" %>selected<% end %>>Root (full access to everything)</option>
                   <% end %>
                 </select>
               </div>
