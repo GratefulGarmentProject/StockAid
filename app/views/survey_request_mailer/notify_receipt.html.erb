@@ -8,17 +8,17 @@
 
 <p>
   <strong>Organizations (<%= @mail_attempts.size %>):</strong>
-
-  <ul>
-    <% @mail_attempts.each do |attempt| %>
-      <% if attempt.success %>
-        <li>Success: <%= attempt.org_request.organization.name %> - <%= attempt.org_request.organization.email %></li>
-      <% else %>
-        <li style="color: #FF0000;">FAILURE: <%= attempt.org_request.organization.name %> - <%= attempt.org_request.organization.email %></li>
-      <% end %>
-    <% end %>
-  </ul>
 </p>
+
+<ul>
+  <% @mail_attempts.each do |attempt| %>
+    <% if attempt.success %>
+      <li>Success: <%= attempt.org_request.organization.name %> - <%= attempt.org_request.organization.email %></li>
+    <% else %>
+      <li style="color: #FF0000;">FAILURE: <%= attempt.org_request.organization.name %> - <%= attempt.org_request.organization.email %></li>
+    <% end %>
+  <% end %>
+</ul>
 
 <p>
   <strong>Survey:</strong>

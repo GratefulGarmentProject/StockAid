@@ -37,7 +37,17 @@
             <option value="new">New location</option>
 
             <% BinLocation.not_deleted.each do |location| %>
-              <option value="<%= location.id %>" data-rack="<%= location.rack %>" data-shelf="<%= location.shelf %>" data-search-text="Rack <%= location.rack %> - Shelf <%= location.shelf %>" <%= "selected" if location == @bin.bin_location %>><%= location.display %></option>
+              <option
+                value="<%= location.id %>"
+                data-rack="<%= location.rack %>"
+                data-shelf="<%= location.shelf %>"
+                data-search-text="Rack <%= location.rack %> - Shelf <%= location.shelf %>"
+                <% if location == @bin.bin_location %>
+                  selected
+                <% end %>
+              >
+                <%= location.display %>
+              </option>
             <% end %>
           </select>
 

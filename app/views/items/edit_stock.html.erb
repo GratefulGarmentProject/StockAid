@@ -44,7 +44,7 @@
       <%= f.label "Modify method:" %><br>
       <% Item.selectable_edit_methods.each do |label, index| %>
         <label class="radio-inline">
-          <input type="radio" name="item[edit_method]" value="<%= label %>" data-guard="required" data-guard-required-target="#edit-method-error" <%= "disabled" if @item.deleted? %> /> <%= label.to_s.humanize %>
+          <input type="radio" name="item[edit_method]" value="<%= label %>" data-guard="required" data-guard-required-target="#edit-method-error" <% if @item.deleted? %> disabled <% end %> /> <%= label.to_s.humanize %>
         </label>
       <% end %>
       <span id="edit-method-error"></span>
@@ -57,7 +57,7 @@
       <%= f.label 'Reason for changing quantity in stock:' %><br>
       <% Item.selectable_edit_reasons(current_user).each do |reason, index| %>
         <label class="radio-inline">
-          <input type="radio" name="item[edit_reason]" value="<%= reason %>" data-guard="required" data-guard-required-target="#edit-reason-error" <%= "disabled" if @item.deleted? %> /> <%= reason.to_s.humanize %>
+          <input type="radio" name="item[edit_reason]" value="<%= reason %>" data-guard="required" data-guard-required-target="#edit-reason-error" <% if @item.deleted? %> disabled <% end %> /> <%= reason.to_s.humanize %>
         </label>
       <% end %>
       <span id="edit-reason-error"></span>

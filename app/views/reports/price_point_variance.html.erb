@@ -11,7 +11,7 @@
     <select class="select2-with-customized-search-text vendor-selector select-href">
       <option value="">Select Vendor</option>
       <% Vendor.order(:name).each do |vendor| %>
-        <option data-href="<%= price_point_variance_reports_path(vendor_id: vendor.id, status_filter: params[:status_filter].presence) %>" data-search-text="<%= vendor.data_search_text %>" <%= "selected" if vendor.id == params[:vendor_id].to_i %>><%= vendor.name %></option>
+        <option data-href="<%= price_point_variance_reports_path(vendor_id: vendor.id, status_filter: params[:status_filter].presence) %>" data-search-text="<%= vendor.data_search_text %>" <% if vendor.id == params[:vendor_id].to_i %>selected<% end %>><%= vendor.name %></option>
       <% end %>
     </select>
   </p>
@@ -25,8 +25,8 @@
           <%= hidden_field_tag :vendor_id, params[:vendor_id] if params[:vendor_id].present? %>
 
           <select class="form-control" name="status_filter">
-            <option value="closed_only" <%= "selected" if (params[:status_filter] || "closed_only") == "closed_only" %>>Closed only</option>
-            <option value="breakdown_by_status" <%= "selected" if params[:status_filter] == "breakdown_by_status" %>>Breakdown by status</option>
+            <option value="closed_only" <% if (params[:status_filter] || "closed_only") == "closed_only" %>selected<% end %>>Closed only</option>
+            <option value="breakdown_by_status" <% if params[:status_filter] == "breakdown_by_status" %>selected<% end %>>Breakdown by status</option>
           </select>
 
           <%= render partial: "report_date_filters" %>
