@@ -59,6 +59,11 @@ Rails.application.config.netsuite_initialized = false
 
 ActiveJob::Base.queue_adapter = :test
 
+# Rails loads routes lazily in tests, but Devise only defines controller
+# helpers like current_user while loading them, and controller specs stub
+# those helpers. Load them up front like production does.
+Rails.application.reload_routes_unless_loaded
+
 RSpec.configure do |config|
   # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
   config.fixture_paths = ["#{::Rails.root}/spec/fixtures"]
