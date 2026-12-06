@@ -48,7 +48,7 @@ end
 
 group :test do
   gem "climate_control", "~> 1.2"
-  gem "fakefs", "~> 2.5", require: "fakefs/safe"
+  gem "fakefs", "~> 3.2", require: "fakefs/safe"
   gem "simplecov", require: false
 end
 
