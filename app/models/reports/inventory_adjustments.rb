@@ -1,6 +1,7 @@
 module Reports
   class InventoryAdjustments
     include CsvExport
+
     FILTERABLE_REASONS = %w[reconciliation spoilage transfer transfer_internal transfer_external purchase
                             donation donation_adjustment
                             adjustment order_adjustment
@@ -251,7 +252,7 @@ module Reports
       end
 
       def changed_amount
-        return (final_count - current_quantity) unless final_count.nil? || current_quantity.nil?
+        return final_count - current_quantity unless final_count.nil? || current_quantity.nil?
         raise "Could not determine changed amount for version: #{version.id}"
       end
     end

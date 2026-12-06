@@ -1,5 +1,6 @@
 class BackupsController < ApplicationController
   include ActionController::Live
+
   require_permission :can_backup?
 
   def show

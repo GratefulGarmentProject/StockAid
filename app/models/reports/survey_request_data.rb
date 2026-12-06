@@ -1,6 +1,7 @@
 module Reports
   class SurveyRequestData
     include CsvExport
+
     attr_reader :survey_request
 
     def initialize(survey_request)

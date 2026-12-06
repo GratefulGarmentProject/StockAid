@@ -22,10 +22,10 @@ class CountSheet < ApplicationRecord
   end
 
   def num_columns
-    [counter_names.size, *(count_sheet_details.map { |x| x.counts.size })].max
+    [counter_names.size, *count_sheet_details.map { |x| x.counts.size }].max
   end
 
-  def has_data? # rubocop:disable Naming/PredicateName
+  def has_data? # rubocop:disable Naming/PredicatePrefix
     return true if counter_names.present? && counter_names.any?(&:present?)
     count_sheet_details.any?(&:has_data?)
   end

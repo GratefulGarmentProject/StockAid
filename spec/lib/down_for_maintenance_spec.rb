@@ -61,6 +61,7 @@ describe DownForMaintenance do
 
   context "enabled via files" do
     include FakeFS::SpecHelpers
+
     let(:maintenance_file) { middleware.down_for_maintenance_file }
     before { FileUtils.mkdir_p maintenance_file.dirname }
 

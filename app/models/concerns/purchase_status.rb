@@ -1,5 +1,6 @@
 module PurchaseStatus
   extend ActiveSupport::Concern
+
   included do # rubocop:disable Metrics/BlockLength
     # Purchase processing flowchart
     #   new_purchase ---\

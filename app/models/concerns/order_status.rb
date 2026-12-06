@@ -1,5 +1,6 @@
 module OrderStatus
   extend ActiveSupport::Concern
+
   included do # rubocop:disable Metrics/BlockLength
     # Order processing flowchart
     # select_items -> select_ship_to -> confirm_order -/
