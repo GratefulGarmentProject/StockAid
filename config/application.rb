@@ -33,6 +33,24 @@ module StockAid
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 5.0
     config.autoloader = :zeitwerk
+    config.active_support.cache_format_version = 7.1
+
+    # Sessions, remember me cookies, and Devise tokens all derive from this, so
+    # changing it signs everyone out. See lib/environment_setup.rb.
+    config.secret_key_base = ENV["STOCKAID_SECRET_KEY_BASE"] if ENV["STOCKAID_SECRET_KEY_BASE"].present?
+
+    # PaperTrail stores item versions as YAML and reads them with
+    # YAML.safe_load, so every class that appears in stored versions must be
+    # permitted here or reading that version will raise.
+    config.active_record.yaml_column_permitted_classes = [
+      ActiveSupport::HashWithIndifferentAccess,
+      ActiveSupport::TimeWithZone,
+      ActiveSupport::TimeZone,
+      BigDecimal,
+      Date,
+      Symbol,
+      Time
+    ]
 
     require "percentage_display"
     require "down_for_maintenance"

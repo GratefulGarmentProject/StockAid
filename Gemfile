@@ -9,8 +9,10 @@ gem "devise-bootstrap-views", "~> 0.0.7"
 gem "google-api-client", "~> 0.9"
 gem "local_time", "~> 3.0"
 gem "pg", "~> 1.1"
-gem "rails", "~> 7.0.0"
+gem "rails", "~> 7.1.0"
 gem "sprockets-rails"
+# TODO: Remove this pin when upgrading to Rack 3
+gem "rack", "~> 2.2"
 
 # TODO: Remove this once Rails is 7.2 or later
 gem "concurrent-ruby", "1.3.4"
@@ -29,7 +31,7 @@ gem "gratefulgarment-ui", git: "https://github.com/GratefulGarmentProject/gratef
 gem "jquery-datatables-rails", "~> 3.3.0"
 gem "netsuite", "~> 0.9"
 gem "newrelic_rpm"
-gem "paper_trail", "~> 12.3"
+gem "paper_trail", "~> 17.0"
 gem "rack-timeout"
 gem "select2-rails"
 gem "shakapacker", "8.0.0"
