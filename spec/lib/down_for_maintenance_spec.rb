@@ -30,6 +30,15 @@ describe DownForMaintenance do
       end
     end
 
+    it "returns a valid Rack response" do
+      with_env STOCKAID_DOWN_FOR_MAINTENANCE: "true" do
+        status, headers, body = Rack::Lint.new(middleware).call(Rack::MockRequest.env_for("/"))
+        expect(status).to eq(DownForMaintenance::DOWN_FOR_MAINTENANCE_STATUS)
+        expect(headers["content-type"]).to eq("text/html")
+        body.close
+      end
+    end
+
     it "can override the page details" do
       with_env STOCKAID_DOWN_FOR_MAINTENANCE: "true",
                STOCKAID_DOWN_FOR_MAINTENANCE_TITLE: "Custom Title",

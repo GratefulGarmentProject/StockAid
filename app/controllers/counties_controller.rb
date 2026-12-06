@@ -16,7 +16,7 @@ class CountiesController < ApplicationController
     redirect_to counties_path, flash: { success: "County created!" }
   rescue StandardError
     flash.now[:error] = "Failed to save, perhaps there is a duplicate External Id?"
-    render :new, status: :unprocessable_entity
+    render :new, status: :unprocessable_content
   end
 
   def edit
@@ -29,7 +29,7 @@ class CountiesController < ApplicationController
     redirect_to counties_path, flash: { success: "County updated!" }
   rescue StandardError
     flash.now[:error] = "Failed to save, perhaps there is a duplicate External Id?"
-    render :edit, status: :unprocessable_entity
+    render :edit, status: :unprocessable_content
   end
 
   def assigned

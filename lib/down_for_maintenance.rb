@@ -99,8 +99,8 @@ class DownForMaintenance
 
   def headers
     {
-      "Cache-Control" => "max-age=0, private, must-revalidate",
-      "Content-Type" => "text/html"
+      "cache-control" => "max-age=0, private, must-revalidate",
+      "content-type" => "text/html"
     }
   end
 
