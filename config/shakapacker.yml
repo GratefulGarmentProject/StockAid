@@ -2,6 +2,9 @@
 
 default: &default
   source_path: app/javascript
+
+  # Shakapacker 9 defaults to SWC; keep compiling with Babel as before.
+  javascript_transpiler: babel
   source_entry_path: /
   public_root_path: public
   public_output_path: packs

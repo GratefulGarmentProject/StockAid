@@ -19,7 +19,7 @@
     "local-time": "^3.0.2",
     "pnp-webpack-plugin": "1",
     "select2": "4.0.13",
-    "shakapacker": "8.0.0",
+    "shakapacker": "9.7.0",
     "terser-webpack-plugin": "5",
     "turbolinks": "^5.2.0",
     "webpack": "5",
@@ -37,6 +37,6 @@
     "defaults"
   ],
   "devDependencies": {
-    "webpack-dev-server": "^5.0.4"
+    "webpack-dev-server": "^5.2.2"
   }
 }

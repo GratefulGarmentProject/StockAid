@@ -29,7 +29,7 @@ gem "newrelic_rpm"
 gem "paper_trail", "~> 17.0"
 gem "rack-timeout"
 gem "select2-rails"
-gem "shakapacker", "8.0.0"
+gem "shakapacker", "9.7.0"
 gem "spreadsheet", "~> 1.1", ">= 1.1.2"
 gem "stateful_enum"
 
