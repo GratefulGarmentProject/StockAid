@@ -48,6 +48,19 @@ RSpec.describe "Legacy PaperTrail item versions" do
     expect(version.changeset).to eq("value" => [BigDecimal("12.5"), BigDecimal("15")])
   end
 
+  it "reads object_changes stored as a HashWithIndifferentAccess" do
+    version = insert_legacy_item_version(item,
+                                         object: legacy_item_object_yaml(item, current_quantity: 5, value: "12.5"),
+                                         object_changes: <<~YAML,
+                                           --- !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+                                           current_quantity:
+                                           - 5
+                                           - 7
+                                         YAML
+                                         created_at: Time.utc(2024, 2, 3, 4, 5, 6))
+    expect(version.changeset).to eq("current_quantity" => [5, 7])
+  end
+
   it "computes completed reconciliation deltas" do
     deltas = reconciliation.deltas.enum_for(:each).to_a
 
