@@ -19,7 +19,7 @@ gem "uglifier", ">= 1.3.0"
 
 gem "bootsnap"
 gem "jbuilder", "~> 2.0"
-gem "turbolinks", "~> 2.5"
+gem "turbolinks", "~> 5.2"
 # bundle exec rake doc:rails generates the API under doc/api.
 gem "active_model_serializers"
 gem "awesome_print"
