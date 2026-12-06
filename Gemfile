@@ -9,7 +9,10 @@ gem "devise-bootstrap-views", "~> 0.0.7"
 gem "google-api-client", "~> 0.9"
 gem "local_time", "~> 3.0"
 gem "pg", "~> 1.1"
-gem "rails", "~> 6.0"
+gem "rails", "~> 7.0.0"
+gem "sprockets-rails"
+# TODO: Remove this pin when upgrading to Sprockets 4 (needs app/assets/config/manifest.js)
+gem "sprockets", "~> 3.7"
 
 # TODO: Remove this once Rails is 7.2 or later
 gem "concurrent-ruby", "1.3.4"

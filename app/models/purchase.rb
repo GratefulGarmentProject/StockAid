@@ -62,7 +62,7 @@ class Purchase < ApplicationRecord
   end
 
   def cost
-    purchase_details.map(&:line_cost).sum
+    purchase_details.map(&:line_cost).compact.sum
   end
 
   def display_cost
