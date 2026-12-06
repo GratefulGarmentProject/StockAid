@@ -32,6 +32,7 @@ module StockAid
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 5.0
+    config.autoloader = :zeitwerk
 
     require "percentage_display"
     require "down_for_maintenance"
@@ -50,9 +51,12 @@ module StockAid
       EnvironmentSetup.check_setup
     end
 
+    overrides = Rails.root.join("app/overrides")
+    Rails.autoloaders.main.ignore(overrides)
+
     config.to_prepare do
-      Dir.glob(Rails.root.join("app", "overrides", "**", "*_override.rb")).each do |override|
-        require_dependency override
+      Dir.glob(overrides.join("**/*_override.rb")).each do |override|
+        load override
       end
     end
   end
