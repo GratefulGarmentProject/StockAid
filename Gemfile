@@ -1,4 +1,4 @@
-ruby "3.3.7"
+ruby "3.4.13"
 source "https://rubygems.org"
 
 gem "bootstrap-datepicker-rails"

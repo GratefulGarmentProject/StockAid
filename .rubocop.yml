@@ -9,7 +9,7 @@ AllCops:
     - db/schema.rb
   DisplayCopNames: true
   NewCops: enable
-  TargetRubyVersion: 3.3
+  TargetRubyVersion: 3.4
 
 Layout/LineLength:
   Max: 150
