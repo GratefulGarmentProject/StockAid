@@ -1,0 +1,116 @@
+@font-face {
+  font-family: 'museo500';
+  src: font-url('Museo500-Regular-webfont.eot');
+  src: font-url('Museo500-Regular-webfont.eot?#iefix') format('embedded-opentype'),
+       font-url('Museo500-Regular-webfont.woff2') format('woff2'),
+       font-url('Museo500-Regular-webfont.woff') format('woff'),
+       font-url('Museo500-Regular-webfont.ttf') format('truetype'),
+       font-url('Museo500-Regular-webfont.svg#museo500') format('svg');
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+  font-family: 'museo500';
+  padding: 0 5px;
+
+  .btn-primary {
+    background-color:#6a81a9;
+    border: #6a81a9;
+  }
+}
+
+.center-block {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Table Styles */
+table {
+  overflow: hidden;
+  border-radius: 4px;
+  thead {
+    background-color: #bdc6d7;
+  }
+}
+
+.table-manual-striped > tbody > tr.odd-row,
+.table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: #ffffff;
+}
+
+.table-manual-striped > tbody > tr.even-row,
+.table-striped > tbody > tr:nth-of-type(even) {
+  background-color: #e9ecf1;
+}
+
+.order_table {
+  margin: 10px 0;
+}
+
+table.users-table tr.additional-organization-row td {
+  border-top: none;
+}
+
+/* Category Nav Styles */
+#category_nav.nav-pills .nav-link.active {
+  background-color: #6a81a9;
+  border: #6a81a9;
+}
+
+/* Button Styles */
+.button-height {
+  line-height: 34px;
+}
+
+/* Spacer Styles */
+.space-right {
+  margin-right: 10px;
+}
+
+.top5 {
+  margin-top:5px;
+}
+
+.top10 {
+  margin-top:10px;
+}
+
+.top15 {
+  margin-top:15px;
+}
+
+.top20 {
+  margin-top:20px;
+}
+
+.top30 {
+  margin-top:30px;
+}
+
+.bottom5 {
+  margin-bottom:5px;
+}
+
+.bottom10 {
+  margin-bottom:10px;
+}
+
+.bottom15 {
+  margin-bottom:15px;
+}
+
+.bottom20 {
+  margin-bottom:20px;
+}
+
+.bottom30 {
+  margin-bottom:30px;
+}
+
+/* Print Styles */
+@media print {
+  .no-print-border { border: none !important; }
+}
+

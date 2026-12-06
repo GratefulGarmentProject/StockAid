@@ -1,11 +1,3 @@
-GIT
-  remote: https://github.com/GratefulGarmentProject/gratefulgarment-ui.git
-  revision: 40a1fd7fb852856b96e7d23d0f44f1b4ad9e5470
-  branch: bootstrap-5
-  specs:
-    gratefulgarment-ui (0.1.0)
-      railties (>= 4.2)
-
 GEM
   remote: https://rubygems.org/
   specs:
@@ -556,7 +548,6 @@ DEPENDENCIES
   dotenv
   fakefs (~> 3.2)
   google-api-client (~> 0.9)
-  gratefulgarment-ui!
   jbuilder (~> 2.0)
   letter_opener_web
   listen

@@ -20,8 +20,6 @@ gem "turbolinks", "~> 5.2"
 # bundle exec rake doc:rails generates the API under doc/api.
 gem "active_model_serializers"
 gem "awesome_print"
-# TODO: drop the branch once GratefulGarmentProject/gratefulgarment-ui#15 is merged
-gem "gratefulgarment-ui", git: "https://github.com/GratefulGarmentProject/gratefulgarment-ui.git", branch: "bootstrap-5"
 gem "netsuite", "~> 0.9"
 gem "newrelic_rpm"
 gem "paper_trail", "~> 17.0"
