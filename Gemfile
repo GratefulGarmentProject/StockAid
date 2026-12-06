@@ -71,7 +71,7 @@ end
 
 group :production do
   gem "mailgun_rails"
-  gem "sidekiq"
+  gem "sidekiq", "~> 8.1"
 end
 
 group :production, :staging, :review do
