@@ -97,7 +97,9 @@ Rails.application.routes.draw do
 
   resources :orders, only: %i[index new create edit update] do
     collection do
-      get :rejected, :closed, :canceled
+      get :rejected
+      get :closed
+      get :canceled
     end
 
     member do
@@ -123,7 +125,8 @@ Rails.application.routes.draw do
 
   resources :purchases, only: %i[index new create edit show update] do
     collection do
-      get :closed, :canceled
+      get :closed
+      get :canceled
     end
 
     member do

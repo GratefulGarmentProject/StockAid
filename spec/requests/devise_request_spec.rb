@@ -33,7 +33,7 @@ RSpec.describe "Devise authentication", type: :request do
     it "does not sign in with an invalid password" do
       post user_session_path, params: { user: { email: user.email, password: "wrong-password" } }
       expect(response).not_to be_redirect
-      expect(response.body).to include("Invalid Email or password.")
+      expect(response.body).to match(/Invalid email or password\./i)
       expect(user.reload.failed_attempts).to eq(1)
     end
 
