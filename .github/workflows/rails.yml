@@ -41,6 +41,15 @@ jobs:
         uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
+      # Shakapacker and Rails no longer install JS packages as part of
+      # assets:precompile, so install them first.
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+      - name: Install JS packages
+        run: yarn install --frozen-lockfile
       - name: Set up database schema
         run: bin/rails db:schema:load
       - name: Precompile assets
