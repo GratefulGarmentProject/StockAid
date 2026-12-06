@@ -22,6 +22,25 @@ RSpec.describe Purchase do
     end
   end
 
+  describe "status state machine" do
+    it "allows valid transitions" do
+      expect(received.can_complete_purchase?).to be true
+      expect(received.complete_purchase).to be_truthy
+      expect(received.reload).to be_closed
+    end
+
+    it "refuses invalid transitions" do
+      expect(received.can_place_purchase?).to be false
+      expect(received.place_purchase).to be false
+      expect { received.place_purchase! }.to raise_error("Invalid transition")
+      expect(received.reload).to be_received
+    end
+
+    it "does not allow setting the status directly" do
+      expect(received).not_to respond_to(:closed!)
+    end
+  end
+
   describe "#cost" do
     it "sums the line costs of all purchase details" do
       expected = received.purchase_details.sum { |detail| detail.quantity * detail.cost }

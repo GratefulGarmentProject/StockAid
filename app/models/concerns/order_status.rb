@@ -8,17 +8,17 @@ module OrderStatus
     # `-> pending -> approved -> filled -> shipped -> received -> closed
     #            `-> rejected
 
-    enum status: { select_items: -3, # rubocop:disable Metrics/BlockLength
-                   select_ship_to: -2,
-                   confirm_order: -1,
-                   pending: 0,
-                   approved: 1,
-                   rejected: 2,
-                   filled: 3,
-                   shipped: 4,
-                   received: 5,
-                   closed: 6,
-                   canceled: 7 } do
+    enum :status, { select_items: -3, # rubocop:disable Metrics/BlockLength
+                    select_ship_to: -2,
+                    confirm_order: -1,
+                    pending: 0,
+                    approved: 1,
+                    rejected: 2,
+                    filled: 3,
+                    shipped: 4,
+                    received: 5,
+                    closed: 6,
+                    canceled: 7 } do
       event :confirm_items do
         transition select_items: :select_ship_to
       end

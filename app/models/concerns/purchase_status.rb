@@ -10,12 +10,12 @@ module PurchaseStatus
     #    \---> closed
     #
 
-    enum status: { new_purchase: -1,
-                   purchased: 0,
-                   shipped: 1,
-                   received: 2,
-                   closed: 3,
-                   canceled: 4 } do
+    enum :status, { new_purchase: -1,
+                    purchased: 0,
+                    shipped: 1,
+                    received: 2,
+                    closed: 3,
+                    canceled: 4 } do
       event :place_purchase do
         transition new_purchase: :purchased
       end

@@ -9,11 +9,8 @@ gem "devise-bootstrap-views", "~> 0.0.7"
 gem "google-api-client", "~> 0.9"
 gem "local_time", "~> 3.0"
 gem "pg", "~> 1.1"
-gem "rails", "~> 7.1.0"
+gem "rails", "~> 7.2.0"
 gem "sprockets-rails"
-
-# TODO: Remove this once Rails is 7.2 or later
-gem "concurrent-ruby", "1.3.4"
 
 gem "sass-rails", "~> 6.0"
 gem "uglifier", ">= 1.3.0"
@@ -44,7 +41,7 @@ group :development, :test do
   gem "pry-byebug"
   gem "pry-rails"
   gem "rails-controller-testing"
-  gem "rspec-rails", "~> 6.0"
+  gem "rspec-rails", "~> 8.0"
   gem "rubocop", require: false
   gem "sdoc", group: :doc
 end
