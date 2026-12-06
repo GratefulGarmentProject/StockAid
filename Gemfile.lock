@@ -220,7 +220,7 @@ GEM
     jbuilder (2.15.1)
       actionview (>= 7.0.0)
       activesupport (>= 7.0.0)
-    jquery-datatables-rails (3.3.0)
+    jquery-datatables-rails (3.4.0)
       actionpack (>= 3.1)
       jquery-rails
       railties (>= 3.1)
@@ -570,7 +570,7 @@ DEPENDENCIES
   google-api-client (~> 0.9)
   gratefulgarment-ui!
   jbuilder (~> 2.0)
-  jquery-datatables-rails (~> 3.3.0)
+  jquery-datatables-rails (~> 3.4)
   letter_opener_web
   listen
   local_time (~> 3.0)
