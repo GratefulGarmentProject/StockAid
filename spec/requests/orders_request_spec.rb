@@ -104,6 +104,31 @@ RSpec.describe OrdersController, type: :request do
       expect(response).to have_http_status(:ok)
     end
 
+    %w[select_ship_to confirm_order].each do |status|
+      it "renders the #{status} status view" do
+        order = orders(:unsynced_order)
+        order.update_column(:status, Order.statuses[status])
+        get edit_order_path(order)
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include(%(value="#{status == 'select_ship_to' ? 'confirm_ship_to' : 'submit_order'}"))
+      end
+    end
+
+    it "renders the reject modal for a pending order" do
+      get edit_order_path(orders(:pending_order))
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include('id="reject-modal"')
+    end
+
+    it "renders the read-only order table for a received order" do
+      order = orders(:received_order_with_order_details)
+      get edit_order_path(order)
+      expect(response).to have_http_status(:ok)
+      order.order_details.each do |detail|
+        expect(response.body).to include(CGI.escapeHTML(detail.item.description))
+      end
+    end
+
     context "with a non-super user" do
       before { sign_in users(:acme_root) }
 
