@@ -604,7 +604,7 @@ DEPENDENCIES
   web-console
 
 RUBY VERSION
-   ruby 3.4.13p195
+   ruby 4.0.10p0
 
 BUNDLED WITH
-   2.5.14
+   4.1.1
