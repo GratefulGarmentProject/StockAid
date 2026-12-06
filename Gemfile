@@ -9,7 +9,7 @@ gem "devise-bootstrap-views", "~> 0.0.7"
 gem "google-api-client", "~> 0.9"
 gem "local_time", "~> 3.0"
 gem "pg", "~> 1.1"
-gem "rails", "~> 8.0.0"
+gem "rails", "~> 8.1.0"
 gem "sprockets-rails"
 
 gem "sass-rails", "~> 6.0"
