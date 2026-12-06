@@ -13,8 +13,8 @@ const addPurchaseDetailRow = function(data) {
 
   $(".purchase-detail-rows").append(data.content);
   if (lastRowIsOdd) { $(".purchase-detail-row:last").removeClass('odd-row').addClass('even-row'); }
-  $(".purchase-category .select2").select2({ theme: "bootstrap", width: "100%" });
-  return $(".purchase-item .select2").select2({theme: "bootstrap", width: "100%"});
+  $(".purchase-category .select2").select2({ theme: "bootstrap-5", width: "100%" });
+  return $(".purchase-item .select2").select2({theme: "bootstrap-5", width: "100%"});
 };
 
 const calculateLineCostAndVariance = function(activeElement) {
@@ -135,8 +135,8 @@ $(document).on("change", "#purchase_vendor_id", function() {
 //###################
 
 $(document).on("turbolinks:load", function() {
-  $(".purchase-category .select2").select2({ theme: "bootstrap", width: "100%" });
-  return $(".purchase-item .select2").select2({theme: "bootstrap", width: "100%"});
+  $(".purchase-category .select2").select2({ theme: "bootstrap-5", width: "100%" });
+  return $(".purchase-item .select2").select2({theme: "bootstrap-5", width: "100%"});
 });
 
 $(document).on('click', '.add-purchase-detail-row', function(e) {
@@ -170,7 +170,7 @@ $(document).on("change", "#category", function() {
     item_element.removeAttr('disabled');
   }
 
-  return $(".purchase-item .select2").select2({theme: "bootstrap", width: "100%"});
+  return $(".purchase-item .select2").select2({theme: "bootstrap-5", width: "100%"});
 });
 
 $(document).on("change", ".purchase-detail-row .item", function() {
@@ -191,7 +191,7 @@ $(document).on("change", ".purchase-detail-row .quantity", function() {
 $(document).on("click", ".toggle-shipment-table", function(event) {
   event.preventDefault();
   const purchaseShipmentRow = $(this).parents(".purchase-detail-row").next();
-  return purchaseShipmentRow.toggleClass("hidden");
+  return purchaseShipmentRow.toggleClass("d-none");
 });
 
 $(document).on("click", ".add-purchase-shipment-row", function(e) {

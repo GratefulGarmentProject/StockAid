@@ -1,6 +1,6 @@
 <div class="row">
-  <div class="col-sm-6">
-    <div class="form-group">
+  <div class="col-md-6">
+    <div class="mb-3">
       <%= f.label :name %>
       <%= f.text_field :name, class: "form-control", data: { guard: "required" } %>
     </div>
@@ -11,13 +11,13 @@
 
 <% @programs.each_with_index do |program, i| %>
   <div class="row">
-    <div class="col-sm-6">
-      <div class="form-group">
+    <div class="col-md-6">
+      <div class="mb-3">
         <%= label_tag "item_program_ratio[program_ratio[#{program.id}]]", program.name %>
 
         <div class="input-group">
           <%= text_field_tag "item_program_ratio[program_ratio[#{program.id}]]", f.object.program_percentage(program), class: "form-control", data: { guard: "required float programsAddTo100", guard_float_min: 0.0, guard_float_max: 100.0 } %>
-          <span class="input-group-addon">%</span>
+          <span class="input-group-text">%</span>
         </div>
 
         <% if i == @programs.size - 1 %>
@@ -28,28 +28,28 @@
   </div>
 <% end %>
 
-<div class="panel-group">
+<div class="mb-3">
   <% if f.object.ordered_unapplied_items_by_category.present? %>
-    <div class="panel panel-default" id="unapplied-to-items-accordion">
-      <div class="panel-heading">
-        <h4 class="panel-title" data-toggle="collapse" data-parent="#unapplied-to-items-accordion" href="#apply-to-items" style="cursor: pointer;">
+    <div class="card" id="unapplied-to-items-accordion">
+      <div class="card-header">
+        <h4 class="card-title mb-0" data-bs-toggle="collapse" data-bs-target="#apply-to-items" style="cursor: pointer;">
           Apply to up to <%= f.object.ordered_unapplied_items_with_category.size %> new items ...
         </h4>
       </div>
 
-      <div id="apply-to-items" class="panel-collapse collapse" role="tabpanel">
-        <div class="panel-body">
-          <div class="panel-group">
+      <div id="apply-to-items" class="collapse" role="tabpanel">
+        <div class="card-body">
+          <div class="mb-3">
             <% f.object.ordered_unapplied_items_by_category.each do |category, items| %>
-              <div class="panel panel-default apply-to-items-checkbox-parent" id="apply-to-items-category-<%= category.id %>-accordion">
-                <div class="panel-heading">
-                  <h5 class="panel-title" data-toggle="collapse" data-parent="#apply-to-items-category-<%= category.id %>-accordion" href="#apply-to-items-category-<%= category.id %>" style="cursor: pointer;">
-                    <button type="button" class="check-all btn btn-default" data-toggle="tooltip" data-check-all-target="#apply-to-items-category-<%= category.id %>" title="Check All">
-                      <i class="glyphicon glyphicon-check"></i>
+              <div class="card apply-to-items-checkbox-parent" id="apply-to-items-category-<%= category.id %>-accordion">
+                <div class="card-header">
+                  <h5 class="card-title mb-0" data-bs-toggle="collapse" data-bs-target="#apply-to-items-category-<%= category.id %>" style="cursor: pointer;">
+                    <button type="button" class="check-all btn btn-outline-secondary" data-bs-toggle="tooltip" data-check-all-target="#apply-to-items-category-<%= category.id %>" title="Check All">
+                      <i class="bi bi-check-square"></i>
                     </button>
 
-                    <button type="button" class="uncheck-all btn btn-default" data-toggle="tooltip" data-uncheck-all-target="#apply-to-items-category-<%= category.id %>" title="Uncheck All">
-                      <i class="glyphicon glyphicon-unchecked"></i>
+                    <button type="button" class="uncheck-all btn btn-outline-secondary" data-bs-toggle="tooltip" data-uncheck-all-target="#apply-to-items-category-<%= category.id %>" title="Uncheck All">
+                      <i class="bi bi-square"></i>
                     </button>
 
                     <%= category.description %> - <%= items.size %> items ...
@@ -57,13 +57,13 @@
                   </h5>
                 </div>
 
-                <div id="apply-to-items-category-<%= category.id %>" class="panel-collapse collapse" role="tabpanel">
-                  <div class="panel-body">
+                <div id="apply-to-items-category-<%= category.id %>" class="collapse" role="tabpanel">
+                  <div class="card-body">
                     <ul class="list-unstyled">
                       <% items.each do |item| %>
-                        <div class="checkbox">
-                          <label>
-                            <%= check_box_tag "item_program_ratio[apply_to[#{item.id}]]", "true", false, class: "apply-to-items-checkbox" %>
+                        <div class="form-check">
+                          <label class="form-check-label">
+                            <%= check_box_tag "item_program_ratio[apply_to[#{item.id}]]", "true", false, class: "form-check-input apply-to-items-checkbox" %>
                             <%= item.description %>
                           </label>
                         </div>
@@ -80,26 +80,26 @@
   <% end %>
 
   <% if f.object.ordered_items_by_category.present? %>
-    <div class="panel panel-default" id="applied-to-items-accordion">
-      <div class="panel-heading">
-        <h4 class="panel-title" data-toggle="collapse" data-parent="#applied-to-items-accordion" href="#applied-to-items" style="cursor: pointer;">
+    <div class="card" id="applied-to-items-accordion">
+      <div class="card-header">
+        <h4 class="card-title mb-0" data-bs-toggle="collapse" data-bs-target="#applied-to-items" style="cursor: pointer;">
           Currently applied to <%= f.object.ordered_items_with_category.size %> items ...
         </h4>
       </div>
 
-      <div id="applied-to-items" class="panel-collapse collapse" role="tabpanel">
-        <div class="panel-body">
-          <div class="panel-group">
+      <div id="applied-to-items" class="collapse" role="tabpanel">
+        <div class="card-body">
+          <div class="mb-3">
             <% f.object.ordered_items_by_category.each do |category, items| %>
-              <div class="panel panel-default" id="applied-to-items-category-<%= category.id %>-accordion">
-                <div class="panel-heading">
-                  <h5 class="panel-title" data-toggle="collapse" data-parent="#applied-to-items-category-<%= category.id %>-accordion" href="#applied-to-items-category-<%= category.id %>" style="cursor: pointer;">
+              <div class="card" id="applied-to-items-category-<%= category.id %>-accordion">
+                <div class="card-header">
+                  <h5 class="card-title mb-0" data-bs-toggle="collapse" data-bs-target="#applied-to-items-category-<%= category.id %>" style="cursor: pointer;">
                     <%= category.description %> - <%= items.size %> items ...
                   </h5>
                 </div>
 
-                <div id="applied-to-items-category-<%= category.id %>" class="panel-collapse collapse" role="tabpanel">
-                  <div class="panel-body">
+                <div id="applied-to-items-category-<%= category.id %>" class="collapse" role="tabpanel">
+                  <div class="card-body">
                     <ul class="list-unstyled">
                       <% items.each do |item| %>
                         <li><%= item.description %></lli>

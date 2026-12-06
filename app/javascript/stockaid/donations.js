@@ -37,7 +37,7 @@ $(document).on("change", "#donor-selector", function(event) {
 
       $("#external-type").select2({
         placeholder: "Select a type",
-        theme: "bootstrap",
+        theme: "bootstrap-5",
         width: "100%"
       });
 

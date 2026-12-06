@@ -29,9 +29,9 @@ class SurveyOrganizationRequest < ApplicationRecord
     if answered
       nil
     elsif skipped
-      "warning"
+      "table-warning"
     else
-      "danger"
+      "table-danger"
     end
   end
 end

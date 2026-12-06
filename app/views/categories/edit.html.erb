@@ -1,7 +1,7 @@
 <% content_for :title, "#{controller.action_name.humanize} Category" %>
 <% content_for :tabs, render("items/tabs") %>
 
-<% content_for :content_size, "col-sm-9 col-md-10" %>
+<% content_for :content_size, "col-md-9 col-lg-10" %>
 
 <% content_for :sidebar do %>
   <%= render "common/category_nav" %>
@@ -11,12 +11,12 @@
   <h4><%= controller.action_name.humanize %> Category</h4>
 
   <%= form_for @category do |f| %>
-    <div class="form-group">
+    <div class="mb-3">
       <%= f.label 'Description:' %>
       <%= f.text_field :description, class: "form-control" %>
     </div>
     <%= f.submit "Save", class: "btn btn-primary" %>
-    <%= link_to "Cancel", items_path(category_id: @category.id), type: "button", class: "btn btn-default" %>
-    <%= link_to "Delete", category_path(@category), method: :delete, class: "btn btn-danger pull-right", data: confirm(title: "Deleting Category: #{@category.description}") if @category.persisted? %>
+    <%= link_to "Cancel", items_path(category_id: @category.id), type: "button", class: "btn btn-outline-secondary" %>
+    <%= link_to "Delete", category_path(@category), method: :delete, class: "btn btn-danger float-end", data: confirm(title: "Deleting Category: #{@category.description}") if @category.persisted? %>
   <% end %>
 <% end %>

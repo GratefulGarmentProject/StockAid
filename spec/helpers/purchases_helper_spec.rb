@@ -79,6 +79,7 @@ RSpec.describe PurchasesHelper, type: :helper do
     it "wraps button with disabled tooltip for unsynced vendor" do
       html = helper.close_purchase_button(received_purchase_unsynced)
       expect(html).to include("Please sync the vendor to be able to close.")
+      expect(html).to include('data-bs-toggle="tooltip"')
     end
   end
 

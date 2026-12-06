@@ -4,7 +4,7 @@
 <% content_for :content do %>
   <% if current_user.can_edit_item_program_ratios? %>
     <h4 class="button-height">
-      <%= link_to "Create Ratio", new_item_program_ratio_path, class: "btn btn-primary bottom15 pull-right" %>
+      <%= link_to "Create Ratio", new_item_program_ratio_path, class: "btn btn-primary bottom15 float-end" %>
     </h4>
   <% end %>
 
@@ -14,8 +14,8 @@
         <th class="sort-asc">Name</th>
 
         <% @programs.each do |program| %>
-          <th class="col-xs-1">
-            <span title="<%= program.name %>" data-toggle="tooltip">
+          <th class="col-1">
+            <span title="<%= program.name %>" data-bs-toggle="tooltip">
               <%= program.initialized_name %>
             </span>
           </th>

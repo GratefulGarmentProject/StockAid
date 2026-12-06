@@ -40,8 +40,8 @@
     <span id="order_value"><%= number_to_currency(order.value, precision: 2) %></span>
   </p>
 
-  <div class="form-group">
-    <label class="control-label" for="order_notes">Notes:</label>
+  <div class="mb-3">
+    <label class="form-label" for="order_notes">Notes:</label>
     <%= text_area :order, :notes, class: 'form-control' %>
   </div>
 <% end %>

@@ -2,9 +2,9 @@
 
 <% content_for :content do %>
   <div class="row">
-    <div class="col-xs-12">
-      <div class="pull-right">
-        <button type="button" class="btn btn-default load-netsuite-assigned-counties">Fetch NetSuite Counties</button>
+    <div class="col-12">
+      <div class="float-end">
+        <button type="button" class="btn btn-outline-secondary load-netsuite-assigned-counties">Fetch NetSuite Counties</button>
         <%= link_to "New County", new_county_path, class: "btn btn-primary" %>
       </div>
     </div>
@@ -33,8 +33,8 @@
           <td class="netsuite-county" data-external-id="<%= county.external_id %>"></td>
 
           <td>
-            <%= link_to edit_county_path(county), class: "btn btn-default btn-xs" do %>
-              <i class="glyphicon glyphicon-pencil"></i>
+            <%= link_to edit_county_path(county), class: "btn btn-outline-secondary btn-sm" do %>
+              <i class="bi bi-pencil"></i>
             <% end %>
           </td>
         </tr>

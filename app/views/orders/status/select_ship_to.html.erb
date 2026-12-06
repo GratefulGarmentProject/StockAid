@@ -2,32 +2,32 @@
 
 <% content_for :content do %>
   <%= form_for @order, method: :patch, data: { live_guarded: true } do |f| %>
-    <div class="row form-group">
-      <div class="col-xs-5">
-        <%= f.label 'Ship to name:', class: "control-label" %>
+    <div class="row mb-3">
+      <div class="col-5">
+        <%= f.label 'Ship to name:', class: "form-label" %>
         <%= f.text_field :ship_to_name, class: "form-control", data: { guard: "required" } %>
       </div>
 
-      <div class="col-xs-7">
-        <%= f.label 'Click to insert:', class: "control-label" %>
+      <div class="col-7">
+        <%= f.label 'Click to insert:', class: "form-label" %>
       </div>
 
-      <div class="col-xs-7">
+      <div class="col-7">
         <div class="btn-group">
           <% current_user.ship_to_names(@order).each do |name| %>
-            <%= button_tag name, type: "button", class: "btn btn-default suggested-name" %>
+            <%= button_tag name, type: "button", class: "btn btn-outline-secondary suggested-name" %>
           <% end %>
         </div>
       </div>
     </div>
 
-    <div class="row form-group">
-      <div class="col-xs-5">
-        <%= f.label 'Ship to Address:', class: "control-label" %>
+    <div class="row mb-3">
+      <div class="col-5">
+        <%= f.label 'Ship to Address:', class: "form-label" %>
         <%= f.select  :ship_to_address,
                       @order.ship_to_addresses,
                       { include_blank: "Select an Address..." },
-                      class: "form-control", data: { guard: "required" } %>
+                      class: "form-select", data: { guard: "required" } %>
       </div>
     </div>
 

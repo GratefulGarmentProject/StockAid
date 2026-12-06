@@ -8,7 +8,7 @@
   <input type="hidden" id="data-order" data-value="<%= @order.to_json %>" />
   <input type="hidden" id="data-valid-carriers" data-value="<%= TrackingDetail.valid_carriers.to_json %>" />
 
-  <div class="hidden-print">
+  <div class="d-print-none">
     <%# Used by allowedProgram guard to verify the organization has access to the items %>
     <input type="hidden" id="order_organization_id" value="<%= @order.organization_id %>" />
 
@@ -26,10 +26,10 @@
   </div>
 
   <%# Printed Document %>
-  <div class="visible-print-block">
+  <div class="d-none d-print-block">
     <div class="row">
-      <div class="col-xs-6">
-        <img width="250px" class="img-responsive" src="<%= path_to_image("header-logo.png") %>" />
+      <div class="col-6">
+        <img width="250px" class="img-fluid" src="<%= path_to_image("header-logo.png") %>" />
         <p>
           <%= Rails.application.config.contact_street_address_line %><br/>
           <%= Rails.application.config.contact_city_line %><br/>
@@ -38,7 +38,7 @@
         </p>
       </div>
 
-      <div class="col-xs-6">
+      <div class="col-6">
         <h2>PACKING SLIP</h2>
         <p>Date: <%= Time.zone.now.strftime("%m/%d/%Y") %></p>
         <p>Organization ID: <%= @order.unscoped_organization.id %></p>
@@ -50,7 +50,7 @@
     </div>
 
     <div class="row">
-      <div class="col-xs-6">
+      <div class="col-6">
         <h2>Ship To:</h2>
         <p>
           <%= @order.ship_to_name %><br/>
@@ -60,7 +60,7 @@
       </div>
 
       <% if @order.notes.present? %>
-        <div class="col-xs-6">
+        <div class="col-6">
           <h4>Notes:</h4>
           <p><%= @order.notes %></p>
         </div>
@@ -123,14 +123,14 @@
     <% end %>
 
     <div class="return-label avoid-page-break">
-      <div class="col-xs-8 col-xs-offset-2">
+      <div class="col-8 offset-2">
         <h3>RETURN LABEL</h3>
         <hr class="dashed" />
       </div>
 
-      <div class="panel panel-default col-xs-8 col-xs-offset-2">
-        <div class="panel-body">
-          <div class="col-xs-12">
+      <div class="card col-8 offset-2">
+        <div class="card-body">
+          <div class="col-12">
             From:
 
             <div class="from-address">
@@ -139,7 +139,7 @@
               <%= @order.ship_to_address %>
             </div>
           </div>
-          <div class="pull-right col-xs-8 col-xs-offset-4">
+          <div class="float-end col-8 offset-4">
             <h3>
               To:
 

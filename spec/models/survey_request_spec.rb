@@ -26,7 +26,7 @@ describe SurveyRequest, type: :model do
 
   describe "#status_class" do
     it "returns 'danger' when incomplete" do
-      expect(open_request.status_class).to eq("danger")
+      expect(open_request.status_class).to eq("table-danger")
     end
 
     it "returns nil when complete" do

@@ -1,7 +1,7 @@
 <script type="text/x-tmpl" id="item-bin-row-template">
   <tr class="item-bin-row">
     <td>
-      <div class="form-group">
+      <div class="mb-3">
         {% var errorTargetId = "bin-selector-error-target-" + uniqueId(); %}
         <select name="item[bin_id][]" class="bin-selector" data-guard="required itembindupes"
                 data-guard-itembindupes-target="#{%= errorTargetId %}"
@@ -18,8 +18,8 @@
     </td>
 
     <td>
-      <button class="pull-right btn btn-danger btn-xs table-editable-delete">
-        <span class="glyphicon glyphicon-trash"></span>
+      <button class="float-end btn btn-danger btn-sm table-editable-delete">
+        <span class="bi bi-trash"></span>
       </button>
     </td>
   </tr>

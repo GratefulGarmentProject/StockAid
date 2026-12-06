@@ -1,7 +1,7 @@
 <% content_for :title, "Edit Item #{@item.description}" %>
 <% content_for :tabs, render("items/tabs") %>
 
-<% content_for :content_size, "col-sm-9 col-md-10" %>
+<% content_for :content_size, "col-md-9 col-lg-10" %>
 
 <% content_for :messages do %>
   <% if @item.deleted? %>
@@ -22,55 +22,55 @@
 
   <h4>
     <%= controller.action_name.humanize %> Item
-    <%= link_to '', edit_stock_item_path(@item), class: 'pull-right btn btn-default btn-xs glyphicon glyphicon-th-list', title: 'Edit Item Stock' if @item.persisted? %>
+    <%= link_to '', edit_stock_item_path(@item), class: 'float-end btn btn-outline-secondary btn-sm bi bi-list-ul', title: 'Edit Item Stock' if @item.persisted? %>
   </h4>
 
   <%= form_for @item, data: { live_guarded: true } do |f| %>
-    <div class="form-group">
+    <div class="mb-3">
       <%= f.label :category, 'Category:' %>
-      <%= f.collection_select(:category_id, Category.all, :id, :description, { include_blank: "Please choose ..." }, { class: "form-control", disabled: @item.deleted? }) %>
+      <%= f.collection_select(:category_id, Category.all, :id, :description, { include_blank: "Please choose ..." }, { class: "form-select", disabled: @item.deleted? }) %>
     </div>
 
-    <div class="form-group">
+    <div class="mb-3">
       <%= f.label :description, 'Description:' %>
       <%= f.text_field :description, class: "form-control", disabled: @item.deleted? %>
     </div>
 
     <div class="row">
-      <div class="col-xs-4">
-        <div class="form-group">
+      <div class="col-4">
+        <div class="mb-3">
           <%= f.label :value, 'Value:' %>
           <div class="input-group">
-            <span class="input-group-addon">$</span>
+            <span class="input-group-text">$</span>
             <%= f.text_field :value, value: number_to_currency(@item.value, unit: "", precision: 2), class: "form-control", disabled: @item.deleted?, data: { guard: "moneynodollar", guard_moneynodollar_min: "0.01" } %>
           </div>
         </div>
       </div>
 
       <% if @item.persisted? %>
-        <div class="col-xs-4">
-          <div class="form-group">
-            <%= f.label 'Quantity In Stock:', class: "control-label" %>
-            <p class="form-control-static"><%= @item.current_quantity %></p>
+        <div class="col-4">
+          <div class="mb-3">
+            <%= f.label 'Quantity In Stock:', class: "form-label" %>
+            <p class="form-control-plaintext"><%= @item.current_quantity %></p>
           </div>
         </div>
       <% else %>
-        <div class="col-xs-4">
-          <div class="form-group">
-            <%= f.label :current_quantity, 'Quantity in Stock:', class: "control-label" %>
+        <div class="col-4">
+          <div class="mb-3">
+            <%= f.label :current_quantity, 'Quantity in Stock:', class: "form-label" %>
             <%= f.text_field :current_quantity, class: "form-control" %>
           </div>
         </div>
       <% end %>
     </div>
 
-    <div class="form-group">
+    <div class="mb-3">
       <%= f.label "item_program_ratio_id", "Program Ratios:" %>
-      <%= f.collection_select(:item_program_ratio_id, ItemProgramRatio.order(:name).all, :id, :name, {}, { class: "form-control", disabled: @item.deleted? }) %>
+      <%= f.collection_select(:item_program_ratio_id, ItemProgramRatio.order(:name).all, :id, :name, {}, { class: "form-select", disabled: @item.deleted? }) %>
     </div>
 
     <div class="row">
-      <div class="col-xs-12">
+      <div class="col-12">
         <% Program.order(:name).to_a.each do |program| %>
           <div id="program-percent-container-<%= program.id %>" class="program-percent-container" style="display: none;">
             <span id="program-percent-<%= program.id %>"></span>% - <%= program.name %>
@@ -82,7 +82,7 @@
     <br />
 
     <div class="row">
-      <div class="col-xs-12">
+      <div class="col-12">
         <%= f.hidden_field :updating_bins, value: "true" %>
         <table id="item-bins-table" class="table table-hover table-striped table-editable" data-table-editable-allow-no-rows data-table-editable-row-template-id="item-bin-row-template">
           <thead>
@@ -100,21 +100,21 @@
     </div>
 
     <div class="row">
-      <div class="col-xs-12">
-        <div class="form-group">
-          <button type="button" class="btn btn-default table-editable-add" data-table-editable-for="item-bins-table">
-            <span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add Bin
+      <div class="col-12">
+        <div class="mb-3">
+          <button type="button" class="btn btn-outline-secondary table-editable-add" data-table-editable-for="item-bins-table">
+            <span class="bi bi-plus-lg" aria-hidden="true"></span> Add Bin
           </button>
         </div>
       </div>
     </div>
 
     <%= f.submit "Save", class: "btn btn-primary", disabled: @item.deleted? %>
-    <%= link_to "Cancel", cancel_new_item_path, type: "button", class: "btn btn-default" %>
+    <%= link_to "Cancel", cancel_new_item_path, type: "button", class: "btn btn-outline-secondary" %>
     <% if @item.deleted? %>
-      <%= link_to "Restore", restore_item_path, method: :patch, class: "btn btn-success pull-right", data: confirm(title: "Restoring Item: #{@item.description}") %>
+      <%= link_to "Restore", restore_item_path, method: :patch, class: "btn btn-success float-end", data: confirm(title: "Restoring Item: #{@item.description}") %>
     <% else %>
-      <%= link_to "Delete", @item, method: :delete, class: "btn btn-danger pull-right", data: confirm(title: "Deleting Item: #{@item.description}") if @item.persisted? %>
+      <%= link_to "Delete", @item, method: :delete, class: "btn btn-danger float-end", data: confirm(title: "Deleting Item: #{@item.description}") if @item.persisted? %>
     <% end %>
   <% end %>
 <% end %>

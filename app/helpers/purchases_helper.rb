@@ -25,7 +25,7 @@ module PurchasesHelper
     button = link_to "Sync to NetSuite",
                      sync_purchase_path(purchase),
                      class: css_class,
-                     data: { toggle: "tooltip" },
+                     data: { bs_toggle: "tooltip" },
                      method: :post
 
     if purchase.vendor.synced?
@@ -45,7 +45,7 @@ module PurchasesHelper
                         class: css_class,
                         title: "Change status from received to closed") do
       concat "Close Purchase "
-      concat tag.i(class: "glyphicon glyphicon-chevron-right")
+      concat tag.i(class: "bi bi-chevron-right")
     end
 
     if purchase.vendor.synced?
@@ -64,7 +64,7 @@ module PurchasesHelper
                         value: "receive_purchase",
                         class: css_class,
                         title: "Change status from shipped to received") do
-      concat tag.i(class: "glyphicon glyphicon-chevron-right")
+      concat tag.i(class: "bi bi-chevron-right")
       concat "Purchase Received"
     end
 
@@ -108,7 +108,7 @@ module PurchasesHelper
     end
 
     link_to "#", data: { ruby_obj_id: ruby_obj_id, fields: fields.delete("\n") },
-                 class: "btn btn-default add-#{association_name.to_s.singularize.tr('_', '-')}-fields", &block
+                 class: "btn btn-outline-secondary add-#{association_name.to_s.singularize.tr('_', '-')}-fields", &block
   end
 
   def link_to_remove_purchase_association_row(record)
@@ -178,6 +178,6 @@ module PurchasesHelper
   end
 
   def shared_delete_content
-    content_tag :span, nil, class: "glyphicon glyphicon-trash"
+    content_tag :span, nil, class: "bi bi-trash"
   end
 end

@@ -27,32 +27,32 @@
       <input name="auth_token" type="hidden" value="<%= @invite.auth_token %>" />
 
       <fieldset>
-        <div class="form-group">
-          <label class="control-label" for="user-organization">Organization</label>
-          <p class="form-control-static" id="user-organization">
+        <div class="mb-3">
+          <label class="form-label" for="user-organization">Organization</label>
+          <p class="form-control-plaintext" id="user-organization">
             <%= @invite.organization.name %>
           </p>
         </div>
 
-        <div class="form-group">
-          <label class="control-label" for="user-email">Email</label>
-          <p class="form-control-static" id="user-email">
+        <div class="mb-3">
+          <label class="form-label" for="user-email">Email</label>
+          <p class="form-control-plaintext" id="user-email">
             <%= @invite.email %>
           </p>
           <%= hidden_field :user, :email, value: @invite.email %>
         </div>
 
-        <div class="form-group">
-          <%= label :user, :name, class: "control-label" %>
+        <div class="mb-3">
+          <%= label :user, :name, class: "form-label" %>
           <%= text_field :user, :name, class: "form-control input-md", value: @invite.name, data: { guard: "required" } %>
         </div>
 
-        <div class="form-group">
+        <div class="mb-3">
           <%= label :user, :primary_number, t(:user_primary_number) %>
           <%= text_field :user, :primary_number, class: "form-control input-md", data: { guard: "required phoneUS different", guard_different_group: "phone" } %>
         </div>
 
-        <div class="form-group">
+        <div class="mb-3">
           <%= label :user, :secondary_number, t(:user_secondary_number) %>
           <%= text_field :user, :secondary_number, class: "form-control input-md", data: { guard: "phoneUS different", guard_different_group: "phone" } %>
         </div>

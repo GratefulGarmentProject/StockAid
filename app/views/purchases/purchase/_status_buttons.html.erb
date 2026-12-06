@@ -1,11 +1,11 @@
 <% if purchase.new_purchase? %>
   <button type="submit" name="purchase[status]" value="place_purchase" class="btn btn-primary" title="Change status from new to placed">
     Purchase Placed
-    <i class="glyphicon glyphicon-chevron-right"></i>
+    <i class="bi bi-chevron-right"></i>
   </button>
 <% elsif purchase.purchased? %>
   <button type="submit" name="purchase[status]" value="ship_purchase"  class="btn btn-primary" title="Change status from placed to shipped">
-    <i class="glyphicon glyphicon-chevron-right"></i>
+    <i class="bi bi-chevron-right"></i>
     Purchase Shipped
   </button>
 <% elsif purchase.shipped? %>

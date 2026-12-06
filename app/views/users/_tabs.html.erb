@@ -1,5 +1,5 @@
 <div class="row">
-  <div class="col-xs-6">
+  <div class="col-6">
     <ul class="nav nav-pills">
       <%= tab("Users", users_path, params[:controller] == "users" && params[:action] != "deleted") %>
 
@@ -15,8 +15,8 @@
   </div>
 
   <% if current_user.can_invite_user? || current_user.can_view_reports? %>
-    <div class="col-xs-6">
-      <div class="pull-right">
+    <div class="col-6">
+      <div class="float-end">
         <% if current_user.can_view_reports? && local_assigns[:export] %>
           <%= link_to "Export", export_users_path, class: "btn btn-primary", data: { turbolinks: false } %>
         <% end %>

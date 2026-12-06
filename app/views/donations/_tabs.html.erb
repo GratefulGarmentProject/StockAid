@@ -1,5 +1,5 @@
 <div class="row">
-  <div class="col-xs-6">
+  <div class="col-6">
     <ul class="nav nav-pills">
       <%= tab("Donations", donations_path, params[:controller] == "donations" && !%w[deleted closed].include?(params[:action])) %>
 
@@ -14,8 +14,8 @@
   </div>
 
   <% if current_user.can_create_donations? %>
-    <div class="col-xs-6">
-      <div class="pull-right">
+    <div class="col-6">
+      <div class="float-end">
         <%= link_to "New Donation", new_donation_path, class: "btn btn-primary" %>
       </div>
     </div>

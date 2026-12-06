@@ -24,7 +24,7 @@ class TableEditable {
   add() {
     const row = $(tmpl(this.table().data("table-editable-row-template-id"), { tableId: this.tableId }));
     this.table().find("tbody").append(row);
-    row.find("select").select2({theme: "bootstrap", width: "100%"});
+    row.find("select").select2({theme: "bootstrap-5", width: "100%"});
     return row;
   }
 

@@ -3,10 +3,10 @@
 <% content_for :content do %>
   <%= form_tag user_invitations_path, method: :post, data: { live_guarded: true } do %>
     <fieldset>
-      <div class="form-group">
-        <label class="control-label" for="invite-organization">Organization</label>
+      <div class="mb-3">
+        <label class="form-label" for="invite-organization">Organization</label>
         <div>
-          <select id="invite-organization" name="user[organization_id]" class="form-control input-md">
+          <select id="invite-organization" name="user[organization_id]" class="form-select input-md">
             <% current_user.organizations_with_permission_enabled(:can_invite_user_at?).each do |organization| %>
               <option value="<%= organization.id %>"><%= organization.name %></option>
             <% end %>
@@ -14,24 +14,24 @@
         </div>
       </div>
 
-      <div class="form-group">
-        <label class="control-label" for="invite-name">Name</label>
+      <div class="mb-3">
+        <label class="form-label" for="invite-name">Name</label>
         <div>
           <%= text_field_tag "user[name]", @user.name, class: "form-control input-md", data: { guard: "required" } %>
         </div>
       </div>
 
-      <div class="form-group">
-        <label class="control-label" for="invite-email">Email</label>
+      <div class="mb-3">
+        <label class="form-label" for="invite-email">Email</label>
         <div>
           <%= text_field_tag "user[email]", @user.email, class: "form-control input-md", data: guarded_field(@error_record, :organization_id, "required") %>
         </div>
       </div>
 
-      <div class="form-group">
-        <label class="control-label" for="invite-role">Role</label>
+      <div class="mb-3">
+        <label class="form-label" for="invite-role">Role</label>
         <div>
-          <select id="invite-role" name="user[role]" class="form-control input-md">
+          <select id="invite-role" name="user[role]" class="form-select input-md">
             <option value="none"><%= t "role.organization.none" %></option>
             <option value="admin"><%= t "role.organization.admin" %></option>
           </select>

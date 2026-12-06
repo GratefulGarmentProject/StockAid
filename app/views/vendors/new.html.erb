@@ -1,12 +1,12 @@
 <% content_for :title, "New Vendor" %>
 
-<% content_for :content_size, "col-sm-9 col-md-10" %>
+<% content_for :content_size, "col-md-9 col-lg-10" %>
 
 <% content_for :content do %>
   <div>
     <ul class="nav nav-pills" role="tablist">
-      <li id="manual-creation-tab" role="presentation" class="<%= "active" unless showing_tab?("netsuite-import") %>"><a href="#manual-creation" aria-controls="manual-creation" role="tab" data-toggle="pill">Create</a></li>
-      <li id="netsuite-import-tab" role="presentation" class="<%= "active" if showing_tab?("netsuite-import") %>"><a href="#netsuite-import" aria-controls="netsuite-import" role="tab" data-toggle="pill">Import From NetSuite</a></li>
+      <li id="manual-creation-tab" class="nav-item" role="presentation"><a href="#manual-creation" class="nav-link<%= " active" unless showing_tab?("netsuite-import") %>" aria-controls="manual-creation" role="tab" data-bs-toggle="pill">Create</a></li>
+      <li id="netsuite-import-tab" class="nav-item" role="presentation"><a href="#netsuite-import" class="nav-link<%= " active" if showing_tab?("netsuite-import") %>" aria-controls="netsuite-import" role="tab" data-bs-toggle="pill">Import From NetSuite</a></li>
     </ul>
 
     <br />
@@ -17,15 +17,15 @@
           <%= render partial: "vendors/vendor_form", locals: { fields: f } %>
           <%= f.submit "Save", class: "btn btn-primary" %>
           <%= f.button "Save and Export to NetSuite", id: "save_and_export", class: "btn btn-primary disable-on-external-id-change", type: "submit", name: "save_and_export_vendor", value: "true", data: { disable_with: "Save and Export to NetSuite" } %>
-          <%= link_to "Cancel", cancel_new_vendor_path, type: "button", class: "btn btn-default" %>
+          <%= link_to "Cancel", cancel_new_vendor_path, type: "button", class: "btn btn-outline-secondary" %>
         <% end %>
       </div>
 
       <div role="tabpanel" class="tab-pane <%= "active" if showing_tab?("netsuite-import") %>" id="netsuite-import">
         <%= form_tag netsuite_import_vendors_path, data: { live_guarded: true } do %>
           <div class="row">
-            <div class="col-xs-12 col-sm-3">
-              <div class="form-group">
+            <div class="col-12 col-md-3">
+              <div class="mb-3">
                 <label for="import_from_external_id">External Id</label>
                 <input type="number" class="form-control" id="import_from_external_id" name="external_id" data-guard="required" value="<%= @vendor.external_id %>" />
               </div>
@@ -33,9 +33,9 @@
           </div>
 
           <div class="row">
-            <div class="col-xs-12">
+            <div class="col-12">
               <input type="submit" class="btn btn-primary" value="Save" />
-              <%= link_to "Cancel", vendors_path, class: "btn btn-default" %>
+              <%= link_to "Cancel", vendors_path, class: "btn btn-outline-secondary" %>
             </div>
           </div>
         <% end %>

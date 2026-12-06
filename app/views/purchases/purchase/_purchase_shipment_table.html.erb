@@ -1,4 +1,4 @@
-<tr class="hidden purchase-shipments-table-container">
+<tr class="d-none purchase-shipments-table-container">
   <td colspan="4"></td>
   <td colspan="2">
     <table class="table purchase-shipments-table" data-shipment-table-for="<%= pd.id %>">
@@ -26,26 +26,26 @@
       <% if pd.purchase.rows_editable? %>
         <tfoot>
           <tr>
-            <td class="text-left">
+            <td class="text-start">
               <%= pd_f.hidden_field :overage_confirmed, value: 0, class: "overage-confirmed-value" %>
               Quantity remaining:
               <span class="displayed-quantity-remaining"><%= pd.quantity_remaining %></span>
             </td>
-            <td colspan="2" class="text-right">
+            <td colspan="2" class="text-end">
               <%= button_tag "Save", type: :submit, class: "btn btn-primary", title: "Save Changes" %>
 
               <%= button_tag type: "button",
-                             class: "btn btn-default add-purchase-shipment-row",
+                             class: "btn btn-outline-secondary add-purchase-shipment-row",
                              title: "Add Shipment Row",
                              data: { purchase_detail_id: pd.id, purchase_detail_index: pd_f.index } do %>
-                <span class="glyphicon glyphicon-plus"></span> Add Row
+                <span class="bi bi-plus-lg"></span> Add Row
               <% end %>
 
               <%= button_tag type: "button",
-                             class: "btn btn-default add-purchase-short-row",
+                             class: "btn btn-outline-secondary add-purchase-short-row",
                              title: "Add Shipment Shorted Row",
                              data: { purchase_detail_id: pd.id, purchase_detail_index: pd_f.index } do %>
-                <span class="glyphicon glyphicon-ban-circle"></span> Add Shorted Row
+                <span class="bi bi-slash-circle"></span> Add Shorted Row
               <% end %>
             </td>
             <td></td>

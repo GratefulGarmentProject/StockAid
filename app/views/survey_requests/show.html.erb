@@ -13,20 +13,20 @@
     <tbody>
       <% @survey_request.survey_organization_requests.each do |org_request| %>
         <tr class="<%= org_request.status_class %>">
-          <td><%= org_request.organization.name %> <%= link_to '<i class="glyphicon glyphicon-link"></i>'.html_safe, organization_path(org_request.organization, redirect_to: "survey_request", redirect_id: @survey_request.id) %></td>
+          <td><%= org_request.organization.name %> <%= link_to '<i class="bi bi-link-45deg"></i>'.html_safe, organization_path(org_request.organization, redirect_to: "survey_request", redirect_id: @survey_request.id) %></td>
           <td><%= org_request.status %></td>
 
           <td>
             <% if org_request.unanswered? %>
-              <%= link_to "Skip", skip_survey_request_answer_path(@survey_request, org_request), class: "btn btn-default btn-xs", method: :post, data: confirm(title: "Mark this organization as skipped") %>
-              <%= link_to "Answer", survey_request_answer_path(@survey_request, org_request, redirect_to: "survey_request", redirect_id: @survey_request.id), class: "btn btn-default btn-xs" %>
+              <%= link_to "Skip", skip_survey_request_answer_path(@survey_request, org_request), class: "btn btn-outline-secondary btn-sm", method: :post, data: confirm(title: "Mark this organization as skipped") %>
+              <%= link_to "Answer", survey_request_answer_path(@survey_request, org_request, redirect_to: "survey_request", redirect_id: @survey_request.id), class: "btn btn-outline-secondary btn-sm" %>
 
-              <%= link_to email_survey_request_path(@survey_request, org_request_id: org_request.id), class: "btn btn-default btn-xs" do %>
-                <i class="glyphicon glyphicon-envelope"></i>
+              <%= link_to email_survey_request_path(@survey_request, org_request_id: org_request.id), class: "btn btn-outline-secondary btn-sm" do %>
+                <i class="bi bi-envelope"></i>
               <% end %>
             <% elsif org_request.answered %>
-              <%= link_to "View", view_survey_request_answer_path(@survey_request, org_request), class: "btn btn-default btn-xs" %>
-              <%= link_to "Update", survey_request_answer_path(@survey_request, org_request, redirect_to: "survey_request", redirect_id: @survey_request.id), class: "btn btn-default btn-xs" %>
+              <%= link_to "View", view_survey_request_answer_path(@survey_request, org_request), class: "btn btn-outline-secondary btn-sm" %>
+              <%= link_to "Update", survey_request_answer_path(@survey_request, org_request, redirect_to: "survey_request", redirect_id: @survey_request.id), class: "btn btn-outline-secondary btn-sm" %>
             <% end %>
           </td>
         </tr>
@@ -42,6 +42,6 @@
   </table>
 
   <p>
-    <%= link_to "Back", survey_requests_path, class: "btn btn-default" %>
+    <%= link_to "Back", survey_requests_path, class: "btn btn-outline-secondary" %>
   </p>
 <% end %>

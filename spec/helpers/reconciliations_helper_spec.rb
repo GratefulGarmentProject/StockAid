@@ -8,7 +8,7 @@ RSpec.describe ReconciliationsHelper, type: :helper do
       double(
         warning_text: "No count sheets",
         warning_count_sheet_id: nil,
-        row_css_class: "danger"
+        row_css_class: "table-danger"
       )
     end
 
@@ -16,7 +16,7 @@ RSpec.describe ReconciliationsHelper, type: :helper do
       double(
         warning_text: "Uncounted bins",
         warning_count_sheet_id: 99,
-        row_css_class: "warning",
+        row_css_class: "table-warning",
         reconciliation: inventory_reconciliations(:in_progress_reconciliation)
       )
     end
@@ -24,8 +24,9 @@ RSpec.describe ReconciliationsHelper, type: :helper do
     it "renders a tr tag with tooltip data attributes" do
       result = helper.reconciliation_delta_table_row(delta_without_link) { "content" }
       expect(result).to include("<tr")
-      expect(result).to include("tooltip")
-      expect(result).to include("No count sheets")
+      expect(result).to include('data-bs-toggle="tooltip"')
+      expect(result).to include('data-bs-title="No count sheets"')
+      expect(result).to include('class="table-danger"')
     end
 
     it "includes an href when warning_count_sheet_id is present" do
@@ -41,12 +42,12 @@ RSpec.describe ReconciliationsHelper, type: :helper do
 
     it "returns an up arrow icon for positive changes" do
       result = helper.changed_amount_icon(positive_delta)
-      expect(result).to include("triangle-top")
+      expect(result).to include("bi-caret-up-fill")
     end
 
     it "returns a down arrow icon for negative changes" do
       result = helper.changed_amount_icon(negative_delta)
-      expect(result).to include("triangle-bottom")
+      expect(result).to include("bi-caret-down-fill")
     end
 
     it "returns nil for no change" do

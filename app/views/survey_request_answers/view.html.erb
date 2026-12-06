@@ -11,5 +11,5 @@
   </h3>
 
   <%= render partial: "surveys/survey_answers", locals: { survey: @survey, revision: @revision, answers: @answers } %>
-  <%= link_to "Done", survey_request_path(@survey_request), class: "btn btn-default" %>
+  <%= link_to "Done", survey_request_path(@survey_request), class: "btn btn-outline-secondary" %>
 <% end %>

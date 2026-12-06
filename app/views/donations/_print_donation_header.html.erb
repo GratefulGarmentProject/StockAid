@@ -1,6 +1,6 @@
 <%# Printed Document Only %>
-<div class="col-xs-6">
-  <img width="250px" class="img-responsive" src="<%= path_to_image("header-logo.png") %>" />
+<div class="col-6">
+  <img width="250px" class="img-fluid" src="<%= path_to_image("header-logo.png") %>" />
   <p>
     <%= Rails.application.config.contact_street_address_line %><br/>
     <%= Rails.application.config.contact_city_line %><br/>
@@ -9,12 +9,12 @@
   </p>
 </div>
 
-<div class="col-xs-6 text-right">
+<div class="col-6 text-end">
   <h2>IN-KIND<br/>DONATION RECEIPT</h2>
   <p>Date: <%= donation.formatted_donation_date %></p>
 </div>
 
-<div class="col-xs-12">
+<div class="col-12">
   <p class="small">
     The Grateful Garment Project thanks you for your in-kind donation of new
     unused items (listed below). Your donation will help us return dignity to
@@ -27,7 +27,7 @@
   </p>
 </div>
 
-<div class="col-xs-12">
+<div class="col-12">
   <table class="table">
     <thead>
       <tr>

@@ -1,9 +1,9 @@
 <% content_for :title, "Price Point Variance Report" %>
 
-<% content_for :content_size, "col-sm-9 col-md-10" %>
+<% content_for :content_size, "col-md-9 col-lg-10" %>
 
 <% content_for :sidebar do %>
-  <ul class="nav nav-pills nav-stacked" role="tablist">
+  <ul class="nav nav-pills flex-column" role="tablist">
     <%= tab("All Vendors", price_point_variance_reports_path(status_filter: params[:status_filter].presence), params[:vendor].blank?) %>
   </ul>
 
@@ -20,17 +20,17 @@
 <% content_for :content do %>
   <div class="tab-content">
     <div class="row">
-      <div class="col-xs-12">
-        <%= form_tag "", method: :get, class: "form-inline pull-right" do %>
+      <div class="col-12">
+        <%= form_tag "", method: :get, class: "d-flex flex-wrap align-items-center gap-2 float-end" do %>
           <%= hidden_field_tag :vendor_id, params[:vendor_id] if params[:vendor_id].present? %>
 
-          <select class="form-control" name="status_filter">
+          <select class="form-select w-auto" name="status_filter">
             <option value="closed_only" <%= "selected" if (params[:status_filter] || "closed_only") == "closed_only" %>>Closed only</option>
             <option value="breakdown_by_status" <%= "selected" if params[:status_filter] == "breakdown_by_status" %>>Breakdown by status</option>
           </select>
 
           <%= render partial: "report_date_filters" %>
-          <input type="submit" value="Filter" class="btn btn-default" />
+          <input type="submit" value="Filter" class="btn btn-outline-secondary" />
         <% end %>
       </div>
     </div>
@@ -42,7 +42,7 @@
     <% end %>
 
     <div class="row">
-      <div class="col-xs-12">
+      <div class="col-12">
         <table class="table table-striped table-responsive data-table">
           <thead>
             <tr>

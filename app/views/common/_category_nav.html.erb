@@ -7,7 +7,7 @@
   end
 
 %>
-<ul id="category_nav" class="nav nav-pills nav-stacked">
+<ul id="category_nav" class="nav nav-pills flex-column">
   <%= tab("All Items", local_assigns.fetch(:path, items_path), all_items_selected) %>
 
   <% @categories.each do |category| %>
@@ -19,6 +19,6 @@
 
 <% if current_user.can_view_and_edit_items? && !local_assigns[:only_categories] %>
   <div class="top15">
-    <%= link_to "Create Category", new_category_path, class: "btn btn-primary btn-block" %>
+    <%= link_to "Create Category", new_category_path, class: "btn btn-primary w-100" %>
   </div>
 <% end %>

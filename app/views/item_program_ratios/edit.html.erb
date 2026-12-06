@@ -10,7 +10,7 @@
       <%= link_to "Cancel", item_program_ratios_path, class: "btn btn-link" %>
 
       <% if @ratio.items.count.zero? %>
-        <%= link_to "Delete", @ratio, method: :delete, class: "btn btn-danger pull-right", data: confirm(title: "Deleting Program Ratio: #{@ratio.name}") %>
+        <%= link_to "Delete", @ratio, method: :delete, class: "btn btn-danger float-end", data: confirm(title: "Deleting Program Ratio: #{@ratio.name}") %>
       <% end %>
     </div>
   <% end %>

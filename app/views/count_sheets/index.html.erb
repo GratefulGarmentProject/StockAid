@@ -24,11 +24,11 @@
           <td><%= sheet.bin.label %></td>
           <td>
             <%# The hidden span is so the column can be sorted %>
-            <span class="hidden"><%= "not" unless sheet.complete? %> complete</span>
+            <span class="d-none"><%= "not" unless sheet.complete? %> complete</span>
             <% if sheet.complete? %>
-              <i class="text-success glyphicon glyphicon-ok"></i>
+              <i class="text-success bi bi-check-lg"></i>
             <% else %>
-              <i class="text-danger glyphicon glyphicon-remove"></i>
+              <i class="text-danger bi bi-x-lg"></i>
             <% end %>
           </td>
         </tr>
@@ -37,7 +37,7 @@
   </table>
 
   <div class="row">
-    <div class="col-xs-12">
+    <div class="col-12">
       <%= button_to "Delete Unnecessary Sheets", unnecessary_inventory_reconciliation_count_sheets_path(@reconciliation), method: :delete, class: "btn btn-danger", data: confirm(title: "Delete Count Sheets With No Data") %>
     </div>
   </div>

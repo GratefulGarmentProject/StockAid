@@ -2,31 +2,31 @@
 
 <% content_for :content do %>
   <div class="row">
-    <div class="col-xs-12">
-      <form class="form-inline">
+    <div class="col-12">
+      <form>
         <%= form_tag inventory_adjustments_reports_path, method: "get" do %>
           <div class="row">
             <% Reports::InventoryAdjustments::FILTERABLE_REASONS.each do |reason| %>
-              <div class="col-xs-12 col-sm-3 col-lg-2">
-                <div class="checkbox">
-                  <label><%= check_box_tag "reasons[]", reason, params.fetch(:reasons, []).include?(reason) %> <%= Reports::InventoryAdjustments.reason_label(reason).pluralize %></label>
+              <div class="col-12 col-md-3 col-xl-2">
+                <div class="form-check">
+                  <label class="form-check-label"><%= check_box_tag "reasons[]", reason, params.fetch(:reasons, []).include?(reason), class: "form-check-input" %> <%= Reports::InventoryAdjustments.reason_label(reason).pluralize %></label>
                 </div>
               </div>
             <% end %>
           </div>
 
           <div class="row">
-            <div class="col-xs-12">
-              <div class="pull-right">
-                <%= select_tag :style, options_for_select([["Condensed", "condensed"], ["Full", "full"]], selected: @report.selected_style), class: "form-control" %>
+            <div class="col-12">
+              <div class="d-flex flex-wrap align-items-center gap-2 float-end">
+                <%= select_tag :style, options_for_select([["Condensed", "condensed"], ["Full", "full"]], selected: @report.selected_style), class: "form-select w-auto" %>
 
-                <%= label_tag :date, "Start Date", class: "control-label" %>
+                <%= label_tag :date, "Start Date", class: "mb-0" %>
                 <%= text_field_tag :start_date, params[:start_date], data: { provide: "datepicker" } %>
 
-                <%= label_tag :date, "End Date", class: "control-label" %>
+                <%= label_tag :date, "End Date", class: "mb-0" %>
                 <%= text_field_tag :end_date, params[:end_date], data: { provide: "datepicker" } %>
 
-                <%= submit_tag "Filter", class: "btn btn-default" %>
+                <%= submit_tag "Filter", class: "btn btn-outline-secondary" %>
                 <%= submit_tag "Export", name: "csv", class: "btn btn-primary", data: { disable_with: false } %>
               </div>
             </div>
@@ -55,7 +55,7 @@
 
     <tbody>
       <% @report.each do |row| %>
-        <tr title="<%= row.edit_description %>" data-toggle="tooltip">
+        <tr title="<%= row.edit_description %>" data-bs-toggle="tooltip">
           <td><%= row.item_description %></td>
           <td><%= row.reason %></td>
           <td class="text-center"><%= row.amount %></td>

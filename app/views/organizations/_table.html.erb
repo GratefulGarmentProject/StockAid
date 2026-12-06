@@ -27,7 +27,7 @@
           <td><%= organization.phone_number %></td>
           <td><%= organization.email %></td>
           <td>
-            <span title="<%= organization.programs.map(&:name).sort.to_sentence %>" data-toggle="tooltip">
+            <span title="<%= organization.programs.map(&:name).sort.to_sentence %>" data-bs-toggle="tooltip">
               <%= organization.programs.map(&:initialized_name).sort.to_sentence %>
             </span>
           </td>
@@ -37,9 +37,9 @@
           <% end %>
 
           <% if current_user.can_delete_and_restore_organizations? %>
-            <td class="col-xs-1">
+            <td class="col-1">
               <%= link_to "", organization_path(organization), method: :delete,
-                  class: 'btn btn-danger btn-xs glyphicon glyphicon-trash pull-right',
+                  class: 'btn btn-danger btn-sm bi bi-trash float-end',
                   data: confirm(title: "Deleting Organization: #{organization.name}") if organization.persisted? %>
             </td>
           <% end %>

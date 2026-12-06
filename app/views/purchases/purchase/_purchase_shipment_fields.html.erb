@@ -1,6 +1,6 @@
 <tr class="purchase-shipment-row" data-id="<%= record.id %>">
   <td>
-    <div class="form-group">
+    <div class="mb-3">
       <%= form.text_field :quantity_received,
                           type: "number", min: 1, placeholder: "Enter number",
                           disabled: record.persisted?,
@@ -12,7 +12,7 @@
   <td></td>
 
   <td>
-    <div class="form-group">
+    <div class="mb-3">
       <%= form.text_field :received_date,
                           value: (record.received_date || Date.today).strftime("%Y-%m-%d"),
                           disabled: record.persisted?,

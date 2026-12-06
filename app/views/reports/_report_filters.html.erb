@@ -1,6 +1,6 @@
 <div class="row">
-  <div class="col-xs-12">
-    <%= form_tag "", method: :get, class: "form-inline pull-right" do %>
+  <div class="col-12">
+    <%= form_tag "", method: :get, class: "d-flex flex-wrap align-items-center gap-2 float-end" do %>
       <% if local_assigns[:additional_params] %>
         <% additional_params.each do |k, v| %>
           <%= hidden_field_tag k, v %>
@@ -8,7 +8,7 @@
       <% end %>
 
       <%= render partial: "report_date_filters" %>
-      <input type="submit" value="Filter" class="btn btn-default" />
+      <input type="submit" value="Filter" class="btn btn-outline-secondary" />
     <% end %>
   </div>
 </div>

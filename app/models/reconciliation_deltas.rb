@@ -234,9 +234,9 @@ class ReconciliationDeltas
 
     def row_css_class
       if error?
-        "danger"
+        "table-danger"
       elsif warning?
-        "warning"
+        "table-warning"
       end
     end
   end

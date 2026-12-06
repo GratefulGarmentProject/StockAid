@@ -4,11 +4,11 @@
   <%= render partial: "organizations/tabs" %>
 
   <div class="row">
-    <div class="col-sm-4">
+    <div class="col-md-4">
       <%= form_tag by_program_organizations_path, method: :get do %>
         <%= select_tag "program",
                        options_from_collection_for_select(@programs, :id, :name, @selected_program.id),
-                       class: "auto-submit form-control" %>
+                       class: "auto-submit form-select" %>
       <% end %>
     </div>
   </div>

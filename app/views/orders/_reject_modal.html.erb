@@ -2,15 +2,15 @@
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
         <h4 class="modal-title">Reject Order</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
 
       <div class="modal-body">
         <h4>Edit Rejection Email</h4>
 
-        <div class="well">
-          <p class="col-xs-12">
+        <div class="bg-body-tertiary border rounded p-3 mb-3">
+          <p class="col-12">
             <img width="400px" src="http://gratefulgarment.org/wp-content/themes/FoundationPress-master/assets/img/header-logo.png">
           </p>
 
@@ -46,7 +46,7 @@
       </div>
 
       <div class="modal-footer">
-        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
         <button type="submit" name="order[status]" value="reject" class="btn btn-danger">Reject &amp; Send</button>
       </div>
     </div>

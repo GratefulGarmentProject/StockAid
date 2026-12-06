@@ -4,7 +4,7 @@
 <% content_for :content do %>
   <% if current_user.can_edit_programs? %>
     <h4 class="button-height">
-      <%= link_to "Create Program", new_program_path, class: "btn btn-primary bottom15 pull-right" %>
+      <%= link_to "Create Program", new_program_path, class: "btn btn-primary bottom15 float-end" %>
     </h4>
   <% end %>
 

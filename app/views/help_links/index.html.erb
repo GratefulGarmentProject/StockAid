@@ -3,18 +3,18 @@
 <% content_for :content do %>
   <%= form_for HelpLink.new, data: { live_guarded: true }, method: :post do |f| %>
     <div class="row">
-      <div class="col-xs-6">
-        <div class="form-group">
-          <label class="control-label" for="help-link-label">Link Label</label>
+      <div class="col-6">
+        <div class="mb-3">
+          <label class="form-label" for="help-link-label">Link Label</label>
           <input type="text" class="form-control" id="help-link-label" name="label" placeholder="Label for the link" data-guard="required" autocomplete="off" />
         </div>
       </div>
     </div>
 
     <div class="row">
-      <div class="col-xs-6">
-        <div class="form-group">
-          <label class="control-label" for="help-link-url">Link URL</label>
+      <div class="col-6">
+        <div class="mb-3">
+          <label class="form-label" for="help-link-url">Link URL</label>
           <input type="text" class="form-control" id="help-link-url" name="url" placeholder="URL for the link" data-guard="required" autocomplete="off" />
         </div>
       </div>
@@ -41,10 +41,10 @@
           <td><%= link_to help_link.url, help_link.url %></td>
 
           <td>
-            <%= button_to toggle_visibility_help_link_path(help_link), method: :post, class: "btn btn-xs btn-default", form_class: "inline-form" do %><span class="glyphicon glyphicon-<%= help_link.visibility_icon %>"></span><% end %>
-            <%= button_to move_up_help_link_path(help_link), method: :post, class: "btn btn-xs btn-default", form_class: "inline-form" do %><span class="glyphicon glyphicon-arrow-up"></span><% end %>
-            <%= button_to move_down_help_link_path(help_link), method: :post, class: "btn btn-xs btn-default", form_class: "inline-form" do %><span class="glyphicon glyphicon-arrow-down"></span><% end %>
-            <%= button_to help_link_path(help_link), method: :delete, class: "btn btn-xs btn-danger", form_class: "inline-form", data: confirm(title: "Delete Link") do %><span class="glyphicon glyphicon-trash"></span><% end %>
+            <%= button_to toggle_visibility_help_link_path(help_link), method: :post, class: "btn btn-sm btn-outline-secondary", form_class: "inline-form" do %><span class="bi bi-<%= help_link.visibility_icon %>"></span><% end %>
+            <%= button_to move_up_help_link_path(help_link), method: :post, class: "btn btn-sm btn-outline-secondary", form_class: "inline-form" do %><span class="bi bi-arrow-up"></span><% end %>
+            <%= button_to move_down_help_link_path(help_link), method: :post, class: "btn btn-sm btn-outline-secondary", form_class: "inline-form" do %><span class="bi bi-arrow-down"></span><% end %>
+            <%= button_to help_link_path(help_link), method: :delete, class: "btn btn-sm btn-danger", form_class: "inline-form", data: confirm(title: "Delete Link") do %><span class="bi bi-trash"></span><% end %>
           </td>
         </tr>
       <% end %>

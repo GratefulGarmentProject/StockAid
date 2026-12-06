@@ -1,3 +1,5 @@
+import { Tooltip } from "bootstrap"
+
 /*
  * decaffeinate suggestions:
  * DS102: Remove unnecessary code created because of implicit returns
@@ -56,8 +58,8 @@ $.fn.setupDataTable = function() {
     const fnRowCallback = function(row, data, index) {
       const $row = $(row);
 
-      if ($row.is("[data-toggle='tooltip']")) {
-        return $row.tooltip();
+      if ($row.is("[data-bs-toggle='tooltip']")) {
+        return Tooltip.getOrCreateInstance(row);
       }
     };
 

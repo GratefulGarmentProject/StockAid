@@ -29,7 +29,7 @@ module OrdersHelper
     button = link_to "Sync to NetSuite",
                      sync_order_path(order),
                      class: css_class,
-                     data: { toggle: "tooltip" },
+                     data: { bs_toggle: "tooltip" },
                      method: :post
 
     if order.organization.synced?
@@ -40,7 +40,7 @@ module OrdersHelper
   end
 
   def close_order_button(order)
-    icon = content_tag(:i, "", class: "glyphicon glyphicon-chevron-right")
+    icon = content_tag(:i, "", class: "bi bi-chevron-right")
     button = content_tag(:button,
                          "Close Order".html_safe + icon,
                          type: "submit",

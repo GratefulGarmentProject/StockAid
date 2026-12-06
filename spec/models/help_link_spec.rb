@@ -19,6 +19,13 @@ describe HelpLink, type: :model do
     end
   end
 
+  describe "#visibility_icon" do
+    it "names the Bootstrap icon for whether the link is shown" do
+      expect(help_links(:first_link).visibility_icon).to eq("eye")
+      expect(help_links(:second_link).visibility_icon).to eq("eye-slash")
+    end
+  end
+
   describe "#move_up" do
     it "causes the link to appear earlier in the editing list" do
       second = help_links(:second_link)
