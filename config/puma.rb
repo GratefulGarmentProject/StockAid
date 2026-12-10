@@ -19,3 +19,8 @@ end
 
 # Allow puma to be restarted by `rails restart` command.
 plugin :tmp_restart
+
+# Optionally run Solid Queue inside Puma instead of the Procfile's separate
+# worker process. Only set SOLID_QUEUE_IN_PUMA if the worker is scaled to 0,
+# and only if the web dyno has memory to spare.
+plugin :solid_queue if ENV["SOLID_QUEUE_IN_PUMA"]

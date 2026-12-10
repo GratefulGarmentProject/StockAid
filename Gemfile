@@ -9,6 +9,7 @@ gem "google-api-client", "~> 0.9"
 gem "local_time", "~> 3.0"
 gem "pg", "~> 1.1"
 gem "rails", "~> 8.1.0"
+gem "solid_queue", "~> 1.7"
 gem "sprockets-rails"
 
 gem "dartsass-sprockets"
@@ -66,7 +67,6 @@ end
 
 group :production do
   gem "mailgun_rails"
-  gem "sidekiq", "~> 8.1"
 end
 
 group :production, :staging, :review do

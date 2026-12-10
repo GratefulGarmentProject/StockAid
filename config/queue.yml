@@ -1,0 +1,28 @@
+# Solid Queue processes, run by bin/jobs (or inside Puma when SOLID_QUEUE_IN_PUMA
+# is set; see config/puma.rb). Jobs are few and mostly NetSuite exports, so one
+# worker thread is enough, and checking for new jobs every second keeps the
+# delay short without constantly querying the database.
+default: &default
+  dispatchers:
+    - polling_interval: 1
+      batch_size: 500
+  workers:
+    - queues: "*"
+      threads: 1
+      processes: 1
+      polling_interval: 1
+
+development:
+  <<: *default
+
+test:
+  <<: *default
+
+production:
+  <<: *default
+
+staging:
+  <<: *default
+
+review:
+  <<: *default

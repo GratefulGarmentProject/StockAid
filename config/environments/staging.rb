@@ -70,10 +70,12 @@ Rails.application.configure do
     from: ENV["STOCKAID_ACTION_MAILER_DEFAULT_FROM"]
   }
 
-  # Use a real queuing backend for Active Job (and separate queues per environment).
-  # config.active_job.queue_adapter     = :resque
-  # config.active_job.queue_name_prefix = "stock_aid_#{Rails.env}"
-  # config.active_job.queue_adapter = :sidekiq # Send emails in the background only in production
+  # Run background jobs with Solid Queue, stored in the app's main database
+  # (see config/queue.yml and the worker process in the Procfile).
+  config.active_job.queue_adapter = :solid_queue
+  # Let a running job (such as a NetSuite export) finish within Heroku's
+  # 30 second shutdown window before Solid Queue gives up on it.
+  config.solid_queue.shutdown_timeout = 25.seconds
 
   config.action_mailer.perform_caching = false
 
