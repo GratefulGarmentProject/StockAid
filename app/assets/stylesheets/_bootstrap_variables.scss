@@ -8,6 +8,12 @@ $success: #5cb85c;
 $info: #5bc0de;
 $warning: #f0ad4e;
 $danger: #d9534f;
+// Bootstrap 5 only puts white text on a color when the contrast ratio is at
+// least 4.5, so on the lighter Bootstrap 3 colors above it switches to black
+// text (white on $danger is 3.96, on $warning 1.95). Bootstrap 3 used white
+// text on all of them. 1.9 sits just under $warning, so light backgrounds such
+// as $light (and its darker pressed state) still get black text.
+$min-contrast-ratio: 1.9;
 $body-color: #333;
 $border-radius: 4px;
 $border-radius-sm: 3px;
