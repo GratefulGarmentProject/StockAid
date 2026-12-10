@@ -1,0 +1,14 @@
+<% content_for :title, "Setup & Testing" %>
+
+<% content_for :content do %>
+  <h4>Background Jobs</h4>
+
+  <p>
+    <button type="button" class="btn btn-primary run-setup-test-job" data-url="<%= test_job_setup_path %>">
+      Run Test Job
+    </button>
+  </p>
+
+  <p>This queues a job that only waits <%= SetupTestJob::SLEEP_SECONDS %> seconds, then reports whether it finished.</p>
+  <div id="setup-test-job-result"></div>
+<% end %>

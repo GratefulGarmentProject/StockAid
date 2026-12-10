@@ -224,6 +224,11 @@ Rails.application.routes.draw do
     post :toggle
   end
 
+  resource :setup, only: :show, controller: :setup do
+    post :test_job
+    get "test_job/:run_id", action: :test_job_status, as: :test_job_status
+  end
+
   get "/.well-known/acme-challenge/:id" => "letsencrypt#authenticate"
 
   root to: "orders#index"
