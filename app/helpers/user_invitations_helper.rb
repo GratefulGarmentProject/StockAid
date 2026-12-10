@@ -13,9 +13,9 @@ module UserInvitationsHelper
     if invite.expired?
       "text-danger"
     elsif invite.expires_at < Time.zone.now + 1.day
-      "danger"
+      "table-danger"
     elsif invite.expires_at < Time.zone.now + 5.days
-      "warning"
+      "table-warning"
     end
   end
 end

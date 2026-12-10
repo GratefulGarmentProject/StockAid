@@ -37,9 +37,9 @@ class HelpLink < ApplicationRecord
 
   def visibility_icon
     if visible
-      "eye-open"
+      "eye"
     else
-      "eye-close"
+      "eye-slash"
     end
   end
 end

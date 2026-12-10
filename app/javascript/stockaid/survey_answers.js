@@ -35,7 +35,7 @@ class SurveyAnswerField {
     this.childAnswers++;
     const groupId = nextId++;
     const answerWellId = `survey-grouped-answer-fields-group-${groupId}-container`;
-    const answerWell = $(`<div class="well" id="${answerWellId}"></div>`);
+    const answerWell = $(`<div class="bg-body-tertiary border rounded p-3 mb-3" id="${answerWellId}"></div>`);
     const groupedAnswersContainer = $(`#survey-grouped-answer-fields-container-${this.id}`);
     groupedAnswersContainer.append(answerWell);
     this.groups[groupId] = [];

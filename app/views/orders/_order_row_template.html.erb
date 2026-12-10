@@ -3,8 +3,8 @@
 <script type="text/x-tmpl" id="orders-new-order-template">
   <tr class="order-row">
     <td>
-      <div class="form-group">
-        <select class="category form-control" data-guard="required">
+      <div class="mb-3">
+        <select class="category form-select" data-guard="required">
           <option value="">Select a category...</option>
           {% for (var i = 0; i < embedded.categories().length; i++) { %}
             <option value="{%= embedded.categories()[i].id %}">{%= embedded.categories()[i].description %}</option>
@@ -13,24 +13,24 @@
       </div>
     </td>
     <td>
-      <div class="form-group">
-        <select name="order[order_details][item_id][]" class="item form-control" data-guard="different required allowedProgram" data-guard-different-message="All items must be different.">
+      <div class="mb-3">
+        <select name="order[order_details][item_id][]" class="item form-select" data-guard="different required allowedProgram" data-guard-different-message="All items must be different.">
           <option value="">Select an item...</option>
         </select>
       </div>
     </td>
     <td>
-      <div class="form-group">
+      <div class="mb-3">
         <input type="number" name="order[order_details][quantity][]" class="quantity form-control" placeholder="Select an Item..." data-guard="required" />
       </div>
     </td>
     <td class="text-muted">
-      <p class="quantity-available form-control-static">
+      <p class="quantity-available form-control-plaintext">
       </p>
     </td>
     <td>
-      <button class="pull-right btn btn-danger btn-xs delete-row">
-        <span class="glyphicon glyphicon-trash"></span>
+      <button class="float-end btn btn-danger btn-sm delete-row">
+        <span class="bi bi-trash"></span>
       </button>
     </td>
   </tr>

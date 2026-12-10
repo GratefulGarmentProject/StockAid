@@ -1,3 +1,5 @@
+import { Modal } from "bootstrap"
+
 (function() {
   var TwitterBootstrapConfirmBox;
 
@@ -14,27 +16,7 @@
   };
 
   TwitterBootstrapConfirmBox = function(message, element, callback) {
-    var $dialog, bootstrap_version;
-    if (typeof $().emulateTransitionEnd === 'function') {
-      if ($.fn.tooltip.Constructor === undefined) {
-        bootstrap_version = Tooltip.VERSION[0]
-      } else {
-        bootstrap_version = $.fn.tooltip.Constructor.VERSION[0]
-      }
-    } else {
-      bootstrap_version = 2
-    }
-
-    switch (bootstrap_version) {
-      case 2:
-        $dialog = $('<div class="modal hide" id="confirmation_dialog"> <div class="modal-header"> <button type="button" class="close" data-dismiss="modal">×</button> <h3 class="modal-title">...</h3> </div> <div class="modal-body"></div> <div class="modal-footer"></div> </div>');
-        break;
-      case 3:
-        $dialog = $('<div class="modal" id="confirmation_dialog" role="dialog"> <div class="modal-dialog"> <div class="modal-content"> <div class="modal-header"> <button type="button" class="close" data-dismiss="modal">×</button> <h4 class="modal-title">...</h4> </div> <div class="modal-body"></div> <div class="modal-footer"></div> </div> </div> </div>');
-        break;
-      default:
-        $dialog = $('<div class="modal" id="confirmation_dialog" role="dialog"> <div class="modal-dialog"> <div class="modal-content"> <div class="modal-header"> <h4 class="modal-title">...</h4> <button type="button" class="close" data-dismiss="modal">×</button> </div> <div class="modal-body"></div> <div class="modal-footer"></div> </div> </div> </div>');
-    }
+    var $dialog = $('<div class="modal" id="confirmation_dialog" tabindex="-1" role="dialog"> <div class="modal-dialog"> <div class="modal-content"> <div class="modal-header"> <h4 class="modal-title">...</h4> <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button> </div> <div class="modal-body"></div> <div class="modal-footer"></div> </div> </div> </div>');
 
     $dialog.addClass(element.data("confirm-modal-class") || $.fn.twitter_bootstrap_confirmbox.defaults.modal_class);
 
@@ -46,13 +28,16 @@
 
     $dialog.find(".modal-body").html(message.toString().replace(/\n/g, "<br />"));
 
-    var cancel_buton = $("<a />", { href: "#", "data-dismiss": "modal" });
+    $(document.body).append($dialog);
+    var modal = new Modal($dialog[0]);
+
+    var cancel_buton = $("<a />", { href: "#" });
     cancel_buton.html(element.data("confirm-cancel") || $.fn.twitter_bootstrap_confirmbox.defaults.cancel);
     cancel_buton.addClass($.fn.twitter_bootstrap_confirmbox.defaults.cancel_class);
-    cancel_buton.addClass(element.data("confirm-cancel-class") || (bootstrap_version === 4 ? "btn-secondary" : void 0) || "btn-default");
+    cancel_buton.addClass(element.data("confirm-cancel-class") || "btn-outline-secondary");
     cancel_buton.click(function(event) {
       event.preventDefault();
-      return $dialog.modal("hide");
+      modal.hide();
     });
     $dialog.find(".modal-footer").append(cancel_buton);
 
@@ -62,21 +47,24 @@
     confirm_button.addClass(element.data("confirm-proceed-class") || "btn-primary");
     confirm_button.click(function(event) {
       event.preventDefault();
-      $dialog.modal("hide");
+      modal.hide();
       return callback();
     });
     $dialog.find(".modal-footer").append(confirm_button);
 
     $dialog.on('keypress', function(e) {
               if (e.keyCode === 13) { return $('.modal-footer a:last').trigger('click'); }
-            }).on("hidden hidden.bs.modal", function() {
+            }).on("hidden.bs.modal", function() {
+              modal.dispose();
               return $(this).remove();
             });
 
-    $dialog.modal("show").appendTo(document.body);
+    modal.show();
   };
 
-  if (typeof $().modal === 'function') {
+  // Bootstrap 5 registers its jQuery plugins after the page loads, so don't
+  // check for $().modal here; Modal is imported directly.
+  {
     $.rails.allowAction = function(element) {
       $(element).blur();
 

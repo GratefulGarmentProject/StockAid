@@ -1,12 +1,12 @@
 <%= bootstrap_devise_error_messages! %>
-<div class="panel panel-default">
-  <div class="panel-heading">
-    <h4><%= t('.resend_confirmation_instructions', :default => 'Resend confirmation instructions') %></h4>
+<div class="card mb-3">
+  <div class="card-header">
+    <h4 class="mb-0"><%= t('.resend_confirmation_instructions', :default => 'Resend confirmation instructions') %></h4>
   </div>
-  <div class="panel-body">
+  <div class="card-body">
     <%= form_for(resource, :as => resource_name, :url => confirmation_path(resource_name), :html => { :method => :post, role: "form" }) do |f| %>
-      <div class="form-group">
-        <%= f.label :email %>
+      <div class="mb-3">
+        <%= f.label :email, class: "form-label" %>
         <%= f.email_field :email, autofocus: true, class: "form-control"  %>
       </div>
 

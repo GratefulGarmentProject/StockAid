@@ -29,11 +29,11 @@ RSpec.describe UserInvitationsHelper, type: :helper do
     end
 
     it "returns 'danger' for invites expiring within 1 day" do
-      expect(helper.row_color_class(expiring_soon_invite)).to eq("danger")
+      expect(helper.row_color_class(expiring_soon_invite)).to eq("table-danger")
     end
 
     it "returns 'warning' for invites expiring within 5 days" do
-      expect(helper.row_color_class(expiring_warning_invite)).to eq("warning")
+      expect(helper.row_color_class(expiring_warning_invite)).to eq("table-warning")
     end
 
     it "returns nil for invites not expiring soon" do

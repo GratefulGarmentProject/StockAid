@@ -13,6 +13,13 @@ RSpec.describe "Devise authentication", type: :request do
       expect(response.body).to include('name="user[remember_me]"')
     end
 
+    it "keeps the app's sign in wording" do
+      get new_user_session_path
+      expect(response.body).to include(">Sign in</h4>")
+      expect(response.body).to include('value="Sign in"')
+      expect(response.body).not_to include("Log in")
+    end
+
     it "redirects anonymous users to sign in" do
       get orders_path
       expect(URI(response.location).path).to eq(new_user_session_path)
@@ -90,6 +97,8 @@ RSpec.describe "Devise authentication", type: :request do
                                                 password_confirmation: "NewPassword123" } }
       expect(response).not_to be_redirect
       expect(response.body).to include("Reset password token is invalid")
+      expect(response.body).to include("1 error prohibited this user from being saved:")
+      expect(response.body).to include('<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>')
       expect(user.reload.valid_password?(password)).to be true
     end
   end

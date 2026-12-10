@@ -1,7 +1,7 @@
 <% if current_user.can_view_survey_answers?(order) %>
   <% if order.survey_answers.present? %>
     <% if local_assigns[:print] != false %>
-      <%= link_to "Print Survey Answers", survey_answers_order_path(order), class: "btn btn-default" %>
+      <%= link_to "Print Survey Answers", survey_answers_order_path(order), class: "btn btn-outline-secondary" %>
     <% end %>
 
     <% order.survey_answers.each do |answer| %>

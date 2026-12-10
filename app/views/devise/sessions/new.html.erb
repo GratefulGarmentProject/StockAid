@@ -1,24 +1,22 @@
-<div class="col-sm-6 col-sm-offset-3 col-md-6 col-md-offset-3 col-lg-4 col-lg-offset-4">
-  <div class="panel panel-default">
-    <div class="panel-heading">
-      <h4><%= t('.sign_in', :default => "Sign in") %></h4>
+<div class="col-md-6 offset-md-3 col-lg-6 offset-lg-3 col-xl-4 offset-xl-4">
+  <div class="card mb-3">
+    <div class="card-header">
+      <h4 class="mb-0"><%= t('.sign_in', :default => "Sign in") %></h4>
     </div>
-    <div class="panel-body">
+    <div class="card-body">
       <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { role: "form" }) do |f| %>
-        <div class="form-group">
-          <%= f.label :email %>
+        <div class="mb-3">
+          <%= f.label :email, class: "form-label" %>
           <%= f.email_field :email, autofocus: true, class: "form-control" %>
         </div>
-        <div class="form-group">
-          <%= f.label :password %>
+        <div class="mb-3">
+          <%= f.label :password, class: "form-label" %>
           <%= f.password_field :password, autocomplete: "off", class: "form-control" %>
         </div>
         <% if devise_mapping.rememberable? %>
-          <div class="checkbox">
-            <label>
-              <%= f.check_box :remember_me %>
-              <%= f.label :remember_me %>
-            </label>
+          <div class="form-check">
+            <%= f.check_box :remember_me, class: "form-check-input" %>
+            <%= f.label :remember_me, class: "form-check-label" %>
           </div>
         <% end %>
         <%= f.submit  t('.sign_in', :default => "Sign in"), class: "btn btn-primary" %>
@@ -28,6 +26,6 @@
   <%= render "devise/shared/links" %>
 </div>
 
-<div class="top20 col-sm-8 col-sm-offset-2 col-md-8 col-md-offset-2 col-lg-6 col-lg-offset-3">
+<div class="top20 col-md-8 offset-md-2 col-lg-8 offset-lg-2 col-xl-6 offset-xl-3">
   If you are interested in establishing an account with The Grateful Garment Project please contact Lisa at <a href="mailto:<%= Rails.application.config.personal_contact_email %>"><%= Rails.application.config.personal_contact_email %></a>.
 </div>

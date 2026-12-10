@@ -9,12 +9,12 @@
 
   <%= form_for @order, data: { live_guarded: true } do |f| %>
     <div class="row">
-      <div class="col-xs-12">
-        <div class="form-group">
-          <label class="control-label">Choose Organization</label>
+      <div class="col-12">
+        <div class="mb-3">
+          <label class="form-label">Choose Organization</label>
 
           <div>
-            <%= f.collection_select :organization_id, current_user.organizations_with_access, :id, :name, { prompt: "Please select ..." }, class: "form-control", data: { guard: "required" } %>
+            <%= f.collection_select :organization_id, current_user.organizations_with_access, :id, :name, { prompt: "Please select ..." }, class: "form-select", data: { guard: "required" } %>
           </div>
         </div>
       </div>

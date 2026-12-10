@@ -24,7 +24,7 @@
           <th>Item</th>
 
           <% 1.upto @sheet.num_columns do |i| %>
-            <th class="counter-column form-group">
+            <th class="counter-column mb-3">
               <% if @sheet.complete %>
                 <%= @sheet.counter_names[i - 1] %>
               <% else %>
@@ -35,14 +35,14 @@
 
           <% unless @sheet.complete %>
             <th class="minimal-width">
-              <button type="button" class="btn btn-default add-counter-column"><i class="glyphicon glyphicon-plus"></i></button>
+              <button type="button" class="btn btn-outline-secondary add-counter-column"><i class="bi bi-plus-lg"></i></button>
             </th>
           <% end %>
 
           <th>
             Final
             <% unless @sheet.complete %>
-              <button tabindex="2" type="button" class="btn btn-xs btn-default fill-final-count pull-right"><i class="glyphicon glyphicon-check"></i></button>
+              <button tabindex="2" type="button" class="btn btn-sm btn-outline-secondary fill-final-count float-end"><i class="bi bi-check-square"></i></button>
             <% end %>
           </th>
         </tr>
@@ -54,7 +54,7 @@
             <td><%= detail.item.description %></td>
 
             <% 1.upto @sheet.num_columns do |i| %>
-              <td class="form-group">
+              <td class="mb-3">
                 <% if @sheet.complete %>
                   <%= detail.counts[i - 1] %>
                 <% else %>
@@ -67,7 +67,7 @@
               <td class="empty-column"></td>
             <% end %>
 
-            <td class="form-group">
+            <td class="mb-3">
               <% if @sheet.complete %>
                 <%= detail.final_count %>
               <% else %>
@@ -81,10 +81,10 @@
 
     <% if @sheet.misfits? && !@sheet.complete %>
       <div class="row">
-        <div class="col-xs-12">
-          <div class="form-group">
-            <button type="button" class="btn btn-default table-editable-add" data-table-editable-for="count-sheet-table">
-              <span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add Item
+        <div class="col-12">
+          <div class="mb-3">
+            <button type="button" class="btn btn-outline-secondary table-editable-add" data-table-editable-for="count-sheet-table">
+              <span class="bi bi-plus-lg" aria-hidden="true"></span> Add Item
             </button>
           </div>
         </div>
@@ -92,15 +92,15 @@
     <% end %>
 
     <div class="row">
-      <div class="col-xs-12">
+      <div class="col-12">
         <% if @sheet.complete %>
           <%= link_to "Back", inventory_reconciliation_count_sheets_path(@reconciliation), class: "btn btn-link" %>
-          <%= submit_tag "Incomplete", name: "incomplete", class: "btn btn-danger pull-right" unless @reconciliation.complete %>
+          <%= submit_tag "Incomplete", name: "incomplete", class: "btn btn-danger float-end" unless @reconciliation.complete %>
         <% else %>
           <input type="submit" class="btn btn-primary" name="save" value="Save" />
           <%= link_to "Cancel", inventory_reconciliation_count_sheets_path(@reconciliation), class: "btn btn-link" unless @sheet.misfits? %>
           <%= link_to "Delete", inventory_reconciliation_count_sheet_path(@reconciliation, @sheet), class: "btn btn-danger", data: confirm(title: "Deleting Count Sheet"), method: :delete %>
-          <input tabindex="3" type="submit" class="btn btn-danger pull-right" name="complete" value="Complete" />
+          <input tabindex="3" type="submit" class="btn btn-danger float-end" name="complete" value="Complete" />
         <% end %>
       </div>
     </div>

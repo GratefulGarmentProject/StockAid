@@ -1,11 +1,11 @@
 <tr class="purchase-detail-row <%= cycle "odd-row", "even-row" %>" data-id="<%= record.id %>">
   <td class="purchase-category">
-    <div class="form-group">
+    <div class="mb-3">
       <%= select_tag :category,
                      options_for_select(Category.all.pluck(:description, :id), record&.item&.category&.id),
                      prompt: "Select a category",
                      disabled: !record.editable_details?,
-                     class: "category form-control select2",
+                     class: "category form-select select2",
                      data: {
                        guard: "required",
                        guard_required_message: "Required",
@@ -16,12 +16,12 @@
     </div>
   </td>
   <td class="purchase-item">
-    <div class="form-group">
+    <div class="mb-3">
       <%= form.select :item_id,
                       purchase_row_item_options(record),
                       { prompt: "<=- Select a category" },
                       disabled: record.item.blank? || !record.editable_details?,
-                      class: "item form-control select2",
+                      class: "item form-select select2",
                       data: {
                         guard: "required different",
                         guard_required_message: "Required",
@@ -39,7 +39,7 @@
         <%= record.display_for_quantity %>
       </div>
     <% else %>
-      <div class="form-group">
+      <div class="mb-3">
         <%= form.text_field :quantity,
                             type: "number", min: 1, placeholder: 0,
                             disabled: !record.editable_details?,
@@ -52,9 +52,9 @@
     <% end %>
   </td>
   <td class="purchase-cost hide-arrows">
-    <div class="form-group">
+    <div class="mb-3">
       <div class="input-group">
-        <span class="input-group-addon">$</span>
+        <span class="input-group-text">$</span>
         <%= form.text_field :cost,
                             value: record.cost.present? ? number_with_precision(record.cost, precision: 2) : nil,
                             type: "number", min: 0.01, max: 99999, step: 0.01, placeholder: "0.00",
@@ -68,9 +68,9 @@
     </div>
   </td>
   <td class="purchase-line-cost hide-arrows">
-    <div class="form-group">
+    <div class="mb-3">
       <div class="input-group">
-        <span class="input-group-addon">$</span>
+        <span class="input-group-text">$</span>
         <%= text_field_tag :line_cost,
                             record.cost.present? ? number_with_precision(record.line_cost, precision: 2) : nil,
                             type: "number", min: 0.01, max: 99999, step: 0.01, placeholder: "0.00",
@@ -92,7 +92,7 @@
     <div class="purchase-action-buttons">
       <% if record.show_shipments? %>
         <%= button_tag title: "Show/Hide shipments", class: "btn btn-primary toggle-shipment-table" do %>
-          <span class="glyphicon glyphicon-gift"></span>
+          <span class="bi bi-gift"></span>
         <% end %>
       <% end %>
 

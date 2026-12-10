@@ -20,7 +20,7 @@ module DonationsHelper
     button = link_to "Sync to NetSuite",
                      sync_donation_path(donation),
                      class: css_class,
-                     data: { toggle: "tooltip" },
+                     data: { bs_toggle: "tooltip" },
                      method: :post
 
     if donation.donor.synced?
@@ -39,7 +39,7 @@ module DonationsHelper
     button = link_to "Close",
                      close_donation_path(donation),
                      class: css_class,
-                     data: { toggle: "tooltip" },
+                     data: { bs_toggle: "tooltip" },
                      method: :post
 
     if enabled

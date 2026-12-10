@@ -3,8 +3,8 @@
 <% content_for :content do %>
   <% if current_user.can_create_donations? && DonationMigrator.any? %>
     <div class="row bottom20">
-      <div class="col-xs-12">
-        <span class="pull-right">
+      <div class="col-12">
+        <span class="float-end">
           <%= link_to "Migrate Donations", migrate_donations_path, class: "btn btn-primary" %>
         </span>
       </div>
@@ -14,7 +14,7 @@
   <%= render partial: "donations/tabs" %>
 
   <div class="row">
-    <div class="col-xs-12">
+    <div class="col-12">
       <%= render partial: "donations/table" %>
     </div>
   </div>

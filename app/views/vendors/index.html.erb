@@ -4,7 +4,7 @@
   <%= render partial: "vendors/tabs" %>
 
   <div class="row">
-    <div class="col-xs-12">
+    <div class="col-12">
       <table class="table table-striped table-responsive data-table">
         <thead>
           <tr>
@@ -35,9 +35,9 @@
               <td title="<%= vendor.email %>">
                 <%= truncate vendor.email, length: 25 %>
               </td>
-              <td class="col-xs-1">
+              <td class="col-1">
                 <%= link_to "", vendor_path(vendor), method: :delete,
-                            class: 'btn btn-danger btn-xs glyphicon glyphicon-trash pull-right',
+                            class: 'btn btn-danger btn-sm bi bi-trash float-end',
                             data: confirm(title: "Deleting Vendor: #{vendor.name}") if vendor.persisted? %>
               </td>
             </tr>

@@ -15,8 +15,8 @@ import "./expose-embedded-data"
 import "jquery-ujs"
 import "./jquery_ujs_patches"
 import "./cookies"
-import "datatables"
-import "./datatables-bootstrap-3"
+import "datatables.net"
+import "datatables.net-bs5"
 
 import Turbolinks from "turbolinks"
 Turbolinks.start();

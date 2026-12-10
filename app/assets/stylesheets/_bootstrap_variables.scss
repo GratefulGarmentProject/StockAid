@@ -1,0 +1,60 @@
+// Bootstrap 5 variable overrides. These keep the sizing the app had with
+// Bootstrap 3 (14px text, its heading sizes, 30px gutters and no underline
+// on links until hovered) so pages keep their density and layout.
+
+// Bootstrap 3's colors, so buttons, links, alerts and badges keep their look.
+$primary: #337ab7;
+$success: #5cb85c;
+$info: #5bc0de;
+$warning: #f0ad4e;
+$danger: #d9534f;
+// Bootstrap 5 only puts white text on a color when the contrast ratio is at
+// least 4.5, so on the lighter Bootstrap 3 colors above it switches to black
+// text (white on $danger is 3.96, on $warning 1.95). Bootstrap 3 used white
+// text on all of them. 1.9 sits just under $warning, so light backgrounds such
+// as $light (and its darker pressed state) still get black text.
+$min-contrast-ratio: 1.9;
+$body-color: #333;
+$border-radius: 4px;
+$border-radius-sm: 3px;
+$border-radius-lg: 6px;
+
+$font-size-base: .875rem;
+$line-height-base: 1.428571429;
+$paragraph-margin-bottom: .625rem;
+
+$h1-font-size: 2.25rem;
+$h2-font-size: 1.875rem;
+$h3-font-size: 1.5rem;
+$h4-font-size: 1.125rem;
+$h5-font-size: .875rem;
+$h6-font-size: .75rem;
+
+$link-decoration: none;
+$link-hover-decoration: underline;
+
+$grid-gutter-width: 30px;
+
+// Bootstrap 5 paints table cells with the page background, which would hide
+// the row and header colors set on <tr> and <thead> (see gratefulgarment-ui).
+// Bootstrap 3 tables were transparent.
+$table-bg: transparent;
+// gratefulgarment-ui colors striped rows itself (white and light blue), as it
+// did over Bootstrap 3's stripes, and contextual rows (.table-warning, ...)
+// were evenly colored in Bootstrap 3. Don't darken odd rows.
+$table-striped-bg-factor: 0;
+
+// Bootstrap Icons replaces the Glyphicons font Bootstrap 3 shipped. Serve its
+// font through the asset pipeline (see app/assets/config/manifest.js).
+$bootstrap-icons-font-src: font-url("bootstrap-icons/font/fonts/bootstrap-icons.woff2") format("woff2"),
+                           font-url("bootstrap-icons/font/fonts/bootstrap-icons.woff") format("woff");
+
+// The select2 Bootstrap 5 theme was written for Bootstrap 5.2 and does color
+// math on its border color, which Bootstrap 5.3 made a CSS variable. Give it
+// the underlying Sass color.
+$s2bs5-border-color: #dee2e6;
+
+// Bootstrap 5's light checkbox and radio outlines are hard to see on the gray
+// panels many forms sit in. Use a darker gray, closer to the browser controls
+// Bootstrap 3 showed.
+$form-check-input-border: 1px solid #adb5bd;

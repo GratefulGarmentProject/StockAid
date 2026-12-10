@@ -12,3 +12,9 @@ Rails.application.config.assets.paths << Rails.root.join("node_modules")
 # application.js, application.css, and all non-JS/CSS in the app/assets
 # folder are already added.
 # Rails.application.config.assets.precompile += %w( admin.js admin.css )
+
+# Bootstrap 5.3's Sass still uses @import and older Sass functions, which
+# Dart Sass reports as deprecated. Don't report deprecations from packages,
+# and allow @import, which Bootstrap 5.3 requires for customizing it.
+Rails.application.config.sass.quiet_deps = true
+Rails.application.config.sass.silence_deprecations = ["import"]

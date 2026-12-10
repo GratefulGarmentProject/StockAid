@@ -1,7 +1,7 @@
 <% content_for :title, "Edit Item Stock #{@item.description}" %>
 <% content_for :tabs, render("items/tabs") %>
 
-<% content_for :content_size, "col-sm-9 col-md-10" %>
+<% content_for :content_size, "col-md-9 col-lg-10" %>
 
 <% content_for :messages do %>
   <% if @item.deleted? %>
@@ -16,59 +16,63 @@
 <% content_for :content do %>
   <h4>
     Edit Item Stock
-    <%= link_to '', edit_item_path(@item), class: 'pull-right btn btn-default btn-xs glyphicon glyphicon-pencil', title: 'Edit Item' %>
+    <%= link_to '', edit_item_path(@item), class: 'float-end btn btn-outline-secondary btn-sm bi bi-pencil', title: 'Edit Item' %>
   </h4>
   <%= form_for @item, data: { live_guarded: true } do |f| %>
-    <div class="form-group">
-      <%= f.label 'Description:', class: "control-label" %>
-      <p class="form-control-static"><%= @item.description %></p>
+    <div class="mb-3">
+      <%= f.label 'Description:', class: "form-label" %>
+      <p class="form-control-plaintext"><%= @item.description %></p>
     </div>
-    <div class="form-group">
-      <%= f.label 'Bins:', class: "control-label" %>
+    <div class="mb-3">
+      <%= f.label 'Bins:', class: "form-label" %>
 
       <% if @item.bins.to_a.empty? %>
-        <p class="form-control-static"><em>None.</em></p>
+        <p class="form-control-plaintext"><em>None.</em></p>
       <% else %>
-        <div class="form-control-static">
+        <div class="form-control-plaintext">
           <% @item.bins.each do |bin| %>
             <div><%= bin.label %> - <em><%= bin.bin_location.display %></em></div>
           <% end %>
         </div>
       <% end %>
     </div>
-    <div class="form-group">
-      <%= f.label 'Current Quantity In Stock:', class: "control-label" %>
-      <p class="form-control-static"><%= @item.current_quantity %></p>
+    <div class="mb-3">
+      <%= f.label 'Current Quantity In Stock:', class: "form-label" %>
+      <p class="form-control-plaintext"><%= @item.current_quantity %></p>
     </div>
-    <div class="form-group">
+    <div class="mb-3">
       <%= f.label "Modify method:" %><br>
       <% Item.selectable_edit_methods.each do |label, index| %>
-        <label class="radio-inline">
-          <input type="radio" name="item[edit_method]" value="<%= label %>" data-guard="required" data-guard-required-target="#edit-method-error" <%= "disabled" if @item.deleted? %> /> <%= label.to_s.humanize %>
+        <div class="form-check form-check-inline">
+          <label class="form-check-label">
+          <input class="form-check-input" type="radio" name="item[edit_method]" value="<%= label %>" data-guard="required" data-guard-required-target="#edit-method-error" <%= "disabled" if @item.deleted? %> /> <%= label.to_s.humanize %>
         </label>
+        </div>
       <% end %>
       <span id="edit-method-error"></span>
     </div>
-    <div class="form-group">
+    <div class="mb-3">
       <%= f.label 'Amount:' %>
       <%= f.text_field :edit_amount, class: "form-control", placeholder: "Enter the number", disabled: @item.deleted?, data: { guard: "required int", guard_int_min: 0 } %>
     </div>
-    <div class="form-group">
+    <div class="mb-3">
       <%= f.label 'Reason for changing quantity in stock:' %><br>
       <% Item.selectable_edit_reasons(current_user).each do |reason, index| %>
-        <label class="radio-inline">
-          <input type="radio" name="item[edit_reason]" value="<%= reason %>" data-guard="required" data-guard-required-target="#edit-reason-error" <%= "disabled" if @item.deleted? %> /> <%= reason.to_s.humanize %>
+        <div class="form-check form-check-inline">
+          <label class="form-check-label">
+          <input class="form-check-input" type="radio" name="item[edit_reason]" value="<%= reason %>" data-guard="required" data-guard-required-target="#edit-reason-error" <%= "disabled" if @item.deleted? %> /> <%= reason.to_s.humanize %>
         </label>
+        </div>
       <% end %>
       <span id="edit-reason-error"></span>
     </div>
-    <div class="form-group">
+    <div class="mb-3">
       <%= f.label 'Reason Details:' %>
       <%= f.text_field :edit_source, class: "form-control", placeholder: "Explain", disabled: @item.deleted?, data: { guard: "required atLeastOneLetter" } %>
     </div>
 
     <%= f.submit "Save", class: "btn btn-primary", disabled: @item.deleted? %>
-    <%= link_to "Cancel", items_path(category_id: @item.category_id), type: "button", class: "btn btn-default" %>
+    <%= link_to "Cancel", items_path(category_id: @item.category_id), type: "button", class: "btn btn-outline-secondary" %>
   <% end %>
 <% end %>
 

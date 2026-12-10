@@ -29,8 +29,8 @@
             <td title="<%= vendor.email %>">
               <%= truncate vendor.email, length: 25 %>
             </td>
-            <td class="col-xs-1">
-              <%= link_to "", restore_vendor_path(vendor), method: :patch, class: 'btn btn-success btn-xs glyphicon glyphicon-plus' %>
+            <td class="col-1">
+              <%= link_to "", restore_vendor_path(vendor), method: :patch, class: 'btn btn-success btn-sm bi bi-plus-lg' %>
             </td>
           </tr>
         <% end %>

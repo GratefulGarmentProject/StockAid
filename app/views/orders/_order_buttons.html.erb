@@ -1,6 +1,6 @@
 <div class="row">
-  <div class="col-xs-12">
-    <div class="form-group">
+  <div class="col-12">
+    <div class="mb-3">
       <%= render partial: "status_buttons", locals: { order: order } %>
 
       <% if order.pending? || order.approved? || order.shipped? %>
@@ -12,16 +12,16 @@
       <% end %>
 
       <% if current_user.can_sync_orders? && order.journal_synced? %>
-        <%= link_to "Resync Journal to NetSuite", resync_journal_line_items_order_path(order), class: "btn btn-default", method: :post %>
+        <%= link_to "Resync Journal to NetSuite", resync_journal_line_items_order_path(order), class: "btn btn-outline-secondary", method: :post %>
       <% end %>
 
-      <%= link_to "Cancel", orders_path, class: "btn btn-default" %>
+      <%= link_to "Cancel", orders_path, class: "btn btn-outline-secondary" %>
 
       <% if show_cancel_button?(order, current_user) %>
         <%= button_tag name: "order[status]", value: "cancel", type: :submit,
-            class: "btn btn-danger pull-right", data: cancel_order_confirm(order) do %>
+            class: "btn btn-danger float-end", data: cancel_order_confirm(order) do %>
           Cancel Order
-          <i class="glyphicon glyphicon-remove"></i>
+          <i class="bi bi-x-lg"></i>
         <% end %>
       <% end %>
     </div>

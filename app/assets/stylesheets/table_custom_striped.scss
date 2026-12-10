@@ -1,6 +1,6 @@
 .table-manual-striped {
   > tbody > tr.odd-row {
-    background-color: $table-bg-accent;
+    background-color: #f9f9f9; // Bootstrap 3's $table-bg-accent
   }
 }
 

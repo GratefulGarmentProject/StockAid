@@ -19,3 +19,35 @@
   color: rgba(255, 193, 7, 0.64);
   border: none;
 }
+
+// Form validation messages from guards (see bootstrap-guards.js). Some are
+// placed in separate target elements rather than next to the field, so always
+// display them.
+.guard-error-message {
+  @extend .invalid-feedback;
+  display: block;
+}
+
+// Bootstrap 3 bolded every form label; Bootstrap 5 leaves them normal weight.
+// Keep the bold labels, except beside checkboxes and radios.
+label {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.form-check-label {
+  font-weight: normal;
+  margin-bottom: 0;
+}
+
+// For a form placed directly in a .row: Bootstrap 5 rows are flexbox, so the
+// form would become one full-width item. This lets its columns sit in the row.
+.d-contents {
+  display: contents;
+}
+
+// Bootstrap 5 gives table cells their own text color, so a text color class on
+// a row (like the red expired invitations) needs to reach its cells.
+.table > tbody > tr[class*="text-"] > * {
+  color: inherit;
+}

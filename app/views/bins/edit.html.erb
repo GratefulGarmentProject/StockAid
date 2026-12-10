@@ -12,15 +12,15 @@
 
   <%= form_tag bin_path(@bin), method: :put, data: { live_guarded: true } do %>
     <div class="row">
-      <div class="col-sm-6">
-        <div class="form-group">
+      <div class="col-md-6">
+        <div class="mb-3">
           <label for="bin-label-prefix">Label Prefix</label>
           <input id="bin-label-prefix" type="text" class="form-control" placeholder="Example: A" name="label_prefix" value="<%= @bin.label_prefix %>" data-guard="required" />
         </div>
       </div>
 
-      <div class="col-sm-6">
-        <div class="form-group">
+      <div class="col-md-6">
+        <div class="mb-3">
           <label for="bin-label-suffix">Label Suffix</label>
           <input id="bin-label-suffix" type="text" class="form-control" placeholder="Leave blank to generate" name="label_suffix" value="<%= @bin.label_suffix %>" />
         </div>
@@ -28,8 +28,8 @@
     </div>
 
     <div class="row">
-      <div class="col-sm-6">
-        <div class="form-group">
+      <div class="col-md-6">
+        <div class="mb-3">
           <label for="bin-location-selector">Location</label>
 
           <select id="bin-location-selector" class="select2-with-customized-search-text" name="selected_bin_location" data-guard="required" data-guard-required-target="#bin-location-selector-error-target">
@@ -52,7 +52,7 @@
     </div>
 
     <div class="row">
-      <div class="col-xs-12">
+      <div class="col-12">
         <table id="bin-items-table" class="table table-hover table-striped table-editable" data-table-editable-row-template-id="bin-item-row-template" data-table-editable-allow-no-rows>
           <thead>
             <tr>
@@ -69,10 +69,10 @@
     </div>
 
     <div class="row">
-      <div class="col-xs-12">
-        <div class="form-group">
-          <button type="button" class="btn btn-default table-editable-add" data-table-editable-for="bin-items-table">
-            <span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add Item
+      <div class="col-12">
+        <div class="mb-3">
+          <button type="button" class="btn btn-outline-secondary table-editable-add" data-table-editable-for="bin-items-table">
+            <span class="bi bi-plus-lg" aria-hidden="true"></span> Add Item
           </button>
         </div>
       </div>
@@ -83,7 +83,7 @@
       <%= link_to "Cancel", bins_path, class: "btn btn-link" %>
 
       <% if @bin.bin_items.empty? %>
-        <%= link_to "Delete", @bin, method: :delete, class: "btn btn-danger pull-right", data: confirm(title: "Deleting Bin: #{@bin.label}") %>
+        <%= link_to "Delete", @bin, method: :delete, class: "btn btn-danger float-end", data: confirm(title: "Deleting Bin: #{@bin.label}") %>
       <% end %>
     </div>
   <% end %>

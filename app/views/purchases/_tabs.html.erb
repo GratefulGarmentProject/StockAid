@@ -1,5 +1,5 @@
 <div class="row">
-  <div class="col-xs-6">
+  <div class="col-6">
     <ul class="nav nav-pills">
       <%= tab("Open", purchases_path, params[:controller] == "purchases" && params[:action] == "index") %>
       <%= tab("Closed", closed_purchases_path, params[:controller] == "purchases" && params[:action] == "closed") %>
@@ -7,9 +7,9 @@
     </ul>
   </div>
 
-  <div class="col-xs-6">
-    <div class="pull-right">
-      <%= link_to "New Purchase", new_purchase_path, redirect_to: "purchases", class: "btn btn-primary pull-right" %>
+  <div class="col-6">
+    <div class="float-end">
+      <%= link_to "New Purchase", new_purchase_path, redirect_to: "purchases", class: "btn btn-primary float-end" %>
     </div>
   </div>
 </div>

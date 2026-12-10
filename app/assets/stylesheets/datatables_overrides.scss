@@ -1,0 +1,11 @@
+// DataTables' Bootstrap 5 styles shade odd rows of striped tables. Like
+// Bootstrap's own stripes (see $table-striped-bg), leave row colors to
+// gratefulgarment-ui so tables look as they did with Bootstrap 3.
+table.dataTable.table-striped > tbody > tr:nth-of-type(2n+1) > * {
+  box-shadow: none;
+}
+
+// Restated after the rule above so hovered odd rows still highlight.
+table.dataTable.table-hover > tbody > tr:hover > * {
+  box-shadow: inset 0 0 0 9999px rgba(var(--dt-row-hover), .075);
+}

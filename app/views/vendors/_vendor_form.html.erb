@@ -1,48 +1,48 @@
 <fieldset id="vendor_info">
   <div class="row">
-    <div class="col-xs-12 col-sm-6">
-      <div class="form-group">
+    <div class="col-12 col-md-6">
+      <div class="mb-3">
         <%= fields.label :name %>
         <%= fields.text_field :name, class: "form-control", data: { guard: "required" } %>
       </div>
     </div>
 
-    <div class="col-xs-12 col-sm-3">
-      <div class="form-group">
+    <div class="col-12 col-md-3">
+      <div class="mb-3">
         <%= fields.label :website %>
         <%= fields.text_field :website, class: "form-control" %>
       </div>
     </div>
 
-    <div class="col-xs-12 col-sm-3">
+    <div class="col-12 col-md-3">
       <%= render partial: "common/external_id_field", locals: { fields: fields, record: @vendor } %>
     </div>
   </div>
 
   <div class="row">
-    <div class="col-xs-12 col-sm-3">
-      <div class="form-group">
+    <div class="col-12 col-md-3">
+      <div class="mb-3">
         <%= fields.label :phone_number %>
         <%= fields.telephone_field :phone_number, class: "form-control", data: { guard: "phoneUS" } %>
       </div>
     </div>
 
-    <div class="col-xs-12 col-sm-3">
-      <div class="form-group">
+    <div class="col-12 col-md-3">
+      <div class="mb-3">
         <%= fields.label :email %>
         <%= fields.text_field :email, class: "form-control", data: { guard: "email" } %>
       </div>
     </div>
 
-    <div class="col-xs-12 col-sm-3">
-      <div class="form-group">
+    <div class="col-12 col-md-3">
+      <div class="mb-3">
         <%= fields.label :contact_name %>
         <%= fields.text_field :contact_name, class: "form-control" %>
       </div>
     </div>
 
-    <div class="col-xs-12 col-sm-3">
-      <div class="form-group">
+    <div class="col-12 col-md-3">
+      <div class="mb-3">
         <%= fields.label :external_type %>
         <%= fields.select :external_type, options_for_select(NetSuiteIntegration::NetSuiteVendor::EXTERNAL_TYPES, @vendor.external_type), {}, { id: "external-type", data: { guard: "required", guard_required_target: "#external-type-error-target" } } %>
 
@@ -54,30 +54,30 @@
   <div class="row">
     <%= fields.fields_for :addresses, (@vendor.addresses.build if @vendor.addresses.empty?) do |address| %>
       <% if address.object.all_parts_present? || address.object.new_record? %>
-        <div class="col-xs-12">
+        <div class="col-12">
           <h4>Mailing Address</h4>
           <div class="row">
-            <div class="col-sm-4">
-              <div class="form-group">
+            <div class="col-md-4">
+              <div class="mb-3">
                 <%= address.label :street_address, "Street Address" %>
                 <%= address.text_field :street_address, class: "form-control", placeholder: "Example: 123 Street Address", data: { guard: "allOrNone", guard_all_or_none_target: "#address-error" } %>
-                <span class="help-block" id="address-error"></span>
+                <span class="form-text" id="address-error"></span>
               </div>
             </div>
-            <div class="col-sm-4">
-              <div class="form-group">
+            <div class="col-md-4">
+              <div class="mb-3">
                 <%= address.label :city, "City" %>
                 <%= address.text_field :city, class: "form-control", placeholder: "Example: Some City", data: { guard: "allOrNone", guard_all_or_none_target: "#address-error" } %>
               </div>
             </div>
-            <div class="col-sm-2">
-              <div class="form-group">
+            <div class="col-md-2">
+              <div class="mb-3">
                 <%= address.label :state, "State" %>
                 <%= address.text_field :state, class: "form-control", placeholder: "Example: CA", data: { guard: "allOrNone", guard_all_or_none_target: "#address-error" } %>
               </div>
             </div>
-            <div class="col-sm-2">
-              <div class="form-group">
+            <div class="col-md-2">
+              <div class="mb-3">
                 <%= address.label :zip, "Zip" %>
                 <%= address.text_field :zip, class: "form-control", placeholder: "Example: 95123", data: { guard: "allOrNone", guard_all_or_none_target: "#address-error" } %>
               </div>
@@ -85,8 +85,8 @@
           </div>
         </div>
       <% else %>
-        <div class="col-xs-6">
-          <div class="form-group">
+        <div class="col-6">
+          <div class="mb-3">
             <%= address.label :address, "Mailing Address" %>
             <%= address.text_field :address, class: "form-control", data: { guard: "different" } %>
           </div>

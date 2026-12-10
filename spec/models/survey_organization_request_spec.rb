@@ -56,11 +56,11 @@ describe SurveyOrganizationRequest, type: :model do
     end
 
     it "returns 'warning' when skipped" do
-      expect(skipped.status_class).to eq("warning")
+      expect(skipped.status_class).to eq("table-warning")
     end
 
     it "returns 'danger' when unanswered" do
-      expect(unanswered.status_class).to eq("danger")
+      expect(unanswered.status_class).to eq("table-danger")
     end
   end
 end

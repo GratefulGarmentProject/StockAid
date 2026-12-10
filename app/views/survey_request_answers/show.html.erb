@@ -8,6 +8,6 @@
     <input type="hidden" name="redirect_id" value="<%= params[:redirect_id] %>" />
     <%= render partial: "surveys/survey_answer_fields", locals: { survey: @survey, revision: @revision, answers: @answers } %>
     <input type="submit" name="Submit" class="btn btn-primary" />
-    <%= link_to "Cancel", Redirect.to(orders_path, params, allow: ["orders", "survey_request"]), class: "btn btn-default" %>
+    <%= link_to "Cancel", Redirect.to(orders_path, params, allow: ["orders", "survey_request"]), class: "btn btn-outline-secondary" %>
   <% end %>
 <% end %>

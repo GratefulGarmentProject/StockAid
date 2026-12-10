@@ -22,7 +22,7 @@
   </script>
 
   <div class="row">
-    <div class="col-xs-12">
+    <div class="col-12">
       <div class="table-responsive">
         <table class="table table-hover table-manual-striped data-table users-table" cellspacing="0">
           <thead>
@@ -86,7 +86,7 @@
                 <% if current_user.can_force_password_reset? %>
                   <td>
                     <% if current_user.can_force_password_reset?(user) %>
-                      <%= link_to "Reset Password", reset_password_user_path(user), method: :post, class: "btn btn-xs btn-danger", data: confirm(title: "Send password reset email for: #{user.name}") %>
+                      <%= link_to "Reset Password", reset_password_user_path(user), method: :post, class: "btn btn-sm btn-danger", data: confirm(title: "Send password reset email for: #{user.name}") %>
                     <% end %>
                   </td>
                 <% end %>

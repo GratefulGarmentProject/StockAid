@@ -2,7 +2,7 @@
   <strong><%= answer.field.label %></strong><br />
 
   <% answer.value.each do |grouped_answers| %>
-    <div class="well">
+    <div class="bg-body-tertiary border rounded p-3 mb-3">
       <% grouped_answers.each do |grouped_answer| %>
         <%= render partial: "surveys/field_templates/answers/#{grouped_answer.template_name}", locals: { survey: survey, revision: revision, answer: grouped_answer } %>
       <% end %>

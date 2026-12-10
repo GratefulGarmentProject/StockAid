@@ -5,15 +5,15 @@
   <%= render "common/category_nav" %>
 <% end %>
 
-<% content_for :content_size, "col-sm-9 col-md-10" %>
+<% content_for :content_size, "col-md-9 col-lg-10" %>
 
 <% content_for :content do %>
   <% if @items.empty? && @category %>
     <h4 class="button-height">
       <%= @category.description %>
       <% if current_user.can_view_and_edit_items? %>
-        <%= link_to '', edit_category_path(@category), class: 'btn btn-default btn-xs glyphicon glyphicon-pencil' %>
-        <%= link_to "Create Item", new_item_path(category_id: @category.id), class: "btn btn-primary pull-right" %>
+        <%= link_to '', edit_category_path(@category), class: 'btn btn-outline-secondary btn-sm bi bi-pencil' %>
+        <%= link_to "Create Item", new_item_path(category_id: @category.id), class: "btn btn-primary float-end" %>
       <% end %>
     </h4>
     <hr />
@@ -31,8 +31,8 @@
       <% end %>
 
       <% if current_user.can_view_and_edit_items? %>
-        <%= link_to '', edit_category_path(@category), class: 'btn btn-default btn-xs glyphicon glyphicon-pencil' if @category.present? %>
-        <%= link_to "Create Item", new_item_with_category_path, class: "btn btn-primary pull-right" %>
+        <%= link_to '', edit_category_path(@category), class: 'btn btn-outline-secondary btn-sm bi bi-pencil' if @category.present? %>
+        <%= link_to "Create Item", new_item_with_category_path, class: "btn btn-primary float-end" %>
       <% end %>
     </h4>
 
@@ -40,14 +40,14 @@
       <thead>
         <tr>
           <% if current_user.can_view_and_edit_items? %>
-            <th class="col-xs-4">Description</th>
+            <th class="col-4">Description</th>
             <th class="text-center">In Stock</th>
             <th class="text-center">Requested</th>
             <th class="text-center">SKU</th>
             <th class="text-center">value</th>
             <th class="text-center">Actions</th>
           <% else %>
-            <th class="col-xs-4">Description</th>
+            <th class="col-4">Description</th>
             <th class="text-center">Quantity Available</th>
           <% end %>
         </tr>
@@ -55,10 +55,10 @@
 
       <tbody>
         <% @items.each do |item| %>
-          <tr data-toggle="tooltip" data-placement="left" title="<%= item.category.description %>">
+          <tr data-bs-toggle="tooltip" data-bs-placement="left" title="<%= item.category.description %>">
             <% if current_user.can_view_and_edit_items? %>
-              <td class="col-xs-4">
-                <span class="hidden"><%= item.category.description %></span>
+              <td class="col-4">
+                <span class="d-none"><%= item.category.description %></span>
                 <%= item.description %>
               </td>
               <td class="text-center"><%= item.current_quantity %></td>
@@ -66,11 +66,11 @@
               <td class="text-center"><%= item.sku %></td>
               <td class="text-center"><%= number_to_currency(item.value, precision: 2) %></td>
               <td class="text-center">
-                <%= link_to '', edit_item_path(item.id), class: 'btn btn-default btn-xs glyphicon glyphicon-pencil', title: 'Edit Item' %>
-                <%= link_to '', edit_stock_item_path(item.id), class: 'btn btn-default btn-xs glyphicon glyphicon-th-list', title: 'Edit Current Quantity' %>
+                <%= link_to '', edit_item_path(item.id), class: 'btn btn-outline-secondary btn-sm bi bi-pencil', title: 'Edit Item' %>
+                <%= link_to '', edit_stock_item_path(item.id), class: 'btn btn-outline-secondary btn-sm bi bi-list-ul', title: 'Edit Current Quantity' %>
               </td>
             <% else %>
-              <td class="col-xs-4 <%= "text-muted" if item.available_quantity.zero? %>"><%= item.description %></td>
+              <td class="col-4 <%= "text-muted" if item.available_quantity.zero? %>"><%= item.description %></td>
               <td class="text-center <%= "text-muted" if item.available_quantity.zero? %>"><%= item.available_quantity %></td>
             <% end %>
           </tr>

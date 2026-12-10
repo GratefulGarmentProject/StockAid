@@ -1,4 +1,4 @@
-<div class="form-group">
+<div class="mb-3">
   <%= fields.label :external_id, "External Id" %>
   <% if !record.external_id || NetSuiteIntegration.exported_successfully?(record) %>
     <%= fields.number_field :external_id, class: "form-control external-id-field" %>

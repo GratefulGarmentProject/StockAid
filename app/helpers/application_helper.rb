@@ -17,7 +17,7 @@ module ApplicationHelper
   end
 
   def disabled_title_wrapper(msg, &block)
-    tag.div class: "disabled-title-wrapper", title: msg, data: { toggle: "tooltip" }, &block
+    tag.div class: "disabled-title-wrapper", title: msg, data: { bs_toggle: "tooltip" }, &block
   end
 
   def confirm(title:, message: "Are you sure?", fade: true)
@@ -84,7 +84,7 @@ module ApplicationHelper
     @notifications_badge_count ||= current_user.unread_notification_count
     return unless @notifications_badge_count > 0
 
-    tag.span(class: "badge") { @notifications_badge_count.to_s }
+    tag.span(class: "badge rounded-pill text-bg-secondary") { @notifications_badge_count.to_s }
   end
 
   def showing_tab?(tab_id)

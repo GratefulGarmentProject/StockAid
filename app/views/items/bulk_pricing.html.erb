@@ -13,7 +13,7 @@
       would <em class="text-success">increase</em> all values by 80%. Pressing
       the <em>"Adjust"</em> button will only update the values, but will not be
       stored until you <em>"Save"</em>. You can <em>undo</em> changes with the
-      button with the <i class="glyphicon glyphicon-repeat"></i> icon.
+      button with the <i class="bi bi-arrow-repeat"></i> icon.
     </p>
 
     <p>
@@ -24,29 +24,27 @@
   </div>
 
   <div class="row">
-    <div class="col-xs-3">
-      <div class="form-group">
+    <div class="col-3">
+      <div class="mb-3">
         <%= label_tag :adjust_all_percentage, "Adjust all by %" %>
 
         <div class="input-group">
           <%= text_field_tag :adjust_all_percentage, "", class: "form-control" %>
 
-          <span class="input-group-btn">
-            <%= button_tag "Adjust", class: "btn btn-primary", id: "apply-bulk-pricing-percent", type: "button" %>
-          </span>
+          <%= button_tag "Adjust", class: "btn btn-primary", id: "apply-bulk-pricing-percent", type: "button" %>
         </div>
       </div>
     </div>
 
-    <%= form_with url: bulk_pricing_items_path, method: :get do |f| %>
-      <div class="col-xs-4 col-xs-offset-4">
-        <div class="form-group">
+    <%= form_with url: bulk_pricing_items_path, method: :get, class: "d-contents" do |f| %>
+      <div class="col-4 offset-4">
+        <div class="mb-3">
           <%= label_tag nil, "&nbsp;".html_safe %>
-          <%= f.select :categories, options_for_select(Category.select_options, params[:categories] || ""), {}, { multiple: true, class: "select2 form-control", data: { placeholder: "All Categories" } } %>
+          <%= f.select :categories, options_for_select(Category.select_options, params[:categories] || ""), {}, { multiple: true, class: "select2 form-select", data: { placeholder: "All Categories" } } %>
         </div>
       </div>
 
-      <div class="col-xs-1 top25">
+      <div class="col-1 top25">
         <%= f.submit "Filter", class: "btn btn-primary", name: nil %>
       </div>
     <% end %>
@@ -78,12 +76,12 @@
             <td><%= item.description %></td>
             <td><%= item.current_quantity %></td>
             <td><%= item.sku %></td>
-            <td class="text-right"><%= number_to_currency(item.value, precision: 2) %></td>
+            <td class="text-end"><%= number_to_currency(item.value, precision: 2) %></td>
             <td><%= text_field_tag("values[#{item.id}]", number_with_precision(item.value, precision: 2), class: "new-value form-control") %></td>
-            <td class="text-right col-difference"></td>
-            <td class="text-right"><%= number_to_currency(item.current_total_value, precision: 2) %></td>
-            <td class="text-right col-new-total"><%= number_to_currency(item.current_total_value, precision: 2) %></td>
-            <td><%= button_tag type: "button", class: "btn btn-default undo-bulk-price" do %><i class="glyphicon glyphicon-repeat"></i><% end %></td>
+            <td class="text-end col-difference"></td>
+            <td class="text-end"><%= number_to_currency(item.current_total_value, precision: 2) %></td>
+            <td class="text-end col-new-total"><%= number_to_currency(item.current_total_value, precision: 2) %></td>
+            <td><%= button_tag type: "button", class: "btn btn-outline-secondary undo-bulk-price" do %><i class="bi bi-arrow-repeat"></i><% end %></td>
           <% end %>
         <% end %>
       </tbody>
@@ -96,8 +94,8 @@
           <th></th>
           <th></th>
           <th></th>
-          <th class="text-right"><%= number_to_currency(@_item_sum = @items.sum { |i| i.current_total_value || 0.0 }, precision: 2) %></th>
-          <th class="text-right" id="new-grand-total"><%= number_to_currency(@_item_sum, precision: 2) %></th>
+          <th class="text-end"><%= number_to_currency(@_item_sum = @items.sum { |i| i.current_total_value || 0.0 }, precision: 2) %></th>
+          <th class="text-end" id="new-grand-total"><%= number_to_currency(@_item_sum, precision: 2) %></th>
           <th></th>
         </tr>
       </tfoot>

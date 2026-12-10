@@ -1,3 +1,5 @@
+import { Modal } from "bootstrap"
+
 /*
  * decaffeinate suggestions:
  * DS101: Remove unnecessary use of Array.from
@@ -88,7 +90,7 @@ const printOrder = () => window.print();
 $(document).on("click", ".add-item", function(event) {
   event.preventDefault();
   event.stopPropagation();
-  return $("#add_inventory_modal").modal("show");
+  return $("#add_inventory_modal").each((_, modal) => Modal.getOrCreateInstance(modal).show());
 });
 
 $(document).on("click", "#add-item-row", function(event) {

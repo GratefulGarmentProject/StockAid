@@ -16,7 +16,7 @@ class SurveyRequest < ApplicationRecord
   end
 
   def status_class
-    "danger" unless complete?
+    "table-danger" unless complete?
   end
 
   def organizations_waiting

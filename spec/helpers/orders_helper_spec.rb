@@ -59,6 +59,7 @@ RSpec.describe OrdersHelper, type: :helper do
     it "wraps with tooltip for unsynced org" do
       html = helper.sync_order_button(unsynced_org_order)
       expect(html).to include("Please sync the organization to be able to sync to NetSuite.")
+      expect(html).to include('data-bs-toggle="tooltip"')
     end
   end
 

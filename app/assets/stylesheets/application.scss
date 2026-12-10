@@ -12,18 +12,19 @@
  *
  *= require_self
  */
-@import "bootstrap-sprockets";
-@import "bootstrap";
+@import "bootstrap_variables";
+@import "bootstrap/scss/bootstrap";
+@import "bootstrap-icons/font/bootstrap-icons";
 @import "bootstrap-datepicker3";
 @import "bootstrap_overrides";
-@import "select2";
-@import "select2-bootstrap";
+@import "select2/dist/css/select2";
+@import "select2-bootstrap-5-theme/src/include-all";
 @import "table_custom_striped";
 @import "table_row_click";
-@import "devise_bootstrap_views";
 @import "move_to_ui_gem";
 @import "gratefulgarment-ui";
-@import "dataTables/jquery.dataTables";
+@import "datatables.net-bs5/css/dataTables.bootstrap5";
+@import "datatables_overrides";
 @import "purchases";
 @import "surveys";
 

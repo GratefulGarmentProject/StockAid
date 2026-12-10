@@ -17,8 +17,8 @@
           <tr data-href="<%= organization_path(organization) %>">
             <td><%= organization.county %></td>
             <td><%= organization.name %></td>
-            <td class="col-xs-1">
-              <%= link_to "", restore_organization_path(organization), method: :patch, class: 'btn btn-success btn-xs glyphicon glyphicon-plus' %>
+            <td class="col-1">
+              <%= link_to "", restore_organization_path(organization), method: :patch, class: 'btn btn-success btn-sm bi bi-plus-lg' %>
             </td>
           </tr>
         <% end %>

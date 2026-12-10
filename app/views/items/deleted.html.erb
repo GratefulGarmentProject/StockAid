@@ -5,7 +5,7 @@
   <%= render "common/category_nav" %>
 <% end %>
 
-<% content_for :content_size, "col-sm-9 col-md-10" %>
+<% content_for :content_size, "col-md-9 col-lg-10" %>
 
 <% content_for :content do %>
   <% if @items.empty? %>
@@ -24,8 +24,8 @@
     <table class="table table-hover table-striped data-table no-paging">
       <thead>
         <tr>
-          <th class="col-xs-4">Category</th>
-          <th class="col-xs-4">Description</th>
+          <th class="col-4">Category</th>
+          <th class="col-4">Description</th>
           <th class="text-center">SKU</th>
           <th class="text-center">Actions</th>
         </tr>
@@ -34,8 +34,8 @@
       <tbody>
         <% @items.each do |item| %>
           <tr>
-            <td class="col-xs-4"><%= item.category&.description %>
-            <td class="col-xs-4"><%= item.description %></td>
+            <td class="col-4"><%= item.category&.description %>
+            <td class="col-4"><%= item.description %></td>
             <td class="text-center"><%= item.sku %></td>
             <td class="text-center">
               <%= link_to "Restore", restore_item_path(item), method: :patch, class: "btn-sm btn-success", data: confirm(title: "Restoring Item: #{item.description}") %>

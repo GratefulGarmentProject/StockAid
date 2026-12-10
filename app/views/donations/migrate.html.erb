@@ -6,10 +6,10 @@
 
   <%= form_tag migrate_donations_path, data: { live_guarded: true } do %>
     <div class="row">
-      <div class="col-xs-12">
+      <div class="col-12">
         <div class="row">
-          <div class="col-sm-6">
-            <div class="form-group">
+          <div class="col-md-6">
+            <div class="mb-3">
               <label for="donor-selector">Donor:</label>
               <select id="donor-selector" class="select2-with-customized-search-text" name="selected_donor" data-guard="required" data-guard-required-target="#donor-selector-error-target">
                 <option value="">Select a donor...</option>
@@ -31,37 +31,37 @@
         </div>
 
         <div class="row bottom15">
-          <div class="col-xs-12">
+          <div class="col-12">
             <input type="submit" class="btn btn-primary" value="Save" />
           </div>
         </div>
       </div>
 
-      <div class="col-xs-12">
+      <div class="col-12">
         <table class="table table-striped table-responsive">
           <thead>
             <tr>
-              <th class="col-xs-1"></th>
-              <th class="col-xs-4">Donation</th>
-              <th class="col-xs-5">Notes</th>
-              <th class="col-xs-2">Date Received</th>
+              <th class="col-1"></th>
+              <th class="col-4">Donation</th>
+              <th class="col-5">Notes</th>
+              <th class="col-2">Date Received</th>
             </tr>
           </thead>
 
           <tbody>
             <% @donations.each do |donation| %>
               <tr>
-                <td class="col-xs-1">
+                <td class="col-1">
                   <input type="checkbox" name="donations[version_ids][]" value="<%= donation.checkbox_value %>" class="migrate-donation-checkbox" />
                 </td>
 
-                <td class="col-xs-4 donation-original-notes"><%= donation.edit_source %></td>
+                <td class="col-4 donation-original-notes"><%= donation.edit_source %></td>
 
-                <td class="col-xs-5">
+                <td class="col-5">
                   <span class="donation-notes-field"></span>
                 </td>
 
-                <td class="col-xs-2">
+                <td class="col-2">
                   <span class="donation-date"><%= donation.created_at.to_date %></span>
                   <span class="donation-date-field"></span>
                 </td>
@@ -73,7 +73,7 @@
     </div>
 
     <div class="row">
-      <div class="col-xs-12">
+      <div class="col-12">
         <input type="submit" class="btn btn-primary" value="Save" />
       </div>
     </div>

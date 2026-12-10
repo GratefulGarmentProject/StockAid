@@ -1,11 +1,11 @@
 <script type="text/x-tmpl" id="survey-field-template">
   <div class="survey-field-container" data-survey-field-id="{%= o.field.id %}">
     <div class="row">
-      <div class="col-xs-3">
-        <div class="form-group">
-          <label class="control-label" for="survey-field-type-{%= o.field.id %}">Field Type</label>
+      <div class="col-3">
+        <div class="mb-3">
+          <label class="form-label" for="survey-field-type-{%= o.field.id %}">Field Type</label>
 
-          <select class="form-control survey-field-type" id="survey-field-type-{%= o.field.id %}" name="{%= o.field.getFieldScope() %}[type]" data-guard="required">
+          <select class="form-select survey-field-type" id="survey-field-type-{%= o.field.id %}" name="{%= o.field.getFieldScope() %}[type]" data-guard="required">
             <option value="">Please Select</option>
 
             {% for (var i = 0; i < o.fieldTypes.length; i++) { %}
@@ -15,25 +15,25 @@
         </div>
       </div>
 
-      <div class="col-xs-6">
-        <div class="form-group">
-          <label class="control-label" for="survey-field-label-{%= o.field.id %}">Label</label>
+      <div class="col-6">
+        <div class="mb-3">
+          <label class="form-label" for="survey-field-label-{%= o.field.id %}">Label</label>
           <input type="text" class="form-control" id="survey-field-label-{%= o.field.id %}" name="{%= o.field.getFieldScope() %}[label]" value="{%= o.field.getDataValue("label") %}" placeholder="Label for the field" data-guard="required" autocomplete="off" />
         </div>
       </div>
 
-      <div class="col-xs-2">
-        <div class="checkbox">
-          <label class="required-survey-field-checkbox">
-            <input type="checkbox" name="{%= o.field.getFieldScope() %}[required]" value="true" {%= o.field.getInitiallyRequiredCheckedState() %} />
+      <div class="col-2">
+        <div class="form-check">
+          <label class="form-check-label required-survey-field-checkbox">
+            <input class="form-check-input" type="checkbox" name="{%= o.field.getFieldScope() %}[required]" value="true" {%= o.field.getInitiallyRequiredCheckedState() %} />
             Required
           </label>
         </div>
       </div>
 
-      <div class="col-xs-1">
-        <div class="form-group">
-          <button type="button" class="remove-survey-field btn btn-danger"><i class="glyphicon glyphicon-trash"></i></button>
+      <div class="col-1">
+        <div class="mb-3">
+          <button type="button" class="remove-survey-field btn btn-danger"><i class="bi bi-trash"></i></button>
         </div>
       </div>
     </div>

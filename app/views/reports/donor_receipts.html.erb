@@ -17,22 +17,22 @@
 
       <%= form_tag donor_receipts_reports_path, method: :get do %>
         <div class="row">
-          <div class="col-xs-4">
-            <div class="form-group form-group-sm">
-              <label for="report-start-date" class="control-label">Start Date</label>
-              <input type="text" id="report-start-date" name="report_start_date" value="<%= session[:report_start_date] %>" class="form-control" data-provide="datepicker" />
+          <div class="col-4">
+            <div class="mb-3">
+              <label for="report-start-date" class="form-label">Start Date</label>
+              <input type="text" id="report-start-date" name="report_start_date" value="<%= session[:report_start_date] %>" class="form-control form-control-sm" data-provide="datepicker" />
             </div>
           </div>
 
-          <div class="col-xs-4">
-            <div class="form-group form-group-sm">
-              <label for="report-end-date" class="control-label">End Date</label>
-              <input type="text" id="report-end-date" name="report_end_date" value="<%= session[:report_end_date] %>" class="form-control" data-provide="datepicker" />
+          <div class="col-4">
+            <div class="mb-3">
+              <label for="report-end-date" class="form-label">End Date</label>
+              <input type="text" id="report-end-date" name="report_end_date" value="<%= session[:report_end_date] %>" class="form-control form-control-sm" data-provide="datepicker" />
             </div>
           </div>
         </div>
 
-        <input type="submit" value="Find Donors by Donation Date Received" class="btn btn-default" />
+        <input type="submit" value="Find Donors by Donation Date Received" class="btn btn-outline-secondary" />
       <% end %>
     <% else %>
       <p>
@@ -48,14 +48,14 @@
         <input type="hidden" name="report_end_date" value="<%= params[:report_end_date] %>" />
 
         <p>
-          <button type="button" class="btn btn-default js-select-all">Select All</button>
-          <button type="button" class="btn btn-default js-select-none">Select None</button>
+          <button type="button" class="btn btn-outline-secondary js-select-all">Select All</button>
+          <button type="button" class="btn btn-outline-secondary js-select-none">Select None</button>
         </p>
 
         <% @donors.each do |donor| %>
-          <div class="checkbox">
-            <label>
-              <input type="checkbox" name="donor_ids[]" value="<%= donor.id %>" />
+          <div class="form-check">
+            <label class="form-check-label">
+              <input class="form-check-input" type="checkbox" name="donor_ids[]" value="<%= donor.id %>" />
               <%= donor.name %>
             </label>
           </div>

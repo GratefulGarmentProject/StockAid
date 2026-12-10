@@ -15,6 +15,7 @@ RSpec.describe DonationsHelper, type: :helper do
       allow(donation.donor).to receive(:synced?).and_return(false)
       html = helper.sync_donation_button(donation)
       expect(html).to include("Please sync the donor to be able to sync to NetSuite.")
+      expect(html).to include('data-bs-toggle="tooltip"')
     end
   end
 
