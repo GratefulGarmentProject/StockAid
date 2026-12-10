@@ -1,21 +1,21 @@
 require "simplecov"
 SimpleCov.start "rails" do
   minimum_coverage 95
-  track_files "app/**/*.rb"
+  cover "app/**/*.rb", "lib/**/*.rb"
 
   # Untestable infrastructure files
-  add_filter "/app/models/backup.rb"
-  add_filter "/app/models/drive_backup.rb"
-  add_filter "/app/models/export.rb"
-  add_filter "/app/models/spreadsheet_exporter.rb"
-  add_filter "/app/models/donation_migrator.rb"
-  add_filter "/app/controllers/backups_controller.rb"
-  add_filter "/app/controllers/exports_controller.rb"
-  add_filter "/app/controllers/profilers_controller.rb"
-  add_filter "/app/controllers/letsencrypt_controller.rb"
-  add_filter "/app/controllers/tracking_details_controller.rb"
-  add_filter "letter_opener_web"
-  add_filter "/lib/environment_setup.rb"
+  skip "/app/models/backup.rb"
+  skip "/app/models/drive_backup.rb"
+  skip "/app/models/export.rb"
+  skip "/app/models/spreadsheet_exporter.rb"
+  skip "/app/models/donation_migrator.rb"
+  skip "/app/controllers/backups_controller.rb"
+  skip "/app/controllers/exports_controller.rb"
+  skip "/app/controllers/profilers_controller.rb"
+  skip "/app/controllers/letsencrypt_controller.rb"
+  skip "/app/controllers/tracking_details_controller.rb"
+  skip "letter_opener_web"
+  skip "/lib/environment_setup.rb"
 end
 
 # This file is copied to spec/ when you run 'rails generate rspec:install'
@@ -32,6 +32,7 @@ require "fakefs/spec_helpers"
 # Add additional requires below this line. Rails is not loaded until this point!
 require_relative "support/climate_helper"
 require_relative "support/controllers_helper"
+require_relative "support/legacy_paper_trail_versions"
 
 # Requires supporting ruby files with custom matchers and macros, etc, in
 # spec/support/ and its subdirectories. Files matching `spec/**/*_spec.rb` are
@@ -58,9 +59,14 @@ Rails.application.config.netsuite_initialized = false
 
 ActiveJob::Base.queue_adapter = :test
 
+# Rails loads routes lazily in tests, but Devise only defines controller
+# helpers like current_user while loading them, and controller specs stub
+# those helpers. Load them up front like production does.
+Rails.application.reload_routes_unless_loaded
+
 RSpec.configure do |config|
   # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
-  config.fixture_path = "#{::Rails.root}/spec/fixtures"
+  config.fixture_paths = ["#{::Rails.root}/spec/fixtures"]
 
   # If you're not using ActiveRecord, or you'd prefer not to run each of your
   # examples within a transaction, remove the following line or assign false

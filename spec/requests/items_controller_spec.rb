@@ -39,6 +39,36 @@ RSpec.describe ItemsController, type: :request do
       get edit_stock_item_path(items(:small_flip_flops))
       expect(response).to have_http_status(:ok)
     end
+
+    context "with legacy PaperTrail versions" do
+      include LegacyPaperTrailVersions
+
+      let(:item) { items(:medium_flip_flops) }
+
+      before do
+        insert_legacy_item_version(item,
+                                   object: legacy_item_object_yaml(item, current_quantity: 2, value: "12.5"),
+                                   object_changes: legacy_quantity_changes_yaml(from: 2, to: 5),
+                                   created_at: Time.utc(2024, 2, 1, 12),
+                                   whodunnit: user.id.to_s,
+                                   edit_amount: 3,
+                                   edit_method: "add",
+                                   edit_reason: "donation",
+                                   edit_source: "Legacy Donor")
+        insert_legacy_item_version(item,
+                                   object: legacy_item_object_yaml(item, current_quantity: 5, value: "12.5"),
+                                   object_changes: legacy_value_changes_yaml(from: "12.5", to: "15"),
+                                   created_at: Time.utc(2024, 2, 2, 12),
+                                   whodunnit: user.id.to_s)
+      end
+
+      it "renders the item history" do
+        get edit_stock_item_path(item)
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include("Legacy Donor")
+        expect(response.body).to include("Updated from $12.50 to $15.00")
+      end
+    end
   end
 
   describe "#create" do

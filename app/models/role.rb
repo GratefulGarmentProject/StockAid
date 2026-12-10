@@ -1,5 +1,6 @@
 class Role
   include Comparable
+
   attr_reader :value
 
   def initialize(value)

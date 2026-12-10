@@ -1,5 +1,5 @@
 require "spec_helper"
-require File.join(APP_ROOT, "models/permission_error")
+require File.join(APP_DIR, "models/permission_error")
 
 describe PermissionError do
   let(:user) do

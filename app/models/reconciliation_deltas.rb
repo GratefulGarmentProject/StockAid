@@ -100,6 +100,7 @@ class ReconciliationDeltas
 
   class CompletedDelta
     include ReconciliationDeltas::DeltaConcern
+
     attr_reader :reconciliation, :version
 
     def initialize(reconciliation, version)
@@ -130,6 +131,7 @@ class ReconciliationDeltas
 
   class Delta
     include ReconciliationDeltas::DeltaConcern
+
     attr_reader :reconciliation, :item, :includes_incomplete_sheet, :includes_missing_final_count, :counts,
                 :warning_count_sheet_id
 
@@ -215,7 +217,7 @@ class ReconciliationDeltas
       @counts == @misfits_counts
     end
 
-    def has_uncounted_bins? # rubocop:disable Naming/PredicateName
+    def has_uncounted_bins? # rubocop:disable Naming/PredicatePrefix
       # Misfit only deltas don't count as uncounted because they purely get
       # added to the existing stock of that item
       return false if only_misfits?

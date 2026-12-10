@@ -42,7 +42,7 @@ module OrdersHelper
   def close_order_button(order)
     icon = content_tag(:i, "", class: "glyphicon glyphicon-chevron-right")
     button = content_tag(:button,
-                         "Close Order".html_safe + icon, # rubocop:disable Rails/OutputSafety
+                         "Close Order".html_safe + icon,
                          type: "submit",
                          name: "order[status]",
                          value: "close",
@@ -62,11 +62,7 @@ module OrdersHelper
   def cancel_order_confirm(order)
     confirm_options = { title: "Canceling Order" }
 
-    if order.synced?
-      # rubocop:disable Rails/OutputSafety
-      confirm_options[:message] = "This will <b><em>NOT</em></b> delete the order in NetSuite. Are you sure?".html_safe
-      # rubocop:enable Rails/OutputSafety
-    end
+    confirm_options[:message] = "This will <b><em>NOT</em></b> delete the order in NetSuite. Are you sure?".html_safe if order.synced?
 
     confirm(**confirm_options)
   end

@@ -47,6 +47,34 @@ RSpec.describe InventoryReconciliationsController, type: :request do
       get deltas_inventory_reconciliation_path(reconciliation)
       expect(response).to have_http_status(:ok)
     end
+
+    context "with a completed reconciliation backed by legacy PaperTrail versions" do
+      include LegacyPaperTrailVersions
+
+      let(:item) { items(:medium_flip_flops) }
+      let(:reconciliation) do
+        InventoryReconciliation.create!(user: super_admin, title: "Legacy", complete: true, completed_at: Time.zone.now)
+      end
+
+      before do
+        insert_legacy_item_version(item,
+                                   object: legacy_item_object_yaml(item, current_quantity: 2, value: "12.5"),
+                                   object_changes: legacy_quantity_changes_yaml(from: 2, to: 5),
+                                   created_at: Time.utc(2024, 2, 1, 12),
+                                   whodunnit: super_admin.id.to_s,
+                                   edit_amount: 5,
+                                   edit_method: "new_total",
+                                   edit_reason: "reconciliation",
+                                   edit_source: reconciliation.paper_trail_edit_source)
+      end
+
+      it "renders the completed deltas" do
+        get deltas_inventory_reconciliation_path(reconciliation)
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include("Total Changed Value: $37.50")
+        expect(response.body).to include("Flip Flops - Medium Flip Flops")
+      end
+    end
   end
 
   describe "#ignored_bins" do
@@ -62,6 +90,13 @@ RSpec.describe InventoryReconciliationsController, type: :request do
     it "renders ok with blank_print layout" do
       get print_prep_inventory_reconciliations_path
       expect(response).to have_http_status(:ok)
+    end
+
+    %w[itemized quantity t-bars quantity_and_t-bars].each do |type|
+      it "renders the #{type} print option" do
+        get print_prep_inventory_reconciliations_path(type: type)
+        expect(response).to have_http_status(:ok)
+      end
     end
   end
 

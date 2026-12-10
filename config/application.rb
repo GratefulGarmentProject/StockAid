@@ -8,8 +8,8 @@ require "active_record/railtie"
 # require "active_storage/engine"
 require "action_controller/railtie"
 require "action_mailer/railtie"
-require "action_mailbox/engine"
-require "action_text/engine"
+# require "action_mailbox/engine"
+# require "action_text/engine"
 require "action_view/railtie"
 # require "action_cable/engine"
 require "sprockets/railtie"
@@ -32,6 +32,25 @@ module StockAid
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 5.0
+    config.autoloader = :zeitwerk
+    config.active_support.cache_format_version = 7.1
+
+    # Sessions, remember me cookies, and Devise tokens all derive from this, so
+    # changing it signs everyone out. See lib/environment_setup.rb.
+    config.secret_key_base = ENV["STOCKAID_SECRET_KEY_BASE"] if ENV["STOCKAID_SECRET_KEY_BASE"].present?
+
+    # PaperTrail stores item versions as YAML and reads them with
+    # YAML.safe_load, so every class that appears in stored versions must be
+    # permitted here or reading that version will raise.
+    config.active_record.yaml_column_permitted_classes = [
+      ActiveSupport::HashWithIndifferentAccess,
+      ActiveSupport::TimeWithZone,
+      ActiveSupport::TimeZone,
+      BigDecimal,
+      Date,
+      Symbol,
+      Time
+    ]
 
     require "percentage_display"
     require "down_for_maintenance"
@@ -50,9 +69,12 @@ module StockAid
       EnvironmentSetup.check_setup
     end
 
+    overrides = Rails.root.join("app/overrides")
+    Rails.autoloaders.main.ignore(overrides)
+
     config.to_prepare do
-      Dir.glob(Rails.root.join("app", "overrides", "**", "*_override.rb")).each do |override|
-        require_dependency override
+      Dir.glob(overrides.join("**/*_override.rb")).each do |override|
+        load override
       end
     end
   end

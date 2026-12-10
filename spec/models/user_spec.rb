@@ -343,7 +343,7 @@ describe User, type: :model do
     end
 
     it "#create_item_program_ratio creates a new ratio" do
-      all_ratios = Program.all.each_with_object({}) { |p, h| h[p.id.to_s] = "0" }
+      all_ratios = Program.all.to_h { |p| [p.id.to_s, "0"] }
       all_ratios[programs(:resource_closets).id.to_s] = "100"
       params = ActionController::Parameters.new(
         item_program_ratio: {
@@ -357,7 +357,7 @@ describe User, type: :model do
 
     it "#update_item_program_ratio updates an existing ratio" do
       ratio = item_program_ratios(:all_resource_closets)
-      all_ratios = Program.all.each_with_object({}) { |p, h| h[p.id.to_s] = "0" }
+      all_ratios = Program.all.to_h { |p| [p.id.to_s, "0"] }
       all_ratios[programs(:resource_closets).id.to_s] = "100"
       params = ActionController::Parameters.new(
         id: ratio.id,

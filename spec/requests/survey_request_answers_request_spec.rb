@@ -15,6 +15,24 @@ RSpec.describe SurveyRequestAnswersController, type: :request do
     end
   end
 
+  describe "#view" do
+    it "renders the submitted answers" do
+      survey = survey_request.survey
+      patch survey_request_answer_path(survey_request, unanswered_org_request), params: {
+        survey_answers: {
+          survey.id.to_s => {
+            revision: survey_request.survey_revision.id.to_s,
+            answers: { "0" => "My viewable answer" }
+          }
+        }
+      }
+
+      get view_survey_request_answer_path(survey_request, unanswered_org_request)
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("My viewable answer")
+    end
+  end
+
   describe "#update" do
     let(:survey) { survey_request.survey }
     let(:revision) { survey_request.survey_revision }

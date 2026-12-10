@@ -36,6 +36,7 @@ module Reports
 
     class SingleCounty
       include Reports::ValueByCounty::Base
+
       attr_reader :county, :organizations
 
       def initialize(filter, params)
@@ -80,6 +81,7 @@ module Reports
 
     class AllCounties
       include Reports::ValueByCounty::Base
+
       attr_reader :organizations
 
       def initialize(filter)

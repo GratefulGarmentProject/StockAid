@@ -29,7 +29,7 @@ deleted_flip_flops:
   current_quantity: 4
   sku: 1126
   value: 12.95
-  deleted_at: <%= 5.day.ago.to_s(:db) %>
+  deleted_at: <%= 5.day.ago.to_fs(:db) %>
 
 small_pants:
   description: Small Pants

@@ -6,7 +6,7 @@ class ItemProgramRatio < ApplicationRecord
 
   validate :percentages_add_to_100
 
-  def self.to_json
+  def self.to_json(*_args)
     {}.tap do |result|
       ItemProgramRatio.includes(:item_program_ratio_values).find_each do |ratio|
         result[ratio.id] = {}.tap do |map|
@@ -58,7 +58,7 @@ class ItemProgramRatio < ApplicationRecord
 
   def apply_to_new_items(items)
     return if items.blank?
-    Item.where(id: items.keys).update_all(item_program_ratio_id: id) # rubocop:disable Rails/SkipsModelValidations
+    Item.where(id: items.keys).update_all(item_program_ratio_id: id)
   end
 
   private

@@ -353,3 +353,20 @@ Style/SuperWithArgsParentheses:
   Exclude:
     - 'app/models/net_suite_integration/export_error.rb'
     - 'app/models/permission_error.rb'
+
+# Added by the RuboCop 1.75 -> 1.93 upgrade; these cops are new since the
+# rest of this file was generated.
+
+# Offense count: 6
+# This cop supports unsafe autocorrection (--autocorrect-all).
+Style/CollectionQuerying:
+  Exclude:
+    - 'app/controllers/surveys_controller.rb'
+    - 'app/models/donation_migrator.rb'
+    - 'app/models/survey.rb'
+    - 'app/models/survey_revision.rb'
+
+# Offense count: 2
+Naming/PredicateMethod:
+  Exclude:
+    - 'app/models/purchase_detail.rb'

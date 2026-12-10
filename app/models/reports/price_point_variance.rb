@@ -67,6 +67,7 @@ module Reports
 
     class AllVendors
       include Reports::PricePointVariance::Base
+
       attr_reader :params, :purchases
 
       def initialize(params, filter)
@@ -93,6 +94,7 @@ module Reports
 
     class SingleVendor
       include Reports::PricePointVariance::Base
+
       attr_reader :params, :vendor, :purchases
 
       def initialize(params, filter)

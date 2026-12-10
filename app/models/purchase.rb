@@ -22,8 +22,8 @@ class Purchase < ApplicationRecord
   validates :purchase_date, presence: true
   validates :status, presence: true
 
-  alias_attribute :details, :purchase_details
-  alias_attribute :shipments, :purchase_shipments
+  alias details purchase_details
+  alias shipments purchase_shipments
 
   def self.for_vendor(vendor)
     where(vendor: vendor)
@@ -62,7 +62,7 @@ class Purchase < ApplicationRecord
   end
 
   def cost
-    purchase_details.map(&:line_cost).sum
+    purchase_details.map(&:line_cost).compact.sum
   end
 
   def display_cost

@@ -17,7 +17,7 @@
 #
 # See http://rubydoc.info/gems/rspec-core/RSpec/Core/Configuration
 
-APP_ROOT = File.expand_path("../../app", __FILE__)
+APP_DIR = File.expand_path("../../app", __FILE__)
 
 RSpec.configure do |config|
   # rspec-expectations config goes here. You can use an alternate

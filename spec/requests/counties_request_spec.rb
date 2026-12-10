@@ -29,7 +29,7 @@ RSpec.describe CountiesController, type: :request do
 
     it "re-renders new with error when external_id is a duplicate" do
       post counties_path, params: { county: { name: "Dup County", external_id: counties(:santa_clara).external_id } }
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect(flash.now[:error]).to be_present
     end
   end
@@ -54,7 +54,7 @@ RSpec.describe CountiesController, type: :request do
     it "re-renders edit with error when external_id is a duplicate" do
       other_county = County.create!(name: "Other County", external_id: 999)
       patch county_path(other_county), params: { county: { name: other_county.name, external_id: county.external_id } }
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect(flash.now[:error]).to be_present
     end
   end

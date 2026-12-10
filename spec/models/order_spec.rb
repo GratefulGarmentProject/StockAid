@@ -1,6 +1,28 @@
 require "rails_helper"
 
 describe Order do
+  describe "status state machine" do
+    let(:order) { orders(:pending_order) }
+
+    it "allows valid transitions" do
+      expect(order.can_approve?).to be true
+      expect(order.approve).to be_truthy
+      expect(order.reload).to be_approved
+    end
+
+    it "refuses invalid transitions" do
+      expect(order.can_ship?).to be false
+      expect(order.ship).to be false
+      expect { order.ship! }.to raise_error("Invalid transition")
+      expect(order.reload).to be_pending
+    end
+
+    it "does not allow setting the status directly" do
+      expect(order).not_to respond_to(:shipped!)
+      expect(order).not_to respond_to(:approved!)
+    end
+  end
+
   describe ".value" do
     it "has no value with no details" do
       order = Order.new

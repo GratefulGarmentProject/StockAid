@@ -1,37 +1,35 @@
-ruby "3.3.7"
+ruby "4.0.10"
 source "https://rubygems.org"
 
 gem "bootstrap-datepicker-rails"
 gem "chartkick"
 gem "csv"
-gem "devise", "~> 4.7"
+gem "devise", "~> 5.0"
 gem "devise-bootstrap-views", "~> 0.0.7"
 gem "google-api-client", "~> 0.9"
 gem "local_time", "~> 3.0"
 gem "pg", "~> 1.1"
-gem "rails", "~> 6.0"
+gem "rails", "~> 8.1.0"
+gem "sprockets-rails"
 
-# TODO: Remove this once Rails is 7.2 or later
-gem "concurrent-ruby", "1.3.4"
-
-gem "sass-rails", "~> 5.0"
+gem "sass-rails", "~> 6.0"
 gem "uglifier", ">= 1.3.0"
 
 gem "bootsnap"
 gem "jbuilder", "~> 2.0"
-gem "turbolinks", "~> 2.5"
+gem "turbolinks", "~> 5.2"
 # bundle exec rake doc:rails generates the API under doc/api.
 gem "active_model_serializers"
 gem "awesome_print"
 gem "bootstrap-sass", "~> 3.4.1"
 gem "gratefulgarment-ui", git: "https://github.com/GratefulGarmentProject/gratefulgarment-ui.git"
-gem "jquery-datatables-rails", "~> 3.3.0"
+gem "jquery-datatables-rails", "~> 3.4"
 gem "netsuite", "~> 0.9"
 gem "newrelic_rpm"
-gem "paper_trail", "~> 12.3"
+gem "paper_trail", "~> 17.0"
 gem "rack-timeout"
 gem "select2-rails"
-gem "shakapacker", "8.0.0"
+gem "shakapacker", "10.3.2"
 gem "spreadsheet", "~> 1.1", ">= 1.1.2"
 gem "stateful_enum"
 
@@ -43,14 +41,14 @@ group :development, :test do
   gem "pry-byebug"
   gem "pry-rails"
   gem "rails-controller-testing"
-  gem "rspec-rails", "~> 6.0"
+  gem "rspec-rails", "~> 8.0"
   gem "rubocop", require: false
   gem "sdoc", group: :doc
 end
 
 group :test do
   gem "climate_control", "~> 1.2"
-  gem "fakefs", "~> 2.5", require: "fakefs/safe"
+  gem "fakefs", "~> 3.2", require: "fakefs/safe"
   gem "simplecov", require: false
 end
 
@@ -73,7 +71,7 @@ end
 
 group :production do
   gem "mailgun_rails"
-  gem "sidekiq"
+  gem "sidekiq", "~> 8.1"
 end
 
 group :production, :staging, :review do

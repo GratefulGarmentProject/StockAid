@@ -1,6 +1,7 @@
 module Users
   module UserManipulator
     extend ActiveSupport::Concern
+
     attr_reader :original_email
 
     def can_subscribe_to_notifications?(_type = nil)

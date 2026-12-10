@@ -10,6 +10,7 @@ module Reports
 
     module Common
       include CsvExport
+
       attr_reader :total_value
 
       def date
@@ -35,6 +36,7 @@ module Reports
 
     class SingleCategory
       include Common
+
       attr_reader :category
       FIELDS = %w[Item Value].freeze
 
@@ -60,6 +62,7 @@ module Reports
 
     class AllCategories
       include Common
+
       attr_reader :categories
       FIELDS = %w[Category Value].freeze
 

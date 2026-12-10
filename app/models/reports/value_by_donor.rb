@@ -30,6 +30,7 @@ module Reports
 
     class SingleDonor
       include Reports::ValueByDonor::Base
+
       attr_reader :donor, :donations
 
       def initialize(params, filter)
@@ -59,6 +60,7 @@ module Reports
 
     class AllDonors
       include Reports::ValueByDonor::Base
+
       attr_reader :donations
 
       def initialize(filter)

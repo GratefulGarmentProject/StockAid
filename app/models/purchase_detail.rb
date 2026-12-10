@@ -31,7 +31,7 @@ class PurchaseDetail < ApplicationRecord
   validates :quantity_remaining, numericality: { greater_than_or_equal_to: 0 }
   validate :quantity_shipped_less_than_quantity
 
-  alias_attribute :shipments, :purchase_shipments
+  alias shipments purchase_shipments
 
   def line_cost
     return unless quantity

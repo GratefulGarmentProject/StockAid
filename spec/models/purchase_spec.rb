@@ -22,6 +22,42 @@ RSpec.describe Purchase do
     end
   end
 
+  describe "status state machine" do
+    it "allows valid transitions" do
+      expect(received.can_complete_purchase?).to be true
+      expect(received.complete_purchase).to be_truthy
+      expect(received.reload).to be_closed
+    end
+
+    it "refuses invalid transitions" do
+      expect(received.can_place_purchase?).to be false
+      expect(received.place_purchase).to be false
+      expect { received.place_purchase! }.to raise_error("Invalid transition")
+      expect(received.reload).to be_received
+    end
+
+    it "does not allow setting the status directly" do
+      expect(received).not_to respond_to(:closed!)
+    end
+  end
+
+  describe "#cost" do
+    it "sums the line costs of all purchase details" do
+      expected = received.purchase_details.sum { |detail| detail.quantity * detail.cost }
+      expect(received.cost).to eq(expected)
+    end
+
+    it "ignores purchase details without a quantity" do
+      purchase = Purchase.new
+      purchase.purchase_details.build(quantity: nil, cost: 5)
+      expect(purchase.cost).to eq(0)
+      expect(purchase.display_cost).to eq("$0.00")
+
+      purchase.purchase_details.build(quantity: 2, cost: 5)
+      expect(purchase.cost).to eq(10)
+    end
+  end
+
   describe "#ppv_synced?" do
     it "returns false when variance_external_id is nil" do
       expect(received.ppv_synced?).to be false

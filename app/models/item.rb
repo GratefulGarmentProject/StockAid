@@ -27,9 +27,13 @@ class Item < ApplicationRecord
   attr_accessor :edit_amount, :edit_method, :edit_reason, :edit_source
   attr_writer :requested_quantity
 
-  enum edit_reasons: %i[donation donation_adjustment purchase adjustment order_adjustment reconciliation spoilage
-                        transfer transfer_internal transfer_external]
-  enum edit_methods: %i[add subtract new_total]
+  # These aren't database columns. The enums provide the lists of edit reasons
+  # and methods, and every stored item version includes these attributes.
+  attribute :edit_reasons, :integer
+  attribute :edit_methods, :integer
+  enum :edit_reasons, %i[donation donation_adjustment purchase adjustment order_adjustment reconciliation spoilage
+                         transfer transfer_internal transfer_external]
+  enum :edit_methods, %i[add subtract new_total]
 
   before_create :assign_sku
 

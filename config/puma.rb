@@ -9,10 +9,11 @@ threads threads_count, threads_count
 preload_app!
 
 rackup      DefaultRackup if defined?(DefaultRackup)
-port        ENV["PORT"]     || 3000
+# Puma 8 binds to "::" by default when IPv6 is available; keep IPv4.
+port        ENV["PORT"] || 3000, "0.0.0.0"
 environment ENV["RACK_ENV"] || "development"
 
-on_worker_boot do
+before_worker_boot do
   ActiveRecord::Base.establish_connection
 end
 
