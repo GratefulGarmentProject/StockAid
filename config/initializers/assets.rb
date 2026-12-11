@@ -16,5 +16,8 @@ Rails.application.config.assets.paths << Rails.root.join("node_modules")
 # Bootstrap 5.3's Sass still uses @import and older Sass functions, which
 # Dart Sass reports as deprecated. Don't report deprecations from packages,
 # and allow @import, which Bootstrap 5.3 requires for customizing it.
-Rails.application.config.sass.quiet_deps = true
-Rails.application.config.sass.silence_deprecations = ["import"]
+# Sass is only loaded where stylesheets are compiled (see config/application.rb).
+if defined?(SassC::Rails)
+  Rails.application.config.sass.quiet_deps = true
+  Rails.application.config.sass.silence_deprecations = ["import"]
+end
