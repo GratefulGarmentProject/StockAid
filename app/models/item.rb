@@ -11,7 +11,6 @@ class Item < ApplicationRecord
   has_many :programs, through: :item_program_ratio_values
   has_many :order_details
   has_many :orders, through: :order_details
-  has_many :requested_orders, -> { for_requested_statuses }, through: :order_details, source: :order
   has_many :bin_items
   has_many :bins, -> { includes(:bin_location).order(:label) }, through: :bin_items
   validates :description, presence: true
@@ -65,13 +64,13 @@ class Item < ApplicationRecord
     @selectable_edit_methods ||= edit_methods.reject { |x| %w[new_total].include?(x) }
   end
 
+  # Sets requested_quantity on each item: the total quantity on its pending,
+  # approved and filled orders. This is a single SUM query, so it stays cheap
+  # even for the whole catalog.
   def self.inject_requested_quantities(items)
-    map = Item.where(id: items.map(&:id)).with_requested_quantity.index_by { |x| x }
-    items.each { |item| item.requested_quantity = map[item].requested_quantity }
-  end
-
-  def self.with_requested_quantity
-    references(requested_orders: :order_details).includes(requested_orders: :order_details)
+    totals = OrderDetail.joins(:order).merge(Order.for_requested_statuses)
+                        .where(item_id: items.map(&:id)).group(:item_id).sum(:quantity)
+    items.each { |item| item.requested_quantity = totals.fetch(item.id, 0) }
   end
 
   def self.deleted
@@ -113,8 +112,9 @@ class Item < ApplicationRecord
   end
 
   def requested_quantity
-    raise "Cannot retrieve requested_quantity unless it is set first!" unless @requested_quantity || all_loaded?
-    @requested_quantity ||= requested_orders.map(&:order_details).flatten.select { |x| x.item_id == id }.sum(&:quantity)
+    raise "Cannot retrieve requested_quantity unless it is set first!" if @requested_quantity.nil?
+
+    @requested_quantity
   end
 
   def available_quantity
@@ -245,10 +245,6 @@ class Item < ApplicationRecord
     when "new_total"
       self.current_quantity = edit_amount
     end
-  end
-
-  def all_loaded?
-    requested_orders.loaded? && requested_orders.all? { |order| order.order_details.loaded? }
   end
 
   def assign_sku

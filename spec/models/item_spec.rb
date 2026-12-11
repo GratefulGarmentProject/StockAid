@@ -84,6 +84,49 @@ describe Item do
     end
   end
 
+  describe ".inject_requested_quantities" do
+    let(:small) { items(:small_flip_flops) }
+    let(:large) { items(:large_pants) }
+    let(:unrequested) { Item.where.not(id: [small.id, large.id]).first }
+
+    before do
+      add_line(orders(:pending_order), small, 3)
+      add_line(orders(:pending_order), large, 5)
+      add_line(orders(:open_order), small, 5)
+    end
+
+    def add_line(order, item, quantity)
+      order.order_details.create!(item: item, quantity: quantity, requested_quantity: quantity, value: item.value)
+    end
+
+    it "sums quantities on pending, approved and filled orders only" do
+      expect(OrderDetail.joins(:order).merge(Order.where.not(status: Order.requested_statuses)).where(item: small)).to exist
+
+      items = Item.where(id: [small.id, large.id, unrequested.id]).to_a
+      Item.inject_requested_quantities(items)
+
+      expect(items.to_h { |item| [item.id, item.requested_quantity] })
+        .to eq(small.id => 8, large.id => 5, unrequested.id => 0)
+    end
+
+    it "returns the items it was given" do
+      items = [small]
+      expect(Item.inject_requested_quantities(items)).to equal(items)
+    end
+
+    it "doesn't load any records into memory" do
+      items = Item.all.to_a
+      instantiated = []
+      callback = ->(*, payload) { instantiated << payload[:class_name] }
+
+      ActiveSupport::Notifications.subscribed(callback, "instantiation.active_record") do
+        Item.inject_requested_quantities(items)
+      end
+
+      expect(instantiated).to be_empty
+    end
+  end
+
   describe "#pending_orders" do
     it "returns orders in pending status" do
       item = items(:small_flip_flops)
