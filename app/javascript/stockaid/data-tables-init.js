@@ -5,7 +5,39 @@ import { Tooltip } from "bootstrap"
  * DS102: Remove unnecessary code created because of implicit returns
  * Full docs: https://github.com/decaffeinate/decaffeinate/blob/main/docs/suggestions.md
  */
-$(document).on("length.dt", (e, settings, length) => $.cookies.create("datatable-default-length", length));
+const DEFAULT_LENGTH_COOKIE = "datatable-default-length";
+const SERVER_SIDE_SEARCH_DELAY = 400;
+
+// Server-side tables name their own page length cookie (data-page-length-cookie),
+// because they have no "All" option.
+$(document).on("length.dt", (e, settings, length) => {
+  const cookie = $(settings.nTable).data("page-length-cookie") || DEFAULT_LENGTH_COOKIE;
+  $.cookies.create(cookie, length);
+});
+
+// DataTables throttles server-side searches: it sends one as soon as typing
+// starts and then about every 400ms while typing continues. Instead, search
+// once typing pauses (or right away on Enter), so a typed word is one request.
+const searchWhenTypingPauses = function(api) {
+  const input = $(api.table().container()).find(".dataTables_filter input");
+  let timer = null;
+
+  const search = () => {
+    clearTimeout(timer);
+    if (api.search() !== input.val()) {
+      api.search(input.val()).draw();
+    }
+  };
+
+  input.off("keyup.DT search.DT input.DT paste.DT cut.DT mouseup.DT")
+    .on("input.server-side", () => {
+      clearTimeout(timer);
+      timer = setTimeout(search, SERVER_SIDE_SEARCH_DELAY);
+    })
+    .on("keydown.server-side", (e) => {
+      if (e.key === "Enter") { search(); }
+    });
+};
 
 // Utility function to convert string dollar amount to a number
 const intVal = function(i) {
@@ -67,7 +99,7 @@ $.fn.setupDataTable = function() {
       responsive: true,
       order: [[0, "desc"]],
       lengthMenu: [[10, 25, 50, 100, -1], [10, 25, 50, 100, "All"]],
-      pageLength: $.cookies.readInt("datatable-default-length", -1),
+      pageLength: $.cookies.readInt(DEFAULT_LENGTH_COOKIE, -1),
       fnFooterCallback,
       fnRowCallback
     };
@@ -83,6 +115,21 @@ $.fn.setupDataTable = function() {
       options["order"] = [[ descColumn, "desc" ]];
     }
 
+    // The server sorts, searches and pages; each change fetches one page of rows.
+    // The first page is already in the HTML, so DataTables doesn't request it
+    // (deferLoading gives the filtered and total counts for the info and paging).
+    const serverSideUrl = table.data("server-side-url");
+
+    if (serverSideUrl) {
+      options["serverSide"] = true;
+      options["processing"] = true;
+      options["ajax"] = serverSideUrl;
+      options["deferLoading"] = table.data("deferred-counts");
+      options["columns"] = table.find("thead th").toArray().map((th, index) => ({ data: index }));
+      options["lengthMenu"] = table.data("page-lengths");
+      options["pageLength"] = table.data("page-length");
+    }
+
     if (table.hasClass("no-paging")) {
       options["paging"] = false;
     }
@@ -92,6 +139,10 @@ $.fn.setupDataTable = function() {
     }
 
     table.dataTable(options);
+
+    if (serverSideUrl) {
+      searchWhenTypingPauses(table.DataTable());
+    }
 
     if (table.hasClass("autofocus-search")) {
       return $("div.dataTables_filter input").focus();
