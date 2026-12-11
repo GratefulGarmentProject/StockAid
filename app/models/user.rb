@@ -133,6 +133,8 @@ class User < ApplicationRecord
       if role.blank?
         organization_user_at(organization).destroy!
       else
+        raise PermissionError unless OrganizationUser::ROLES.include?(role)
+
         organization_user_at(organization).update! role: role
       end
     end

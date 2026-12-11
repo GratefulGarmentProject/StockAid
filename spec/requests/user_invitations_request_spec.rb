@@ -38,6 +38,22 @@ RSpec.describe UserInvitationsController, type: :request do
       }
       expect(response).to redirect_to(users_path)
     end
+
+    def invite(role)
+      post user_invitations_path, params: {
+        user: { organization_id: organizations(:acme).id, name: "Role Invitee", email: "role_invitee@test.example.com", role: role }
+      }
+    end
+
+    it "invites with an organization role the form offers" do
+      invite("admin")
+      expect(UserInvitation.find_by(email: "role_invitee@test.example.com").role).to eq("admin")
+    end
+
+    it "rejects an organization role the app doesn't have" do
+      expect { invite("root") }.to raise_error(PermissionError)
+      expect(UserInvitation.find_by(email: "role_invitee@test.example.com")).to be_nil
+    end
   end
 
   describe "#show (no auth required)" do

@@ -47,7 +47,7 @@ class SurveyRequestAnswersController < ApplicationController
       survey_request.update_organization_counts
     end
 
-    redirect_to Redirect.to(orders_path, params, allow: %i[orders survey_request])
+    redirect_to Redirect.to(orders_path, params, allow: %i[orders survey_request]), allow_other_host: false
   end
 
   def skip

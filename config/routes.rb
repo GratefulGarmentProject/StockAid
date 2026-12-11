@@ -229,7 +229,5 @@ Rails.application.routes.draw do
     get "test_job/:run_id", action: :test_job_status, as: :test_job_status
   end
 
-  get "/.well-known/acme-challenge/:id" => "letsencrypt#authenticate"
-
   root to: "orders#index"
 end

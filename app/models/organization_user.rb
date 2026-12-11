@@ -1,4 +1,7 @@
 class OrganizationUser < ApplicationRecord
+  # A user's role at one organization.
+  ROLES = %w[none admin].freeze
+
   belongs_to :organization
   belongs_to :user
   validates :organization_id, uniqueness: { scope: :user_id,

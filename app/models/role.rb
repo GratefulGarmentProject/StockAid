@@ -1,6 +1,9 @@
 class Role
   include Comparable
 
+  # A user's app-wide role, lowest to highest.
+  VALUES = %w[none report admin root].freeze
+
   attr_reader :value
 
   def initialize(value)
