@@ -1,4 +1,39 @@
 module OrdersHelper
+  # The cells of an orders table row (orders/_table), shared by the rendered
+  # tables and the closed orders JSON so both show exactly the same thing.
+  def order_table_cells(order, show_external_ids:)
+    cells = [order.id.to_s, order.organization.county.to_s, order.organization.name, order.formatted_order_date.to_s,
+             order.status.titleize]
+
+    if show_external_ids
+      cells << external_id_or_status(order, link: true).to_s
+      cells << external_id_or_status(order, link: true, prefix: :journal).to_s
+    end
+
+    cells << order_tracking_numbers_cell(order)
+    cells.map { |cell| ERB::Util.html_escape(cell) }
+  end
+
+  # A row for the closed orders JSON, in DataTables' server-side format.
+  def order_table_json_row(order, show_external_ids:)
+    cells = order_table_cells(order, show_external_ids: show_external_ids)
+    cells.each_with_index.to_h { |cell, index| [index, cell] }
+         .merge(DT_RowClass: "order", DT_RowAttr: order_table_row_attributes(order))
+  end
+
+  def order_table_row_attributes(order)
+    { "data-order-id" => order.id, "data-href" => edit_order_path(order, redirect_to: "orders") }
+  end
+
+  def order_tracking_numbers_cell(order)
+    tracking_details = order.tracking_details.sort_by(&:id)
+    return "No shipment information" if tracking_details.empty?
+
+    safe_join(tracking_details.map do |tracking_detail|
+      safe_join([link_to(tracking_detail.tracking_number, tracking_detail.tracking_url, target: "_blank"), tag.br])
+    end)
+  end
+
   def order_has_tracking_details?(order)
     order.tracking_details.first.nil?
   end

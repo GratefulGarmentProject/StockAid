@@ -5,7 +5,18 @@
 
   <div class="row">
     <div class="col-12">
-      <%= render partial: "orders/table", locals: { orders: @orders, for_closed: true } %>
+      <%# The first page is rendered here; DataTables loads later pages from closed_orders_path(format: :json). %>
+      <%= render partial: "orders/table", locals: {
+            orders: @closed_orders_table.page,
+            for_closed: true,
+            table_data: {
+              server_side_url: closed_orders_path(format: :json),
+              deferred_counts: [@closed_orders_table.records_filtered, @closed_orders_table.records_total],
+              page_length: @closed_orders_table.length,
+              page_lengths: OrdersDataTable::PAGE_LENGTHS,
+              page_length_cookie: OrdersDataTable::PAGE_LENGTH_COOKIE
+            }
+          } %>
     </div>
   </div>
 <% end %>
