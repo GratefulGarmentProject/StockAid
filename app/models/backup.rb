@@ -6,9 +6,11 @@ require "tempfile"
 
 class Backup
   PREFIX = "backup".freeze
+  CHUNK_SIZE = 64 * 1024
 
   ACTIVE_RECORD_PG_DUMP_OPTIONS = {
     host: "--host",
+    port: "--port",
     username: "--username",
     database: "--dbname"
   }.freeze
@@ -44,20 +46,19 @@ class Backup
     @tempfile.path
   end
 
-  def stream_response(response)
+  # Yields the dump in chunks, then deletes it, even if sending stops partway.
+  def each_chunk
     backup!
-    @response = response
     @tempfile.open
 
-    while str = @tempfile.read(1024) # rubocop:disable Lint/AssignmentInCondition
-      response.stream.write(str)
+    while (chunk = @tempfile.read(CHUNK_SIZE))
+      yield chunk
     end
   ensure
-    @tempfile.close
+    close
   end
 
   def close
-    @response.stream.close if @response
     @tempfile&.close!
   end
 
@@ -111,17 +112,22 @@ class Backup
   end
 
   def dump_db_cmd
-    raise "Missing database name!" unless ActiveRecord::Base.connection_config[:database]
-    ar_options = ACTIVE_RECORD_PG_DUMP_OPTIONS.select { |option, _| ActiveRecord::Base.connection_config[option] }
-    ar_options = ar_options.map { |option, arg| "#{arg}=#{ActiveRecord::Base.connection_config[option]}" }
+    raise "Missing database name!" unless db_config[:database]
+    ar_options = ACTIVE_RECORD_PG_DUMP_OPTIONS.select { |option, _| db_config[option].present? }
+    ar_options = ar_options.map { |option, arg| "#{arg}=#{db_config[option]}" }
     %w[pg_dump --clean --no-owner --no-acl --format=p] + ar_options
   end
 
   def dump_db_env
-    if ActiveRecord::Base.connection_config[:password]
-      [{ "PGPASSWORD" => ActiveRecord::Base.connection_config[:password] }]
+    if db_config[:password].present?
+      [{ "PGPASSWORD" => db_config[:password] }]
     else
       []
     end
+  end
+
+  # The database settings, from config/database.yml and DATABASE_URL.
+  def db_config
+    ActiveRecord::Base.connection_db_config.configuration_hash
   end
 end
