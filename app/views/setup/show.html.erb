@@ -11,4 +11,14 @@
 
   <p>This queues a job that only waits <%= SetupTestJob::SLEEP_SECONDS %> seconds, then reports whether it finished.</p>
   <div id="setup-test-job-result"></div>
+
+  <p>
+    <%= link_to "Open Jobs Dashboard", main_app.mission_control_jobs_path, class: "btn btn-default" %>
+  </p>
+
+  <p>
+    The jobs dashboard (Mission Control) lists queued, scheduled, failed and finished jobs, and lets you retry
+    or discard failed ones. It reads Solid Queue, which runs the jobs in production, staging and review. In
+    development, jobs run inside the web server instead, so the dashboard stays empty there.
+  </p>
 <% end %>

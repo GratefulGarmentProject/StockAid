@@ -62,6 +62,18 @@ module StockAid
     require "down_for_maintenance"
     config.middleware.unshift DownForMaintenance
 
+    # Mission Control Jobs, the Rails dashboard for background jobs, is mounted
+    # at /jobs (see config/routes.rb).
+    # - It always shows Solid Queue, even where jobs run another way (development
+    #   and tests use the async adapter), so it works the same everywhere.
+    # - It runs through MissionControlBaseController, which needs a signed-in
+    #   super admin, instead of its own HTTP basic auth.
+    # - "Back to main app" returns to the Setup & Testing page that links to it.
+    config.mission_control.jobs.adapters = Set[:solid_queue]
+    config.mission_control.jobs.base_controller_class = "MissionControlBaseController"
+    config.mission_control.jobs.http_basic_auth_enabled = false
+    config.mission_control.jobs.back_to_main_app_path = "/setup"
+
     # Configuration for the application, engines, and railties goes here.
     #
     # These settings can be overridden in specific environments using the files

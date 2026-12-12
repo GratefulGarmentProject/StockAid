@@ -229,5 +229,11 @@ Rails.application.routes.draw do
     get "test_job/:run_id", action: :test_job_status, as: :test_job_status
   end
 
+  # The Mission Control Jobs dashboard. Only super admins can reach it: anyone
+  # else gets a 404 here, and its controllers check the permission again.
+  authenticate :user, lambda(&:can_view_jobs_dashboard?) do
+    mount MissionControl::Jobs::Engine, at: "/jobs"
+  end
+
   root to: "orders#index"
 end
