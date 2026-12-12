@@ -12,7 +12,9 @@ gem "rails", "~> 8.1.0"
 gem "solid_queue", "~> 1.7"
 gem "sprockets-rails"
 
-gem "dartsass-sprockets"
+# Only needed to compile stylesheets; config/application.rb loads it when that
+# can happen, so deployed web and worker processes don't carry it in memory.
+gem "dartsass-sprockets", require: false
 gem "uglifier", ">= 1.3.0"
 
 gem "bootsnap"

@@ -9,7 +9,7 @@ class ItemsController < ApplicationController
 
   def index
     @categories = Category.all
-    @items = Item.includes(:category).with_requested_quantity.for_category(params[:category_id])
+    @items = Item.inject_requested_quantities(Item.includes(:category).for_category(params[:category_id]).to_a)
     @category = Category.find(params[:category_id]) if params[:category_id].present?
   end
 

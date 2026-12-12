@@ -19,6 +19,12 @@ require "sprockets/railtie"
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)
 
+# dartsass-sprockets (with the Dart Sass compiler it loads, about 20 MB per
+# process) only compiles stylesheets. Production, staging and review serve
+# precompiled assets, so there it's only loaded while running assets:* tasks.
+compiling_assets = defined?(Rake) && Rake.application.top_level_tasks.any? { |task| task.start_with?("assets:") }
+require "dartsass-sprockets" if Rails.env.local? || compiling_assets
+
 if !Rails.env.production? && !Rails.env.staging? && !Rails.env.review? && File.exist?("./.ruby-env")
   File.readlines("./.ruby-env").each do |line|
     line = line.strip
