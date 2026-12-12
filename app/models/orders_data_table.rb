@@ -103,9 +103,11 @@ class OrdersDataTable
     first if first.is_a?(Hash)
   end
 
+  # Each term becomes `row text ILIKE '%term%'`. Arel quotes the term, and
+  # sanitize_sql_like makes %, _ and \ in it literal.
   def filtered
     @filtered ||= search_terms.inject(joined) do |relation, term|
-      relation.where("#{row_text_sql} ILIKE ?", "%#{Order.sanitize_sql_like(term)}%")
+      relation.where(Arel.sql(row_text_sql).matches("%#{Order.sanitize_sql_like(term)}%"))
     end
   end
 

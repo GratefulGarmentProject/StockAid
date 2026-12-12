@@ -44,6 +44,37 @@ RSpec.describe UsersController, type: :request do
       end
     end
 
+    context "changing roles" do
+      it "lets a super admin set any user role the form offers" do
+        patch user_path(target_user), params: { id: target_user.id, user: { role: "report" } }
+        expect(target_user.reload.role).to eq("report")
+      end
+
+      it "rejects a user role the app doesn't have" do
+        expect do
+          patch user_path(target_user), params: { id: target_user.id, user: { role: "superuser" } }
+        end.to raise_error(PermissionError)
+        expect(target_user.reload.role).to eq("none")
+      end
+
+      it "ignores a role a user sends when editing themselves" do
+        sign_in target_user
+        patch user_path(target_user), params: { id: target_user.id, user: { name: "Renamed", role: "admin" } }
+        expect(target_user.reload).to have_attributes(name: "Renamed", role: "none")
+      end
+
+      it "sets an organization role the form offers and rejects others" do
+        acme = organizations(:acme)
+        patch user_path(target_user), params: { id: target_user.id, roles: { acme.id => "admin" } }
+        expect(target_user.reload.role_at(acme)).to eq("admin")
+
+        expect do
+          patch user_path(target_user), params: { id: target_user.id, roles: { acme.id => "owner" } }
+        end.to raise_error(PermissionError)
+        expect(target_user.reload.role_at(acme)).to eq("admin")
+      end
+    end
+
     context "updating self" do
       it "updates and redirects to root_path" do
         patch user_path(super_admin), params: {

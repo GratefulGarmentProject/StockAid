@@ -12,7 +12,6 @@ SimpleCov.start "rails" do
   skip "/app/controllers/backups_controller.rb"
   skip "/app/controllers/exports_controller.rb"
   skip "/app/controllers/profilers_controller.rb"
-  skip "/app/controllers/letsencrypt_controller.rb"
   skip "/app/controllers/tracking_details_controller.rb"
   skip "letter_opener_web"
   skip "/lib/environment_setup.rb"

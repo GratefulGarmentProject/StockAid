@@ -83,7 +83,7 @@ module Users
         user_params = params.require(:user)
         organization = Organization.find(user_params[:organization_id])
         raise PermissionError unless can_invite_user_at?(organization)
-        create_params = user_params.permit(:name, :email, :role)
+        create_params = user_params.permit(:name, :email).merge(permitted_role(user_params, OrganizationUser::ROLES))
         create_params[:organization] = organization
         UserInvitation.create_or_add_to_organization(self, create_params)
       end
@@ -115,11 +115,17 @@ module Users
     end
 
     def permitted_params(params)
-      if super_admin?
-        params.require(:user).permit(:name, :email, :primary_number, :secondary_number, :role)
-      else
-        params.require(:user).permit(:name, :email, :primary_number, :secondary_number)
-      end
+      user_params = params.require(:user)
+      permitted = user_params.permit(:name, :email, :primary_number, :secondary_number)
+      super_admin? ? permitted.merge(permitted_role(user_params, Role::VALUES)) : permitted
+    end
+
+    # The role from the user params, if one was sent; it must be one of roles.
+    def permitted_role(user_params, roles)
+      return {} unless user_params.key?(:role)
+      raise PermissionError unless roles.include?(user_params[:role])
+
+      { role: user_params[:role] }
     end
 
     def destroy_user(params)
