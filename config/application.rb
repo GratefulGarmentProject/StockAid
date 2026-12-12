@@ -64,8 +64,8 @@ module StockAid
 
     # Mission Control Jobs, the Rails dashboard for background jobs, is mounted
     # at /jobs (see config/routes.rb).
-    # - It always shows Solid Queue, even where jobs run another way (development
-    #   and tests use the async adapter), so it works the same everywhere.
+    # - It always shows Solid Queue, even where jobs run another way (tests use
+    #   the test adapter), so it works the same everywhere.
     # - It runs through MissionControlBaseController, which needs a signed-in
     #   super admin, instead of its own HTTP basic auth.
     # - "Back to main app" returns to the Setup & Testing page that links to it.
