@@ -144,6 +144,8 @@ GEM
     drb (2.2.3)
     erb (6.0.7)
     erubi (1.13.1)
+    et-orbi (1.4.2)
+      tzinfo
     execjs (2.10.2)
       json (>= 2)
     fakefs (3.2.1)
@@ -154,6 +156,9 @@ GEM
     faraday-net_http (3.5.0)
       net-http (~> 0.5)
     ffi (1.17.4)
+    fugit (1.14.0)
+      et-orbi (~> 1.4)
+      raabro (~> 1.4)
     gems (1.3.1)
     globalid (1.5.0)
       activesupport (>= 6.1)
@@ -319,6 +324,7 @@ GEM
     public_suffix (7.1.0)
     puma (8.1.4)
       nio4r (~> 2.0)
+    raabro (1.5.0)
     racc (1.8.1)
     rack (3.2.9)
     rack-mini-profiler (5.0.0)
@@ -386,8 +392,6 @@ GEM
       prism (>= 1.6.0)
       rbs (>= 4.0.0)
       tsort
-    redis-client (0.31.0)
-      connection_pool
     regexp_parser (2.13.4)
     reline (0.7.0)
       io-console (~> 0.5)
@@ -466,17 +470,18 @@ GEM
       rack-proxy (>= 0.6.1)
       railties (>= 5.2)
       semantic_range (>= 2.3.0)
-    sidekiq (8.1.8)
-      connection_pool (>= 3.0.0)
-      json (>= 2.16.0)
-      logger (>= 1.7.0)
-      rack (>= 3.2.0)
-      redis-client (>= 0.29.0)
     signet (0.22.2)
       addressable (~> 2.8)
       faraday (>= 0.17.5, < 3.a)
       jwt (>= 1.5, < 4.0)
     simplecov (1.3.2)
+    solid_queue (1.7.2)
+      activejob (>= 7.1)
+      activerecord (>= 7.1)
+      concurrent-ruby (>= 1.3.1)
+      fugit (~> 1.11)
+      railties (>= 7.1)
+      thor (>= 1.3.1)
     spreadsheet (1.3.5)
       bigdecimal
       logger
@@ -569,8 +574,8 @@ DEPENDENCIES
   rubocop
   sdoc
   shakapacker (= 10.3.2)
-  sidekiq (~> 8.1)
   simplecov
+  solid_queue (~> 1.7)
   spreadsheet (~> 1.1, >= 1.1.2)
   spring
   sprockets-rails

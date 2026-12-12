@@ -141,6 +141,11 @@
               <li><hr class="dropdown-divider"></li>
             <% end %>
 
+            <% if current_user.can_view_setup? %>
+              <li><%= link_to "Setup & Testing", setup_path, class: "dropdown-item" %></li>
+              <li><hr class="dropdown-divider"></li>
+            <% end %>
+
             <% if current_user.can_view_integrations? %>
               <li><%= link_to "NetSuite Errors", net_suite_errors_path, class: "dropdown-item" %></li>
               <li><hr class="dropdown-divider"></li>
