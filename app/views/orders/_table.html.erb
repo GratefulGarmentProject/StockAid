@@ -1,5 +1,6 @@
+<% show_external_ids = current_user.can_sync_orders? && local_assigns[:for_closed] %>
 <div class="table-responsive">
-  <table class="table table-striped data-table">
+  <%= tag.table class: "table table-striped data-table", data: local_assigns.fetch(:table_data, {}) do %>
     <thead>
       <tr>
         <th>Order Number</th>
@@ -8,7 +9,7 @@
         <th>Date Received</th>
         <th>Status</th>
 
-        <% if current_user.can_sync_orders? && local_assigns[:for_closed] %>
+        <% if show_external_ids %>
           <th>Ext Id</th>
           <th>Journal Ext Id</th>
         <% end %>
@@ -17,32 +18,15 @@
       </tr>
     </thead>
     <tbody>
-      <% if @orders.present? %>
-        <% @orders.each do |order| %>
-          <tr class="order" data-order-id="<%= order.id %>" data-href="<%= edit_order_path(order, redirect_to: 'orders') %>">
-            <td><%= order.id %></td>
-            <td><%= order.organization.county %></td>
-            <td><%= order.organization.name %></td>
-            <td><%= order.formatted_order_date %></td>
-            <td><%= order.status.titleize %></td>
-
-            <% if current_user.can_sync_orders? && local_assigns[:for_closed] %>
-              <td><%= external_id_or_status(order, link: true) %></td>
-              <td><%= external_id_or_status(order, link: true, prefix: :journal) %></td>
+      <% if orders.present? %>
+        <% orders.each do |order| %>
+          <%= tag.tr(class: "order", **order_table_row_attributes(order)) do %>
+            <% order_table_cells(order, show_external_ids: show_external_ids).each do |cell| %>
+              <td><%= cell %></td>
             <% end %>
-
-            <td>
-              <% if order.tracking_details.present? %>
-                <% order.tracking_details.each do |tracking_detail| %>
-                  <%= link_to tracking_detail.tracking_number, tracking_detail.tracking_url, target: "_blank" %><br/>
-                <% end %>
-              <% else %>
-                No shipment information
-              <% end %>
-            </td>
-          </tr>
+          <% end %>
         <% end %>
       <% end %>
     </tbody>
-  </table>
+  <% end %>
 </div>

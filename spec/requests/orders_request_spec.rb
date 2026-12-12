@@ -22,9 +22,104 @@ RSpec.describe OrdersController, type: :request do
   end
 
   describe "#closed" do
+    let(:closed_ids) { Order.where(status: :closed).order(id: :desc).pluck(:id) }
+    let(:acme_closed) do
+      Order.create!(organization: organizations(:acme), user: users(:root), order_date: Time.zone.parse("2026-02-03"),
+                    status: :closed, ship_to_name: "Acme Receiving", ship_to_address: "1 Acme Way").tap do |order|
+        order.tracking_details.create!(tracking_number: "1Z999", shipping_carrier: :UPS)
+      end
+    end
+
+    def closed_json(params = {})
+      get closed_orders_path(format: :json), params: params
+      expect(response).to have_http_status(:ok)
+      response.parsed_body
+    end
+
     it "renders ok" do
       get closed_orders_path
       expect(response).to have_http_status(:ok)
+    end
+
+    def closed_table
+      Nokogiri::HTML(response.body).at_css("table.data-table")
+    end
+
+    it "renders the first page, matching the JSON, with what DataTables needs for later pages" do
+      acme_closed
+      get closed_orders_path
+      table = closed_table
+
+      expect(table["data-server-side-url"]).to eq(closed_orders_path(format: :json))
+      expect(JSON.parse(table["data-deferred-counts"])).to eq([closed_ids.size, closed_ids.size])
+      expect(table["data-page-length"]).to eq("50")
+      expect(JSON.parse(table["data-page-lengths"])).to eq([10, 25, 50, 100])
+      expect(table["data-page-length-cookie"]).to eq("datatable-server-side-length")
+      expect(table.css("thead th").map(&:text)).to include("Ext Id", "Journal Ext Id")
+
+      rows = table.css("tbody tr")
+      expect(rows.map { |row| row["data-order-id"].to_i }).to eq(closed_ids.first(50))
+
+      json_row = closed_json(length: "50")["data"].first
+      expect(rows.first["data-href"]).to eq(json_row["DT_RowAttr"]["data-href"])
+      expect(rows.first.css("td").map(&:inner_html)).to eq(json_row.except("DT_RowClass", "DT_RowAttr").values)
+    end
+
+    it "renders the first page at the saved page length, ignoring lengths the table doesn't offer" do
+      cookies[OrdersDataTable::PAGE_LENGTH_COOKIE] = "10"
+      get closed_orders_path
+      expect(closed_table["data-page-length"]).to eq("10")
+      expect(closed_table.css("tbody tr").size).to eq([closed_ids.size, 10].min)
+
+      cookies[OrdersDataTable::PAGE_LENGTH_COOKIE] = "-1"
+      get closed_orders_path
+      expect(closed_table["data-page-length"]).to eq("50")
+    end
+
+    it "returns a page of closed orders in DataTables' format, newest first" do
+      acme_closed
+      json = closed_json(draw: "3", start: "1", length: "10")
+
+      expect(json["draw"]).to eq(3)
+      expect(json["recordsTotal"]).to eq(closed_ids.size)
+      expect(json["recordsFiltered"]).to eq(closed_ids.size)
+      expect(json["data"].map { |row| row["DT_RowAttr"]["data-order-id"] }).to eq(closed_ids.drop(1).first(10))
+    end
+
+    it "builds each row like the rendered table, including the Ext Id columns" do
+      acme_closed.update_columns(external_id: -3)
+      row = closed_json(search: { value: "1Z999" })["data"].sole
+
+      expect(row["DT_RowClass"]).to eq("order")
+      expect(row["DT_RowAttr"]).to eq("data-order-id" => acme_closed.id,
+                                      "data-href" => edit_order_path(acme_closed, redirect_to: "orders"))
+      expect(row.except("DT_RowClass", "DT_RowAttr").keys).to eq(%w[0 1 2 3 4 5 6 7])
+      expect(row.values_at("0", "1", "2", "3", "4")).to eq([acme_closed.id.to_s, "Santa Clara", "ACME", "2/3/2026", "Closed"])
+      expect(row["5"]).to include("Export failed!")
+      expect(row["6"]).to eq("")
+      expect(row["7"]).to include(">1Z999</a>")
+    end
+
+    it "includes orders of deleted organizations" do
+      org = organizations(:closed_order_org)
+      org_closed_count = Order.where(status: :closed, organization_id: org.id).count
+      org.update_columns(deleted_at: 1.day.ago)
+      json = closed_json(search: { value: "\"#{org.name}\"" })
+
+      expect(org_closed_count).to be > 0
+      expect(json["recordsFiltered"]).to eq(org_closed_count)
+      expect(json["data"].map { |row| row["2"] }.uniq).to eq([org.name])
+    end
+
+    it "responds normally to malformed DataTables parameters" do
+      json = closed_json(search: "foo", draw: { x: "1" }, start: "99999999999999999999999", order: "abc")
+      expect(json["draw"]).to eq(0)
+      expect(json["data"]).to eq([])
+    end
+
+    it "never returns every order, even when asked for all of them" do
+      json = closed_json(length: "-1")
+      expect(json["data"].size).to eq([closed_ids.size, OrdersDataTable::DEFAULT_PAGE_LENGTH].min)
     end
 
     context "as org user (non-super-admin)" do
@@ -33,6 +128,26 @@ RSpec.describe OrdersController, type: :request do
       it "renders ok and uses non-super-admin path" do
         get closed_orders_path
         expect(response).to have_http_status(:ok)
+      end
+
+      it "renders the table without the Ext Id columns" do
+        get closed_orders_path
+        headers = Nokogiri::HTML(response.body).css("table.data-table thead th").map(&:text)
+        expect(headers).not_to include("Ext Id")
+      end
+
+      it "returns only their organizations' closed orders, without the Ext Id columns" do
+        acme_closed
+        acme_closed_ids = Order.where(status: :closed, organization: organizations(:acme)).order(id: :desc).pluck(:id)
+        json = closed_json
+
+        expect(closed_ids.size).to be > acme_closed_ids.size
+        expect(json["recordsTotal"]).to eq(acme_closed_ids.size)
+        expect(json["data"].map { |row| row["DT_RowAttr"]["data-order-id"] }).to eq(acme_closed_ids)
+        row = json["data"].first
+        expect(row["DT_RowAttr"]["data-order-id"]).to eq(acme_closed.id)
+        expect(row.except("DT_RowClass", "DT_RowAttr").keys).to eq(%w[0 1 2 3 4 5])
+        expect(row["5"]).to include(">1Z999</a>")
       end
     end
   end
