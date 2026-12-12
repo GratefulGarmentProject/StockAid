@@ -13,7 +13,9 @@
   <div id="setup-test-job-result"></div>
 
   <p>
-    <%= link_to "Open Jobs Dashboard", main_app.mission_control_jobs_path, class: "btn btn-default" %>
+    <%# The dashboard has its own layout, CSS and JS (Turbo), so open it with a full page load, not Turbolinks. %>
+    <%= link_to "Open Jobs Dashboard", main_app.mission_control_jobs_path, class: "btn btn-outline-secondary",
+                                                                          data: { turbolinks: false } %>
   </p>
 
   <p>

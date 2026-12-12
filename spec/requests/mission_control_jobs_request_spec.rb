@@ -19,8 +19,12 @@ RSpec.describe "Mission Control Jobs dashboard", type: :request do
     it "points to the dashboard" do
       sign_in users(:super_user)
       get setup_path
-      expect(response.body).to include(%(href="/jobs"))
-      expect(response.body).to include("Open Jobs Dashboard")
+      # A Turbolinks visit would keep the app's stylesheets and skip the
+      # dashboard's own JS, so the button must do a full page load.
+      link = Nokogiri::HTML(response.body).at_css(%(a[href="/jobs"]))
+      expect(link.text).to eq("Open Jobs Dashboard")
+      expect(link["class"]).to eq("btn btn-outline-secondary")
+      expect(link["data-turbolinks"]).to eq("false")
     end
   end
 
