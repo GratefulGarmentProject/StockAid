@@ -11,4 +11,16 @@
 
   <p>This queues a job that only waits <%= SetupTestJob::SLEEP_SECONDS %> seconds, then reports whether it finished.</p>
   <div id="setup-test-job-result"></div>
+
+  <p>
+    <%# The dashboard has its own layout, CSS and JS (Turbo), so open it with a full page load, not Turbolinks. %>
+    <%= link_to "Open Jobs Dashboard", main_app.mission_control_jobs_path, class: "btn btn-outline-secondary",
+                                                                          data: { turbolinks: false } %>
+  </p>
+
+  <p>
+    The jobs dashboard (Mission Control) lists queued, scheduled, failed and finished jobs, and lets you retry
+    or discard failed ones. It reads Solid Queue, which runs the jobs in every environment except
+    the test suite.
+  </p>
 <% end %>

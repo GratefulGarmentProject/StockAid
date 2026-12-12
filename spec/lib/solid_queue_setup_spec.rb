@@ -44,6 +44,47 @@ RSpec.describe "Solid Queue setup" do
     end
   end
 
+  describe "the development environment" do
+    it "runs jobs with Solid Queue, like production" do
+      config = Rails.root.join("config/environments/development.rb").read
+      expect(config).to include("config.active_job.queue_adapter = :solid_queue")
+      expect(config).not_to include("connects_to")
+    end
+
+    it "has a valid queue configuration" do
+      allow(Rails).to receive(:env).and_return(ActiveSupport::EnvironmentInquirer.new("development"))
+      configuration = SolidQueue::Configuration.new
+      expect(configuration).to be_valid, configuration.errors.full_messages.join(", ")
+      expect(configuration.configured_processes.map(&:kind)).to contain_exactly(:dispatcher, :worker, :scheduler)
+    end
+  end
+
+  describe "running Solid Queue inside Puma" do
+    # Evaluates config/puma.rb's plugin line with the given environment
+    # variables and returns whether it loads the Solid Queue plugin.
+    def solid_queue_plugin?(env)
+      plugins = []
+      dsl = Object.new
+      dsl.define_singleton_method(:plugin) { |name| plugins << name }
+      line = Rails.root.join("config/puma.rb").read.lines.grep_v(/^\s*#/).join
+                  .slice(/^development = .*\nplugin :solid_queue .*$/)
+      stub_const("ENV", env)
+      dsl.instance_eval(line)
+      plugins.include?(:solid_queue)
+    end
+
+    it "happens in development, so the server also runs jobs" do
+      expect(solid_queue_plugin?({})).to be(true)
+      expect(solid_queue_plugin?("RAILS_ENV" => "development")).to be(true)
+    end
+
+    it "only happens elsewhere when SOLID_QUEUE_IN_PUMA is set" do
+      expect(solid_queue_plugin?("RAILS_ENV" => "production", "RACK_ENV" => "production")).to be(false)
+      expect(solid_queue_plugin?("RACK_ENV" => "production")).to be(false)
+      expect(solid_queue_plugin?("RAILS_ENV" => "production", "SOLID_QUEUE_IN_PUMA" => "1")).to be(true)
+    end
+  end
+
   it "has no Sidekiq or Redis configuration left" do
     expect(Rails.root.join("config/initializers/sidekiq.rb")).not_to exist
     expect(Rails.root.join("config/cable.yml")).not_to exist

@@ -42,6 +42,10 @@ module Users
       super_admin?
     end
 
+    def can_view_jobs_dashboard?
+      super_admin?
+    end
+
     def closed_orders_with_access
       statuses = [:closed]
 

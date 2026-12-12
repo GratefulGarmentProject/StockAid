@@ -34,6 +34,11 @@ Rails.application.configure do
   # StockAid NOTE: ActiveStorage is currently disabled
   # config.active_storage.service = :local
 
+  # Run background jobs with Solid Queue, stored in the development database,
+  # as production does. `bin/rails server` runs the Solid Queue processes inside
+  # Puma (see config/puma.rb), so no separate worker is needed.
+  config.active_job.queue_adapter = :solid_queue
+
   # Don't send mail.  Preview it in a new window.
   config.action_mailer.delivery_method =
     if ENV["USE_LETTER_OPENER"] == "true"
