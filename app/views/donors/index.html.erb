@@ -5,7 +5,14 @@
 
   <div class="row">
     <div class="col-12">
-      <table class="table table-striped table-responsive data-table">
+      <%# The first page is rendered here; DataTables loads later pages from donors_path(format: :json). %>
+      <%= tag.table class: "table table-striped table-responsive data-table", data: {
+            server_side_url: donors_path(format: :json),
+            deferred_counts: [@donors_table.records_filtered, @donors_table.records_total],
+            page_length: @donors_table.length,
+            page_lengths: DonorsDataTable::PAGE_LENGTHS,
+            page_length_cookie: DonorsDataTable::PAGE_LENGTH_COOKIE
+          } do %>
         <thead>
           <tr>
             <th>County</th>
@@ -17,41 +24,20 @@
             <th>Date Created</th>
             <th>External Id</th>
             <th>External Type</th>
-            <th>Actions</th>
+            <th data-orderable="false">Actions</th>
           </tr>
         </thead>
 
         <tbody>
-          <% @donors.each do |donor| %>
-            <tr class="donor" data-donor-id="<%= donor.id %>" data-href="<%= edit_donor_path(donor) %>">
-              <td><%= donor.county&.name %></td>
-              <td title="<%= donor.name %>">
-                <%= truncate donor.name, length: 25 %>
-              </td>
-              <td title="<%= donor.email %>">
-                <%= truncate donor.email, length: 25 %>
-              </td>
-              <td title="<%= donor.primary_number %>">
-                <%= truncate donor.primary_number, length: 13 %>
-              </td>
-              <td title="<%= donor.secondary_number %>">
-                <%= truncate donor.secondary_number, length: 13 %>
-              </td>
-              <td title="<%= donor.primary_address %>">
-                <%= truncate donor.primary_address, length: 20 %>
-              </td>
-              <td><%= donor.created_at.strftime("%-m/%-d/%Y") %></td>
-              <td><%= external_id_or_status(donor, link: true) %></td>
-              <td><%= donor.external_type %></td>
-              <td class="col-1">
-                <%= link_to "", donor_path(donor), method: :delete,
-                    class: 'btn btn-danger btn-sm bi bi-trash float-end',
-                    data: confirm(title: "Deleting Donor: #{donor.name}") if donor.persisted? %>
-              </td>
-            </tr>
+          <% @donors_table.page.each do |donor| %>
+            <%= tag.tr(class: "donor", **donor_table_row_attributes(donor)) do %>
+              <% donor_table_cells(donor).each_with_index do |cell, index| %>
+                <%= tag.td(cell, class: ("col-1" if index == 9)) %>
+              <% end %>
+            <% end %>
           <% end %>
         </tbody>
-      </table>
+      <% end %>
     </div>
   </div>
 <% end %>
