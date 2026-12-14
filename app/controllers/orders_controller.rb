@@ -10,11 +10,8 @@ class OrdersController < ApplicationController
   # loads each page from the JSON, which searches, sorts and pages in the database.
   def closed
     respond_to do |format|
-      format.html do
-        @closed_orders_table = closed_orders_table(length: OrdersDataTable.page_length(cookies[OrdersDataTable::PAGE_LENGTH_COOKIE]))
-      end
-
-      format.json { render json: closed_orders_json }
+      format.html { @closed_orders_table = first_page_orders_table(current_user.closed_orders_with_access, closed_external_ids?) }
+      format.json { render json: orders_json(current_user.closed_orders_with_access, closed_external_ids?) }
     end
   end
 
@@ -24,9 +21,11 @@ class OrdersController < ApplicationController
     end
   end
 
+  # Like closed: the first page in the HTML, later pages from the JSON.
   def canceled
-    Organization.unscoped do
-      @orders = current_user.canceled_orders_with_access.to_a
+    respond_to do |format|
+      format.html { @canceled_orders_table = first_page_orders_table(current_user.canceled_orders_with_access, false) }
+      format.json { render json: orders_json(current_user.canceled_orders_with_access, false) }
     end
   end
 
@@ -79,11 +78,20 @@ class OrdersController < ApplicationController
 
   private
 
+  # Closed orders show the NetSuite Ext Id columns to those who can sync them.
+  def closed_external_ids?
+    current_user.can_sync_orders?
+  end
+
+  def first_page_orders_table(orders, show_external_ids)
+    length = OrdersDataTable.page_length(cookies[OrdersDataTable::PAGE_LENGTH_COOKIE])
+    orders_table(orders, { length: length }, show_external_ids)
+  end
+
   # Loads everything the table shows, including orders of deleted organizations.
-  def closed_orders_table(table_params)
+  def orders_table(orders, table_params, show_external_ids)
     Organization.unscoped do
-      OrdersDataTable.new(current_user.closed_orders_with_access, table_params,
-                          show_external_ids: current_user.can_sync_orders?).tap do |table|
+      OrdersDataTable.new(orders, table_params, show_external_ids: show_external_ids).tap do |table|
         table.records_total
         table.records_filtered
         table.page
@@ -91,14 +99,14 @@ class OrdersController < ApplicationController
     end
   end
 
-  def closed_orders_json
-    table = closed_orders_table(params)
+  def orders_json(orders, show_external_ids)
+    table = orders_table(orders, params, show_external_ids)
 
     {
       draw: table.draw,
       recordsTotal: table.records_total,
       recordsFiltered: table.records_filtered,
-      data: table.page.map { |order| helpers.order_table_json_row(order, show_external_ids: current_user.can_sync_orders?) }
+      data: table.page.map { |order| helpers.order_table_json_row(order, show_external_ids: show_external_ids) }
     }
   end
 end
