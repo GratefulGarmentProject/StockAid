@@ -3,8 +3,20 @@
 <% content_for :content do %>
   <%= render partial: "users/tabs" %>
 
+  <%# Closed invitations render only the first page; DataTables loads later pages from closed_user_invitations_path(format: :json). %>
+  <% server_side = @closed_invitations_table.present? %>
+  <% invites = server_side ? @closed_invitations_table.page : @invites %>
+
   <div class="table-responsive">
-    <table class="table table-hover table-striped data-table">
+    <%= tag.table class: "table table-hover table-striped data-table", data: (if server_side
+          {
+            server_side_url: closed_user_invitations_path(format: :json),
+            deferred_counts: [@closed_invitations_table.records_filtered, @closed_invitations_table.records_total],
+            page_length: @closed_invitations_table.length,
+            page_lengths: UserInvitationsDataTable::PAGE_LENGTHS,
+            page_length_cookie: UserInvitationsDataTable::PAGE_LENGTH_COOKIE
+          }
+        end) do %>
       <thead>
         <tr>
           <th>Name</th>
@@ -17,21 +29,18 @@
       </thead>
 
       <tbody>
-        <% @invites.each do |invite| %>
+        <% invites.each do |invite| %>
           <tr class="<%= row_color_class(invite) %>">
-            <td><%= invite.name %></td>
-            <td><%= invite.email %></td>
-            <td><%= invite.organization.name %></td>
-            <td><%= t invite.role, scope: "role.organization" %></td>
-            <td><%= invite.invited_by.name %></td>
-            <% if invite.expired? %>
-              <td data-sort="999999999999"><strong>EXPIRED</strong></td>
-            <% else %>
-              <td data-sort="<%= invite.expires_at.to_i %>"><%= local_time invite.expires_at %></td>
+            <% invitation_table_cells(invite).each_with_index do |cell, index| %>
+              <% if index == 5 && !server_side %>
+                <td data-sort="<%= invitation_expires_sort_value(invite) %>"><%= cell %></td>
+              <% else %>
+                <td><%= cell %></td>
+              <% end %>
             <% end %>
           </tr>
         <% end %>
       </tbody>
-    </table>
+    <% end %>
   </div>
 <% end %>
