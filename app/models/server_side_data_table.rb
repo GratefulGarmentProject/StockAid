@@ -72,13 +72,14 @@ class ServerSideDataTable
     self.class.page_length(@params[:length])
   end
 
-  # An unknown column falls back to the default sort: newest record first.
+  # An unknown column falls back to the default sort (newest record first,
+  # unless the table says otherwise).
   def sort_column
-    requested_sort_column || :id
+    requested_sort_column || default_sort.first
   end
 
   def sort_direction
-    return "desc" unless requested_sort_column
+    return default_sort.last unless requested_sort_column
 
     order_param[:dir].to_s.casecmp?("asc") ? "asc" : "desc"
   end
@@ -87,6 +88,14 @@ class ServerSideDataTable
 
   def table_name
     @records.klass.table_name
+  end
+
+  # The column and direction used when the request doesn't name a known column.
+  # It must match the table's first sort in the browser (th.sort-asc or
+  # th.sort-desc, otherwise the first column descending), so the first page
+  # rendered in the HTML is the one DataTables expects.
+  def default_sort
+    [:id, "desc"]
   end
 
   # The relation with whatever text_sql needs joined. Subclasses override it.
