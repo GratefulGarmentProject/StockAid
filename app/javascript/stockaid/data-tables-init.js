@@ -91,8 +91,11 @@ $.fn.setupDataTable = function() {
       const $row = $(row);
 
       if ($row.is("[data-bs-toggle='tooltip']")) {
-        return Tooltip.getOrCreateInstance(row);
+        Tooltip.getOrCreateInstance(row);
       }
+
+      // Rows from a server-side table's JSON are added after the page loads.
+      $row.find("[data-bs-toggle='tooltip']").each((i, element) => Tooltip.getOrCreateInstance(element));
     };
 
     const options = {
