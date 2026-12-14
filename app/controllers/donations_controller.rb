@@ -12,8 +12,17 @@ class DonationsController < ApplicationController
     @donations = Donation.active_with_includes.not_closed.order(id: :desc)
   end
 
+  # The HTML page includes the first page of donations. After that, DataTables
+  # loads each page from the JSON, which searches, sorts and pages in the database.
   def closed
-    @donations = Donation.closed_with_includes.order(id: :desc)
+    respond_to do |format|
+      format.html do
+        @closed_donations_table =
+          closed_donations_table(length: DonationsDataTable.page_length(cookies[DonationsDataTable::PAGE_LENGTH_COOKIE]))
+      end
+
+      format.json { render json: closed_donations_json }
+    end
   end
 
   def deleted
@@ -131,5 +140,29 @@ class DonationsController < ApplicationController
   def save_migration
     DonationMigrator.migrate(current_user, params)
     redirect_to migrate_donations_path, flash: { success: "Donations migrated!" }
+  end
+
+  private
+
+  # Loads everything the table shows.
+  def closed_donations_table(table_params)
+    DonationsDataTable.new(Donation.closed, table_params, show_external_ids: current_user.can_sync_donations?).tap do |table|
+      table.records_total
+      table.records_filtered
+      table.page
+    end
+  end
+
+  def closed_donations_json
+    table = closed_donations_table(params)
+
+    {
+      draw: table.draw,
+      recordsTotal: table.records_total,
+      recordsFiltered: table.records_filtered,
+      data: table.page.map do |donation|
+        helpers.donation_table_json_row(donation, show_external_ids: current_user.can_sync_donations?)
+      end
+    }
   end
 end

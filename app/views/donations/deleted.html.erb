@@ -5,7 +5,7 @@
 
   <div class="row">
     <div class="col-12">
-      <%= render partial: "donations/table", locals: { for_deleted: true } %>
+      <%= render partial: "donations/table", locals: { donations: @donations, for_deleted: true } %>
     </div>
   </div>
 <% end %>
