@@ -5,7 +5,18 @@
 
   <div class="row">
     <div class="col-12">
-      <%= render partial: "donations/table", locals: { for_closed: true } %>
+      <%# The first page is rendered here; DataTables loads later pages from closed_donations_path(format: :json). %>
+      <%= render partial: "donations/table", locals: {
+            donations: @closed_donations_table.page,
+            for_closed: true,
+            table_data: {
+              server_side_url: closed_donations_path(format: :json),
+              deferred_counts: [@closed_donations_table.records_filtered, @closed_donations_table.records_total],
+              page_length: @closed_donations_table.length,
+              page_lengths: DonationsDataTable::PAGE_LENGTHS,
+              page_length_cookie: DonationsDataTable::PAGE_LENGTH_COOKIE
+            }
+          } %>
     </div>
   </div>
 <% end %>
