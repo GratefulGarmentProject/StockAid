@@ -169,9 +169,70 @@ RSpec.describe OrdersController, type: :request do
   end
 
   describe "#canceled" do
+    let(:canceled_ids) { Order.where(status: :canceled).order(id: :desc).pluck(:id) }
+    let!(:acme_canceled) do
+      Order.create!(organization: organizations(:acme), user: users(:root), order_date: Time.zone.parse("2026-04-05"),
+                    status: :canceled, ship_to_name: "Acme Receiving", ship_to_address: "1 Acme Way")
+    end
+    let!(:foo_canceled) do
+      Order.create!(organization: organizations(:foo_inc), user: users(:root), order_date: Time.zone.parse("2026-04-06"),
+                    status: :canceled, ship_to_name: "Foo Receiving", ship_to_address: "1 Foo Way")
+    end
+
+    def canceled_json(params = {})
+      get canceled_orders_path(format: :json), params: params
+      expect(response).to have_http_status(:ok)
+      response.parsed_body
+    end
+
+    def canceled_table
+      Nokogiri::HTML(response.body).at_css("table.data-table")
+    end
+
     it "renders ok" do
       get canceled_orders_path
       expect(response).to have_http_status(:ok)
+    end
+
+    it "renders the first page, matching the JSON, with what DataTables needs for later pages" do
+      get canceled_orders_path
+      table = canceled_table
+
+      expect(table["data-server-side-url"]).to eq(canceled_orders_path(format: :json))
+      expect(JSON.parse(table["data-deferred-counts"])).to eq([canceled_ids.size, canceled_ids.size])
+      expect(table["data-page-length"]).to eq("50")
+      expect(JSON.parse(table["data-page-lengths"])).to eq([10, 25, 50, 100])
+      expect(table["data-page-length-cookie"]).to eq("datatable-server-side-length")
+      expect(table.css("thead th").map(&:text)).not_to include("Ext Id")
+
+      rows = table.css("tbody tr")
+      expect(rows.map { |row| row["data-order-id"].to_i }).to eq(canceled_ids.first(50))
+
+      json_rows = canceled_json(length: "50")["data"]
+      expect(rows.size).to eq(json_rows.size)
+      rows.zip(json_rows).each do |row, json_row|
+        expect(row["data-href"]).to eq(json_row["DT_RowAttr"]["data-href"])
+        expect(row.css("td").map(&:inner_html)).to eq(json_row.except("DT_RowClass", "DT_RowAttr").values)
+      end
+    end
+
+    it "returns a page of canceled orders in DataTables' format, newest first, without the Ext Id columns" do
+      json = canceled_json(draw: "5", start: "1", length: "10")
+
+      expect(json["draw"]).to eq(5)
+      expect(json["recordsTotal"]).to eq(canceled_ids.size)
+      expect(json["data"].map { |row| row["DT_RowAttr"]["data-order-id"] }).to eq(canceled_ids.drop(1).first(10))
+
+      row = canceled_json(search: { value: "\"Foo Inc.\" 4/6/2026" })["data"].sole
+      expect(row.except("DT_RowClass", "DT_RowAttr").values)
+        .to eq([foo_canceled.id.to_s, "Santa Clara", "Foo Inc.", "4/6/2026", "Canceled", "No shipment information"])
+    end
+
+    it "responds normally to malformed DataTables parameters and never returns everything" do
+      json = canceled_json(search: "foo", draw: { x: "1" }, start: "99999999999999999999999", order: "abc")
+      expect(json["draw"]).to eq(0)
+      expect(json["data"]).to eq([])
+      expect(canceled_json(length: "-1")["data"].size).to eq([canceled_ids.size, 50].min)
     end
 
     context "as org user (non-super-admin)" do
@@ -180,6 +241,15 @@ RSpec.describe OrdersController, type: :request do
       it "renders ok and uses non-super-admin path" do
         get canceled_orders_path
         expect(response).to have_http_status(:ok)
+      end
+
+      it "returns only their organizations' canceled orders" do
+        acme_ids = Order.where(status: :canceled, organization: organizations(:acme)).order(id: :desc).pluck(:id)
+        json = canceled_json
+
+        expect(acme_ids).to include(acme_canceled.id)
+        expect(json["recordsTotal"]).to eq(acme_ids.size)
+        expect(json["data"].map { |row| row["DT_RowAttr"]["data-order-id"] }).to eq(acme_ids)
       end
     end
   end
