@@ -1,4 +1,34 @@
 module PurchasesHelper
+  # The cells of a purchases table row (purchases/_table), shared by the
+  # rendered tables and the closed purchases JSON so both show exactly the same thing.
+  def purchase_table_cells(purchase, show_external_ids:)
+    cells = [purchase.id.to_s, purchase.vendor_po_number.to_s, purchase.vendor.name,
+             purchase.formatted_purchase_date.to_s, purchase.status.titleize]
+
+    if show_external_ids
+      cells << external_id_or_status(purchase, link: true).to_s
+      cells << external_id_or_status(purchase, link: true, prefix: :variance).to_s
+    end
+
+    cells.map { |cell| ERB::Util.html_escape(cell) }
+  end
+
+  # A row for the closed purchases JSON, in DataTables' server-side format.
+  def purchase_table_json_row(purchase, show_external_ids:)
+    cells = purchase_table_cells(purchase, show_external_ids: show_external_ids)
+    cells.each_with_index.to_h { |cell, index| [index, cell] }
+         .merge(DT_RowClass: purchase_table_row_class(purchase), DT_RowAttr: purchase_table_row_attributes(purchase))
+  end
+
+  def purchase_table_row_class(purchase)
+    purchase.open_purchase? ? "purchase font-bold" : "purchase"
+  end
+
+  def purchase_table_row_attributes(purchase)
+    { "data-purchase-po" => purchase.vendor_po_number,
+      "data-href" => edit_purchase_path(purchase, redirect_to: "purchases") }
+  end
+
   def cancel_edit_purchase_path
     Redirect.to(purchases_path, params, allow: :purchases)
   end

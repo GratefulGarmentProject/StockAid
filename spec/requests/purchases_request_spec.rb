@@ -534,9 +534,90 @@ RSpec.describe PurchasesController, type: :request do
   end
 
   describe "#closed" do
+    let(:closed_ids) { Purchase.closed.order(id: :desc).pluck(:id) }
+
+    def closed_json(params = {})
+      get closed_purchases_path(format: :json), params: params
+      expect(response).to have_http_status(:ok)
+      response.parsed_body
+    end
+
+    def closed_table
+      Nokogiri::HTML(response.body).at_css("table.data-table")
+    end
+
     it "renders the closed purchases list" do
       get closed_purchases_path
       expect(response).to have_http_status(:ok)
+    end
+
+    it "renders the first page, matching the JSON, with what DataTables needs for later pages" do
+      get closed_purchases_path
+      table = closed_table
+
+      expect(table["data-server-side-url"]).to eq(closed_purchases_path(format: :json))
+      expect(JSON.parse(table["data-deferred-counts"])).to eq([closed_ids.size, closed_ids.size])
+      expect(table["data-page-length"]).to eq("50")
+      expect(JSON.parse(table["data-page-lengths"])).to eq([10, 25, 50, 100])
+      expect(table["data-page-length-cookie"]).to eq("datatable-server-side-length")
+      expect(table.css("thead th").map(&:text)).to include("External Id", "Journal External Id")
+
+      rows = table.css("tbody tr")
+      json_rows = closed_json(length: "50")["data"]
+      expect(rows.map { |row| row["data-href"] }).to eq(closed_ids.first(50).map { |id| edit_purchase_path(id, redirect_to: "purchases") })
+      expect(rows.size).to eq(json_rows.size)
+      rows.zip(json_rows).each do |row, json_row|
+        expect(row["class"]).to eq(json_row["DT_RowClass"])
+        expect(row["data-href"]).to eq(json_row["DT_RowAttr"]["data-href"])
+        expect(row["data-purchase-po"]).to eq(json_row["DT_RowAttr"]["data-purchase-po"].to_s)
+        expect(row.css("td").map { |cell| Nokogiri::HTML.fragment(cell.inner_html).to_html })
+          .to eq(json_row.except("DT_RowClass", "DT_RowAttr").values.map { |cell| Nokogiri::HTML.fragment(cell).to_html })
+      end
+    end
+
+    it "returns a page of closed purchases in DataTables' format, newest first, with the External Id columns" do
+      purchase = purchases(:fully_synced_purchase)
+      json = closed_json(draw: "6", start: "1", length: "10")
+
+      expect(json["draw"]).to eq(6)
+      expect(json["recordsTotal"]).to eq(closed_ids.size)
+      expect(json["data"].map { |row| row["DT_RowAttr"]["data-href"] })
+        .to eq(closed_ids.drop(1).first(10).map { |id| edit_purchase_path(id, redirect_to: "purchases") })
+
+      row = closed_json(search: { value: "600042" })["data"].sole
+      expect(row["DT_RowClass"]).to eq("purchase")
+      expect(row["DT_RowAttr"]).to eq("data-purchase-po" => "600042",
+                                      "data-href" => edit_purchase_path(purchase, redirect_to: "purchases"))
+      expect(row.values_at("0", "1", "2", "3", "4"))
+        .to eq([purchase.id.to_s, "600042", "Guinan&#39;s Adventures", purchase.formatted_purchase_date, "Closed"])
+      expect(row["5"]).to include("42001")
+      expect(row["6"]).to include("42002")
+    end
+
+    it "responds normally to malformed DataTables parameters and never returns everything" do
+      json = closed_json(search: "foo", draw: { x: "1" }, start: "99999999999999999999999", order: "abc")
+      expect(json["draw"]).to eq(0)
+      expect(json["data"]).to eq([])
+      expect(closed_json(length: "-1")["data"].size).to eq([closed_ids.size, 50].min)
+    end
+
+    it "still loads every open and canceled purchase in the browser" do
+      get purchases_path
+      expect(closed_table["data-server-side-url"]).to be_nil
+      get canceled_purchases_path
+      expect(closed_table["data-server-side-url"]).to be_nil
+      expect(closed_table.css("tbody tr").size).to eq(Purchase.canceled.count)
+    end
+
+    context "as an org admin" do
+      before { sign_in users(:acme_root) }
+
+      it "is not allowed, for the page or the JSON" do
+        expect { get closed_purchases_path }.to raise_error(PermissionError)
+
+        sign_in users(:acme_root)
+        expect { get closed_purchases_path(format: :json) }.to raise_error(PermissionError)
+      end
     end
   end
 

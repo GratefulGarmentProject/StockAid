@@ -13,8 +13,17 @@ class PurchasesController < ApplicationController
     @purchases = Purchase.includes(:vendor).where(status: PurchaseStatus::OPEN_STATUSES).order(id: :desc)
   end
 
+  # The HTML page includes the first page of purchases. After that, DataTables
+  # loads each page from the JSON, which searches, sorts and pages in the database.
   def closed
-    @purchases = Purchase.includes(:vendor).closed.order(id: :desc)
+    respond_to do |format|
+      format.html do
+        @closed_purchases_table =
+          closed_purchases_table(length: PurchasesDataTable.page_length(cookies[PurchasesDataTable::PAGE_LENGTH_COOKIE]))
+      end
+
+      format.json { render json: closed_purchases_json }
+    end
   end
 
   def canceled
@@ -67,6 +76,28 @@ class PurchasesController < ApplicationController
   end
 
   private
+
+  # Loads everything the table shows.
+  def closed_purchases_table(table_params)
+    PurchasesDataTable.new(Purchase.closed, table_params, show_external_ids: current_user.can_sync_purchases?).tap do |table|
+      table.records_total
+      table.records_filtered
+      table.page
+    end
+  end
+
+  def closed_purchases_json
+    table = closed_purchases_table(params)
+
+    {
+      draw: table.draw,
+      recordsTotal: table.records_total,
+      recordsFiltered: table.records_filtered,
+      data: table.page.map do |purchase|
+        helpers.purchase_table_json_row(purchase, show_external_ids: current_user.can_sync_purchases?)
+      end
+    }
+  end
 
   def purchase_params
     # NOTE: status is missing because the status MUST be changed by using the
