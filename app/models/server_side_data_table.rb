@@ -120,7 +120,13 @@ class ServerSideDataTable
 
   def requested_sort_column
     index = order_param&.dig(:column).to_s
-    columns[index.to_i] if index.match?(/\A\d+\z/)
+    column = columns[index.to_i] if index.match?(/\A\d+\z/)
+    column unless unsortable_columns.include?(column)
+  end
+
+  # Columns with nothing to sort or search, like buttons (th data-orderable="false").
+  def unsortable_columns
+    []
   end
 
   # DataTables sends order as {"0" => {column:, dir:}} (or an array); only the
@@ -152,7 +158,7 @@ class ServerSideDataTable
 
   # The row's text as the table shows it, for searching.
   def row_text_sql
-    "concat_ws(' ', #{columns.map { |column| text_sql(column) }.join(', ')})"
+    "concat_ws(' ', #{(columns - unsortable_columns).map { |column| text_sql(column) }.join(', ')})"
   end
 
   # Matches what external_id_or_status shows.

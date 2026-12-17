@@ -8,8 +8,16 @@ class DonorsController < ApplicationController
 
   active_tab "donors"
 
+  # The HTML page includes the first page of donors. After that, DataTables
+  # loads each page from the JSON, which searches, sorts and pages in the database.
   def index
-    @donors = Donor.includes(:addresses, :county).active
+    respond_to do |format|
+      format.html do
+        @donors_table = donors_table(length: DonorsDataTable.page_length(cookies[DonorsDataTable::PAGE_LENGTH_COOKIE]))
+      end
+
+      format.json { render json: donors_json }
+    end
   end
 
   def export
@@ -77,5 +85,27 @@ class DonorsController < ApplicationController
     @donor.restore
 
     redirect_to donors_path(@donor)
+  end
+
+  private
+
+  # Loads everything the table shows.
+  def donors_table(table_params)
+    DonorsDataTable.new(Donor.active, table_params).tap do |table|
+      table.records_total
+      table.records_filtered
+      table.page
+    end
+  end
+
+  def donors_json
+    table = donors_table(params)
+
+    {
+      draw: table.draw,
+      recordsTotal: table.records_total,
+      recordsFiltered: table.records_filtered,
+      data: table.page.map { |donor| helpers.donor_table_json_row(donor) }
+    }
   end
 end

@@ -11,7 +11,7 @@ describe DonorsController, type: :controller do
       signed_in_user :root
       get :index
 
-      expect(assigns(:donors)).to include(donor1, donor2, donor3, donor4)
+      expect(assigns(:donors_table).page).to include(donor1, donor2, donor3, donor4)
     end
 
     it "does not include deleted donors" do
@@ -20,7 +20,8 @@ describe DonorsController, type: :controller do
       signed_in_user :root
       get :index
 
-      expect(assigns(:donors)).to include(donor2, donor3, donor4)
+      expect(assigns(:donors_table).page).to include(donor2, donor3, donor4)
+      expect(assigns(:donors_table).page).not_to include(donor1)
     end
   end
 
