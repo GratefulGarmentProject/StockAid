@@ -60,28 +60,37 @@ RSpec.describe "Solid Queue setup" do
   end
 
   describe "running Solid Queue inside Puma" do
-    # Evaluates config/puma.rb's plugin line with the given environment
-    # variables and returns whether it loads the Solid Queue plugin.
-    def solid_queue_plugin?(env)
-      plugins = []
+    # Evaluates config/puma.rb's Solid Queue setup with the given environment
+    # variables and returns how it runs Solid Queue: nil when it doesn't load
+    # the plugin, otherwise the plugin's mode (:fork unless it sets one).
+    def solid_queue_mode(env)
+      calls = {}
       dsl = Object.new
-      dsl.define_singleton_method(:plugin) { |name| plugins << name }
-      line = Rails.root.join("config/puma.rb").read.lines.grep_v(/^\s*#/).join
-                  .slice(/^development = .*\nplugin :solid_queue .*$/)
+      dsl.define_singleton_method(:plugin) { |name| calls[:plugin] = name }
+      dsl.define_singleton_method(:solid_queue_mode) { |mode| calls[:mode] = mode }
+      setup = Rails.root.join("config/puma.rb").read.lines.grep_v(/^\s*#/).join
+                   .slice(/^development = .*?^end$/m)
       stub_const("ENV", env)
-      dsl.instance_eval(line)
-      plugins.include?(:solid_queue)
+      dsl.instance_eval(setup)
+      calls.fetch(:mode, :fork) if calls[:plugin] == :solid_queue
     end
 
     it "happens in development, so the server also runs jobs" do
-      expect(solid_queue_plugin?({})).to be(true)
-      expect(solid_queue_plugin?("RAILS_ENV" => "development")).to be(true)
+      expect(solid_queue_mode({})).to eq(:fork)
+      expect(solid_queue_mode("RAILS_ENV" => "development")).to eq(:fork)
     end
 
-    it "only happens elsewhere when SOLID_QUEUE_IN_PUMA is set" do
-      expect(solid_queue_plugin?("RAILS_ENV" => "production", "RACK_ENV" => "production")).to be(false)
-      expect(solid_queue_plugin?("RACK_ENV" => "production")).to be(false)
-      expect(solid_queue_plugin?("RAILS_ENV" => "production", "SOLID_QUEUE_IN_PUMA" => "1")).to be(true)
+    it "only happens elsewhere when SOLID_QUEUE_IN_PUMA or SOLID_QUEUE_IN_PUMA_ASYNC is set" do
+      expect(solid_queue_mode("RAILS_ENV" => "production", "RACK_ENV" => "production")).to be_nil
+      expect(solid_queue_mode("RACK_ENV" => "production")).to be_nil
+      expect(solid_queue_mode("RAILS_ENV" => "production", "SOLID_QUEUE_IN_PUMA" => "1")).to eq(:fork)
+      expect(solid_queue_mode("RAILS_ENV" => "production", "SOLID_QUEUE_IN_PUMA_ASYNC" => "1")).to eq(:async)
+    end
+
+    it "uses async mode when SOLID_QUEUE_IN_PUMA_ASYNC is set, even alongside SOLID_QUEUE_IN_PUMA" do
+      env = { "RAILS_ENV" => "production", "SOLID_QUEUE_IN_PUMA" => "1", "SOLID_QUEUE_IN_PUMA_ASYNC" => "1" }
+      expect(solid_queue_mode(env)).to eq(:async)
+      expect(solid_queue_mode("SOLID_QUEUE_IN_PUMA_ASYNC" => "1")).to eq(:async)
     end
   end
 
